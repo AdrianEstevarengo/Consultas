@@ -1,7 +1,26 @@
+using System.Collections.ObjectModel;
+using System.Data;
+using Domain.Entities;
+using Infra.CrossCutting.Common;
+using Infra.Data.Context;
+using Infra.Data.Repositories;
+using Infra.Data.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+var configurationRoot = builder.Configuration;
+var connectionString =
+    configurationRoot.GetConnectionString("AionContextConnection")
+    ?? throw new InvalidOperationException("Connection string 'AionContextConnection' not found.");
+
+builder.Services.AddDbContext<AgendaDbContext>(options => options.UseSqlServer(connectionString));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<IAtividadeRepository, AtividadeRepository>();
+builder.Services.AddScoped<IUnidadeGestoraRepository, UnidadeGestoraRepository>();
 
 var app = builder.Build();
 
@@ -20,10 +39,7 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();
