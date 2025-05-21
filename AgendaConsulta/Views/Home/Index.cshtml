@@ -1,8 +1,237 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model ProcessoViewModel
+@{
+    ViewData["Title"] = "Index";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container">
+    <h1>AGENDA DE COMPRAS PÚBLICAS</h1>
+    <div class="search-section">
+        <!-- Campo de busca por palavra-chave -->
+        <div class="search-group">
+            <label class="form-label fw-bold">Palavra-chave</label>
+            <div class="input-group rounded-box">
+                <span class="input-group-text barra-pesquisa border-0">
+                    <span class="bi bi-search"></span>
+                </span>
+                <input type="text" id="searchInput" class="form-control border-0 barra-pesquisa"
+                       placeholder="Buscar por palavra chave...">
+            </div>
+        </div>
+
+        <!-- Campo de Número do Processo -->
+        <div class="search-group">
+            <label class="form-label fw-bold">Número do Processo</label>
+            <input type="text" id="NumeroProcesso" name="NumeroProcesso" class="form-control mascara-processo"
+                   placeholder="0012.016499/2000-53" required />
+            <span class="text-danger" id="NumeroProcessoValidation"></span>
+        </div>
+
+        <!-- Campo de Data Inicial -->
+        <div class="search-group">
+            <label class="form-label fw-bold">Data Inicial</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                <input type="date" id="dataInicial" name="dataInicial" class="form-control">
+            </div>
+        </div>
+
+        <!-- Campo de Data Final -->
+        <div class="search-group">
+            <label class="form-label fw-bold">Data Final</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                <input type="date" id="dataFinal" name="dataFinal" class="form-control">
+            </div>
+        </div>
+
+        <!-- Filtros por status -->
+        <div class="filter-options">
+            <div class="filter-checkbox">
+                <input type="checkbox" id="in-progress" name="in-progress" checked>
+                <label for="in-progress">Em andamento</label>
+            </div>
+
+            <div class="filter-checkbox">
+                <input type="checkbox" id="completed" name="completed" checked>
+                <label for="completed">Concluídos</label>
+            </div>
+
+            <div class="filter-checkbox">
+                <input type="checkbox" id="delayed" name="delayed" checked>
+                <label for="delayed">Atrasados</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-container">
+        <div class="chart-box">
+            <div class="chart-title">Quantidade de processos por período</div>
+            <div class="bar-chart period-chart">
+                <div class="bar">
+                    <div class="bar-value">45</div>
+                    <div class="bar-column" style="height: 45%;"></div>
+                    <div class="bar-label">Abril</div>
+                </div>
+                <div class="bar">
+                    <div class="bar-value">60</div>
+                    <div class="bar-column" style="height: 60%;"></div>
+                    <div class="bar-label">Maio</div>
+                </div>
+                <div class="bar">
+                    <div class="bar-value">50</div>
+                    <div class="bar-column" style="height: 50%;"></div>
+                    <div class="bar-label">Junho</div>
+                </div>
+                <div class="bar">
+                    <div class="bar-value">70</div>
+                    <div class="bar-column" style="height: 70%;"></div>
+                    <div class="bar-label">Julho</div>
+                </div>
+                <div class="bar">
+                    <div class="bar-value">35</div>
+                    <div class="bar-column" style="height: 35%;"></div>
+                    <div class="bar-label">Agosto</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-box">
+            <div class="chart-title">Quantidade de processos por situação</div>
+            <div class="bar-chart status-chart">
+                <div class="bar">
+                    <div class="bar-value">35</div>
+                    <div class="bar-column in-progress" style="height: 35%;"></div>
+                    <div class="bar-label">Em andamento</div>
+                </div>
+                <div class="bar">
+                    <div class="bar-value">60</div>
+                    <div class="bar-column completed" style="height: 60%;"></div>
+                    <div class="bar-label">Concluídos</div>
+                </div>
+                <div class="bar">
+                    <div class="bar-value">45</div>
+                    <div class="bar-column delayed" style="height: 45%;"></div>
+                    <div class="bar-label">Atrasados</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alerts-section">
+        <div class="alerts-header">
+            <span class="alert-icon">⚠️</span>
+            QUADRO DE AVISOS
+        </div>
+        <div class="alert-item">0012.016499/2000-53 está atrasado 2 dias</div>
+        <div class="alert-item">0012.016499/2000-53 está sem data de evento</div>
+        <div class="alert-item">0012.016499/2000-53 sem movimentação a 5 dias</div>
+        <div class="alert-item">0012.016499/2000-53 está atrasado em fase externa</div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Processo</th>
+                    <th>Objeto</th>
+                    <th>Data Conclusão Fase Interna</th>
+                    <th>Data Conclusão Fase externa</th>
+                    <th>Data Prevista para Conclusão do Processo</th>
+                    <th>Andamento %</th>
+                    <th>Situação do processo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="status-warning">
+                    <td class="process-number">0012.016499/2000-53</td>
+                    <td>Parafusos bloqueados auto rosqueável 3,5mm compatível com placas. Vários tamanhos</td>
+                    <td>18/05/2025</td>
+                    <td>18/05/2025</td>
+                    <td>18/05/2025</td>
+                    <td>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar progress-60">60%</div>
+                        </div>
+                    </td>
+                    <td><div class="status status-in-progress">Em andamento</div></td>
+                </tr>
+                <tr class="status-danger">
+                    <td class="process-number">0012.016499/2000-53</td>
+                    <td>Parafusos bloqueados auto rosqueável 3,5mm compatível com placas. Vários tamanhos</td>
+                    <td>18/05/2024</td>
+                    <td>18/05/2024</td>
+                    <td>18/05/2024</td>
+                    <td>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar progress-30">30%</div>
+                        </div>
+                    </td>
+                    <td><div class="status status-delayed">Atrasado</div></td>
+                </tr>
+                <tr class="status-warning">
+                    <td class="process-number">0012.016499/2000-53</td>
+                    <td>Parafusos bloqueados auto rosqueável 3,5mm compatível com placas. Vários tamanhos</td>
+                    <td>18/05/2025</td>
+                    <td>18/05/2025</td>
+                    <td>18/05/2025</td>
+                    <td>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar progress-60">60%</div>
+                        </div>
+                    </td>
+                    <td><div class="status status-in-progress">Em andamento</div></td>
+                </tr>
+                <tr class="status-danger">
+                    <td class="process-number">0012.016499/2000-53</td>
+                    <td>Parafusos bloqueados auto rosqueável 3,5mm compatível com placas. Vários tamanhos</td>
+                    <td>18/05/2024</td>
+                    <td>18/05/2024</td>
+                    <td>18/05/2024</td>
+                    <td>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar progress-30">30%</div>
+                        </div>
+                    </td>
+                    <td><div class="status status-delayed">Atrasado</div></td>
+                </tr>
+                <tr class="status-warning">
+                    <td class="process-number">0012.016499/2000-53</td>
+                    <td>Parafusos bloqueados auto rosqueável 3,5mm compatível com placas. Vários tamanhos</td>
+                    <td>18/05/2025</td>
+                    <td>18/05/2025</td>
+                    <td>18/05/2025</td>
+                    <td>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar progress-60">60%</div>
+                        </div>
+                    </td>
+                    <td><div class="status status-in-progress">Em andamento</div></td>
+                </tr>
+                <tr class="status-success">
+                    <td class="process-number">0012.016499/2000-53</td>
+                    <td>Parafusos bloqueados auto rosqueável 3,5mm compatível com placas. Vários tamanhos</td>
+                    <td>18/05/2024</td>
+                    <td>18/05/2024</td>
+                    <td>18/05/2024</td>
+                    <td>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar progress-100">100%</div>
+                        </div>
+                    </td>
+                    <td><div class="status status-completed">Concluído</div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </div>
+
+
+<script>
+    $(document).ready(function () {
+
+        // Aplica a máscara de entrada no campo de processo
+        $('.mascara-processo').inputmask({
+            mask: "9999.999999/9999-99[[-C9]]"
+        });
+    });
+</script>
