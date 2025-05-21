@@ -1,5 +1,4 @@
-﻿@model ProcessoViewModel
-@{
+﻿@{
     ViewData["Title"] = "Index";
 }
 
@@ -14,7 +13,7 @@
                     <span class="bi bi-search"></span>
                 </span>
                 <input type="text" id="searchInput" class="form-control border-0 barra-pesquisa"
-                       placeholder="Buscar por palavra chave...">
+                    placeholder="Buscar por palavra chave...">
             </div>
         </div>
 
@@ -22,7 +21,7 @@
         <div class="search-group">
             <label class="form-label fw-bold">Número do Processo</label>
             <input type="text" id="NumeroProcesso" name="NumeroProcesso" class="form-control mascara-processo"
-                   placeholder="0012.016499/2000-53" required />
+                placeholder="0012.016499/2000-53" required />
             <span class="text-danger" id="NumeroProcessoValidation"></span>
         </div>
 
@@ -153,7 +152,9 @@
                             <div class="progress-bar progress-60">60%</div>
                         </div>
                     </td>
-                    <td><div class="status status-in-progress">Em andamento</div></td>
+                    <td>
+                        <div class="status status-in-progress">Em andamento</div>
+                    </td>
                 </tr>
                 <tr class="status-danger">
                     <td class="process-number">0012.016499/2000-53</td>
@@ -166,7 +167,9 @@
                             <div class="progress-bar progress-30">30%</div>
                         </div>
                     </td>
-                    <td><div class="status status-delayed">Atrasado</div></td>
+                    <td>
+                        <div class="status status-delayed">Atrasado</div>
+                    </td>
                 </tr>
                 <tr class="status-warning">
                     <td class="process-number">0012.016499/2000-53</td>
@@ -179,7 +182,9 @@
                             <div class="progress-bar progress-60">60%</div>
                         </div>
                     </td>
-                    <td><div class="status status-in-progress">Em andamento</div></td>
+                    <td>
+                        <div class="status status-in-progress">Em andamento</div>
+                    </td>
                 </tr>
                 <tr class="status-danger">
                     <td class="process-number">0012.016499/2000-53</td>
@@ -192,7 +197,9 @@
                             <div class="progress-bar progress-30">30%</div>
                         </div>
                     </td>
-                    <td><div class="status status-delayed">Atrasado</div></td>
+                    <td>
+                        <div class="status status-delayed">Atrasado</div>
+                    </td>
                 </tr>
                 <tr class="status-warning">
                     <td class="process-number">0012.016499/2000-53</td>
@@ -205,7 +212,9 @@
                             <div class="progress-bar progress-60">60%</div>
                         </div>
                     </td>
-                    <td><div class="status status-in-progress">Em andamento</div></td>
+                    <td>
+                        <div class="status status-in-progress">Em andamento</div>
+                    </td>
                 </tr>
                 <tr class="status-success">
                     <td class="process-number">0012.016499/2000-53</td>
@@ -218,7 +227,9 @@
                             <div class="progress-bar progress-100">100%</div>
                         </div>
                     </td>
-                    <td><div class="status status-completed">Concluído</div></td>
+                    <td>
+                        <div class="status status-completed">Concluído</div>
+                    </td>
                 </tr>
             </tbody>
         </table>

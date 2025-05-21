@@ -20,26 +20,24 @@ namespace Infra.Data.Repositories
 
         public async Task<IEnumerable<AtividadeCardDto>> BuscarAtividadesPorTermo(
             string termoDeBusca,
-            string mesa
+            string ug
         )
         {
             IQueryable<Atividade> query = _context.Atividades;
 
-            if (mesa != "Todas")
-            {
-                query = query.Where(a => a.Mesa == mesa);
-            }
-
             if (!string.IsNullOrEmpty(termoDeBusca))
             {
                 query = query.Where(a =>
-                    a.NumeroProcesso.Contains(termoDeBusca)
-                    || a.Objeto.Contains(termoDeBusca)
-                    || a.Modalidade.Contains(termoDeBusca)
-                    || a.Mesa.Contains(termoDeBusca)
-                    || a.Localizacao.Contains(termoDeBusca)
-                    || a.Situacao.Contains(termoDeBusca)
-                    || a.NumeroCertame.Contains(termoDeBusca)
+                    a.UnidadeGestora!.Sigla == ug
+                    && (
+                        a.NumeroProcesso.Contains(termoDeBusca)
+                        || a.Objeto.Contains(termoDeBusca)
+                        || a.Modalidade.Contains(termoDeBusca)
+                        || a.Mesa.Contains(termoDeBusca)
+                        || a.Localizacao.Contains(termoDeBusca)
+                        || a.Situacao.Contains(termoDeBusca)
+                        || a.NumeroCertame.Contains(termoDeBusca)
+                    )
                 );
             }
 
@@ -89,26 +87,21 @@ namespace Infra.Data.Repositories
             return atividades;
         }
 
-        public async Task<IEnumerable<Atividade>> GetAtividadeByMesaAsync(string mesa)
+        public async Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug)
         {
-            if (mesa == "Todas")
-                return await _context
-                    .Atividades.OrderByDescending(a => a.DataEntrada)
-                    .Include(a => a.UnidadeGestora)
-                    .ToListAsync();
-            else
-                return await _context
-                    .Atividades.Where(a => a.Mesa == mesa)
-                    .OrderByDescending(a => a.EstaNaMesa)
-                    .Include(a => a.UnidadeGestora)
-                    .ToListAsync();
+            return await _context
+                .Atividades.Include(a => a.UnidadeGestora)
+                .Where(a => a.UnidadeGestora!.Sigla == ug) // ou .Nome == ug dependendo da propriedade
+                .OrderByDescending(a => a.DataEntrada)
+                .ToListAsync();
         }
 
-        public async Task<Atividade> GetByNumeroProcessoAsync(string numeroProcesso)
+        public async Task<Atividade> GetByNumeroProcessoAsync(string numeroProcesso, string ug)
         {
             var atividade = await _context
                 .Atividades.AsNoTracking()
                 .Include(a => a.UnidadeGestora)
+                .Where(a => a.UnidadeGestora!.Sigla == ug) // ou .Nome == ug dependendo da propriedade
                 .FirstOrDefaultAsync(a => a.NumeroProcesso == numeroProcesso);
 
             return atividade!;

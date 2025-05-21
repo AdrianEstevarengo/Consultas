@@ -6,11 +6,13 @@ using System.Threading.Tasks;
 using Domain.DTOs;
 using Domain.Entities;
 using Infra.Data.Repositories.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
 namespace AgendaConsulta.Controllers
 {
+    [Authorize]
     public class AtividadeController : Controller
     {
         private readonly IAtividadeRepository _atividadeRepository;
@@ -27,7 +29,11 @@ namespace AgendaConsulta.Controllers
 
         public async Task<IEnumerable<Atividade>> Index()
         {
-            var atividades = await _atividadeRepository.GetAtividadeByMesaAsync("Todas");
+            var orgao = User.FindFirst("Orgao")?.Value;
+            if (orgao == null)
+                return Enumerable.Empty<Atividade>();
+
+            var atividades = await _atividadeRepository.GetAtividadeByUGAsync(orgao);
             return atividades;
         }
     }

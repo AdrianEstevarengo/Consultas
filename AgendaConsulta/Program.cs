@@ -1,10 +1,12 @@
 using System.Collections.ObjectModel;
 using System.Data;
+using AgendaConsulta.Services;
 using Domain.Entities;
 using Infra.CrossCutting.Common;
 using Infra.Data.Context;
 using Infra.Data.Repositories;
 using Infra.Data.Repositories.Interfaces;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,9 +18,25 @@ var connectionString =
 
 builder.Services.AddDbContext<AgendaDbContext>(options => options.UseSqlServer(connectionString));
 
+// Configuração de autenticação via Cookies
+builder
+    .Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Auth/Login";
+        options.LogoutPath = "/Auth/Logout";
+        options.AccessDeniedPath = "/Home/AcessoNegado";
+    });
+
+builder.Services.AddAuthorization();
+
+// Adicionando Configuração Singleton
+builder.Services.AddSingleton(builder.Configuration);
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddScoped<LDAPService>();
 builder.Services.AddScoped<IAtividadeRepository, AtividadeRepository>();
 builder.Services.AddScoped<IUnidadeGestoraRepository, UnidadeGestoraRepository>();
 
@@ -34,7 +52,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
