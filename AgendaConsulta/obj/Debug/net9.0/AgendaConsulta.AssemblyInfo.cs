@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AgendaConsulta")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+561881c9aaf6df58d38ce1e4b46e8e3f59f8ae9d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ad99171dc5b7fc6afb690e0d5ef871cd71c13a41")]
 [assembly: System.Reflection.AssemblyProductAttribute("AgendaConsulta")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AgendaConsulta")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
