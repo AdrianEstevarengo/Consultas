@@ -19,27 +19,22 @@ namespace Infra.Data.Repositories
             : base(context) { }
 
         public async Task<IEnumerable<AtividadeCardDto>> BuscarAtividadesPorTermo(
-            string termoDeBusca,
+            ConsultaDto consulta,
             string ug
         )
         {
-            IQueryable<Atividade> query = _context.Atividades;
-
-            if (!string.IsNullOrEmpty(termoDeBusca))
-            {
-                query = query.Where(a =>
-                    a.UnidadeGestora!.Sigla == ug
-                    && (
-                        a.NumeroProcesso.Contains(termoDeBusca)
-                        || a.Objeto.Contains(termoDeBusca)
-                        || a.Modalidade.Contains(termoDeBusca)
-                        || a.Mesa.Contains(termoDeBusca)
-                        || a.Localizacao.Contains(termoDeBusca)
-                        || a.Situacao.Contains(termoDeBusca)
-                        || a.NumeroCertame.Contains(termoDeBusca)
-                    )
-                );
-            }
+            var query = _context
+                .Atividades.Where(a => a.UnidadeGestora!.Sigla == ug)
+                .Where(a =>
+                    string.IsNullOrEmpty(consulta.PalavraChave)
+                    || a.Objeto.Contains(consulta.PalavraChave)
+                )
+                .Where(a =>
+                    string.IsNullOrEmpty(consulta.NumeroProcesso)
+                    || a.NumeroProcesso.Contains(consulta.NumeroProcesso)
+                )
+                .Where(a => !consulta.DataInicial.HasValue || a.DataEntrada >= consulta.DataInicial)
+                .Where(a => !consulta.DataFinal.HasValue || a.DataEntrada <= consulta.DataFinal);
 
             var atividades = await query
                 .Select(a => new AtividadeCardDto
@@ -81,8 +76,36 @@ namespace Infra.Data.Repositories
                             .Select(e => (DateTime?)e.DataInicial)
                             .FirstOrDefault(e => e != DateTime.MinValue) ?? null
                 })
-                .OrderByDescending(a => a.EstaNaMesa)
                 .ToListAsync();
+
+            var situacoesPermitidas = new List<string>();
+
+            if (consulta.EmAndamento)
+            {
+                situacoesPermitidas.Add(SituacaoAtividadeEnum.Andamento.ToString());
+            }
+
+            if (consulta.Concluidos)
+            {
+                situacoesPermitidas.Add(SituacaoAtividadeEnum.Exito.ToString());
+                situacoesPermitidas.Add(SituacaoAtividadeEnum.Finalizado_parcial.ToString());
+            }
+
+            if (consulta.Atrasados)
+            {
+                atividades = atividades
+                    .Where(a =>
+                        a.DataPrevisao < DateTime.Now
+                        && (a.Situacao != SituacaoAtividadeEnum.Exito.ToString())
+                    )
+                    .ToList();
+            }
+            if (situacoesPermitidas.Any())
+            {
+                atividades = atividades
+                    .Where(a => situacoesPermitidas.Contains(a.Situacao))
+                    .ToList();
+            }
 
             return atividades;
         }

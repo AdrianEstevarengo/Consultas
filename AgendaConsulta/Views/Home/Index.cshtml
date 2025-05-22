@@ -17,7 +17,7 @@
                     <span class="bi bi-search"></span>
                 </span>
                 <input type="text" id="searchInput" class="form-control border-0 barra-pesquisa"
-                       placeholder="Buscar por palavra chave...">
+                    placeholder="Buscar por palavra chave...">
             </div>
         </div>
 
@@ -25,7 +25,7 @@
         <div class="search-group">
             <label class="form-label fw-bold">Número do Processo</label>
             <input type="text" id="NumeroProcesso" name="NumeroProcesso" class="form-control mascara-processo"
-                   placeholder="0012.016499/2000-53" required />
+                placeholder="0012.016499/2000-53" required />
             <span class="text-danger" id="NumeroProcessoValidation"></span>
         </div>
 
@@ -122,11 +122,14 @@
                     <tr class="@statusClass">
                         <td class="process-number">@atividade.NumeroProcesso</td>
                         <td>@atividade.Objeto</td>
-                        <td>@(atividade.DataPrevisaoEmissao.HasValue? atividade.DataPrevisaoEmissao.Value.ToString("dd/MM/yyyy") : "")</td>
-                        <td>@(atividade.DataPrevisaoAssinatura.HasValue? atividade.DataPrevisaoAssinatura.Value.ToString("dd/MM/yyyy") : "")</td>
-                        <td>@(atividade.DataPrevisao.HasValue? atividade.DataPrevisao.Value.ToString("dd/MM/yyyy") : "")</td>
-                        <td>70%</td>
-                        @*  <td>@atividade.DataConclusaoFaseInterna?.ToString("dd/MM/yyyy")</td>
+                        <td>@(atividade.DataPrevisaoEmissao.HasValue?
+                                                atividade.DataPrevisaoEmissao.Value.ToString("dd/MM/yyyy") : "")</td>
+                    <td>@(atividade.DataPrevisaoAssinatura.HasValue?
+                                                atividade.DataPrevisaoAssinatura.Value.ToString("dd/MM/yyyy") : "")</td>
+                    <td>@(atividade.DataPrevisao.HasValue? atividade.DataPrevisao.Value.ToString("dd/MM/yyyy") : "")
+                    </td>
+                    <td>70%</td>
+                    @*  <td>@atividade.DataConclusaoFaseInterna?.ToString("dd/MM/yyyy")</td>
                         <td>@atividade.DataConclusaoFaseExterna?.ToString("dd/MM/yyyy")</td>
                         <td>@atividade.DataPrevistaConclusao?.ToString("dd/MM/yyyy")</td> *@
                         @*   <td>
@@ -140,7 +143,7 @@
                             <div class="status">@atividade.Situacao</div>
                         </td>
                     </tr>
-                }
+                                }
             </tbody>
         </table>
     </div>
@@ -152,6 +155,40 @@
         $(document).ready(function () {
             var atividades = @Html.Raw(atividadesJson);
 
+            function buscarProcessos() {
+                const filtro = {
+                    palavraChave: document.getElementById('searchInput').value,
+                    numeroProcesso: document.getElementById('NumeroProcesso').value,
+                    dataInicial: document.getElementById('dataInicial').value || null,
+                    dataFinal: document.getElementById('dataFinal').value || null,
+                    emAndamento: document.getElementById('in-progress').checked,
+                    concluidos: document.getElementById('completed').checked,
+                    atrasados: document.getElementById('delayed').checked
+                };
+
+
+                const params = new URLSearchParams();
+
+                Object.keys(filtro).forEach(key => {
+                    if (filtro[key] !== null && filtro[key] !== '') {
+                        params.append(key, filtro[key]);
+                    }
+                });
+
+                $.post('@Url.Action("BuscarProcessos", "Atividade")', params.toString(), function (data) {
+                    atividades = data;
+                    renderizarTabela(atividades);
+                })
+
+                console.log("Filtro:", params.toString());
+
+            }
+
+            $('#searchInput, #NumeroProcesso, #dataInicial, #dataFinal, #in-progress, #completed, #delayed')
+                .on('input change', buscarProcessos);
+
+
+
             var situacaoData = atividades.reduce((acc, atividade) => {
                 if (atividade.Situacao) {
                     var situacao = atividade.Situacao.trim();
@@ -159,6 +196,7 @@
                 }
                 return acc;
             }, {});
+
 
             function processarDadosPorMes(atividades, campoData = 'DataEntrada') {
                 var dados = atividades.reduce((acc, atividade) => {
@@ -230,241 +268,241 @@
             });
 
             // Gráfico de Colunas - Processos por Mês
-        Highcharts.chart('unidadeGestoraChart', {
-            chart: {
-                type: 'bar',
-                backgroundColor: 'transparent',
-                borderRadius: 8,
-                plotShadow: true,
-                animation: {
-                    duration: 1200
+            Highcharts.chart('unidadeGestoraChart', {
+                chart: {
+                    type: 'bar',
+                    backgroundColor: 'transparent',
+                    borderRadius: 8,
+                    plotShadow: true,
+                    animation: {
+                        duration: 1200
+                    },
+                    spacingTop: 20,
+                    spacingBottom: 30,
+                    spacingLeft: 80,
+                    spacingRight: 60
                 },
-                spacingTop: 20,
-                spacingBottom: 30,
-                spacingLeft: 80, 
-                spacingRight: 60 
-            },
-            title: {
-                text: '📅 Processos por Mês',
-                style: {
-                    fontSize: '18px',
-                    fontWeight: 'bold',
-                    color: '#2c3e50'
-                },
-                margin: 30
-            },
-            subtitle: {
-                text: 'Distribuição temporal dos processos iniciados',
-                style: {
-                    fontSize: '14px',
-                    color: '#7f8c8d'
-                }
-            },
-            xAxis: {
-                categories: mesesOrdenados,
                 title: {
-                    text: 'Período (Mês/Ano)',
+                    text: '📅 Processos por Mês',
+                    style: {
+                        fontSize: '18px',
+                        fontWeight: 'bold',
+                        color: '#2c3e50'
+                    },
+                    margin: 30
+                },
+                subtitle: {
+                    text: 'Distribuição temporal dos processos iniciados',
                     style: {
                         fontSize: '14px',
-                        fontWeight: 'bold',
-                        color: '#34495e'
+                        color: '#7f8c8d'
                     }
                 },
-                labels: {
-                    style: {
-                        fontSize: '12px',
-                        color: '#34495e',
-                        fontWeight: '500'
+                xAxis: {
+                    categories: mesesOrdenados,
+                    title: {
+                        text: 'Período (Mês/Ano)',
+                        style: {
+                            fontSize: '14px',
+                            fontWeight: 'bold',
+                            color: '#34495e'
+                        }
                     },
-                    formatter: function () {
-                        return formatarNomeMesAbrev(this.value);
-                    }
-                },
-                gridLineWidth: 0,
-                lineColor: '#bdc3c7',
-                tickColor: '#bdc3c7',
-                tickLength: 0
-            },
-            yAxis: {
-                title: {
-                    text: 'Quantidade de Processos',
-                    style: {
-                        fontSize: '14px',
-                        fontWeight: 'bold',
-                        color: '#34495e'
-                    }
-                },
-                labels: {
-                    style: {
-                        fontSize: '12px',
-                        color: '#34495e'
-                    }
-                },
-                gridLineColor: '#ecf0f1',
-                gridLineDashStyle: 'Dot',
-                min: 0,
-                allowDecimals: false
-            },
-            tooltip: {
-                backgroundColor: 'rgba(50, 50, 50, 0.95)',
-                borderRadius: 10,
-                borderWidth: 0,
-                shadow: true,
-                style: {
-                    color: '#ffffff',
-                    fontSize: '13px'
-                },
-                formatter: function () {
-                    var total = atividades.length;
-                    var percentage = ((this.y / total) * 100).toFixed(1);
-                    var nomeCompleto = formatarNomeMes(this.x);
-
-                    return '<div style="text-align: center;">' +
-                        '<b style="font-size: 14px; color: #3498db;">📅 ' + nomeCompleto + '</b><br/><br/>' +
-                        '<span style="font-size: 16px; font-weight: bold;">📊 ' + this.y + '</span> processos<br/>' +
-                        '<span style="color: #95a5a6;">(' + percentage + '% do total)</span>' +
-                        '</div>';
-                },
-                useHTML: true
-            },
-            plotOptions: {
-                bar: { 
-                    borderRadius: 6,
-                    borderWidth: 0,
-                    pointPadding: 0.15,
-                    groupPadding: 0.1,
-                    shadow: {
-                        color: 'rgba(52, 152, 219, 0.3)',
-                        offsetX: 0,
-                        offsetY: 4,
-                        opacity: 0.4,
-                        width: 6
-                    },
-                    dataLabels: {
-                        enabled: true,
-                        color: '#2c3e50',
+                    labels: {
                         style: {
                             fontSize: '12px',
-                            fontWeight: 'bold',
-                            textOutline: '1px contrast',
-                            textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
+                            color: '#34495e',
+                            fontWeight: '500'
                         },
-                        inside: false,
-                        align: 'left',
-                        x: 5,
                         formatter: function () {
-                            return this.y > 0 ? '<b>' + this.y + '</b>' : '';
+                            return formatarNomeMesAbrev(this.value);
                         }
                     },
-                    animation: {
-                        duration: 1200,
-                        easing: 'easeOutQuart'
+                    gridLineWidth: 0,
+                    lineColor: '#bdc3c7',
+                    tickColor: '#bdc3c7',
+                    tickLength: 0
+                },
+                yAxis: {
+                    title: {
+                        text: 'Quantidade de Processos',
+                        style: {
+                            fontSize: '14px',
+                            fontWeight: 'bold',
+                            color: '#34495e'
+                        }
                     },
-                    colorByPoint: false,
-                    gradient: true,
-                    color: {
-                        linearGradient: { x1: 0, y1: 0, x2: 1, y2: 0 }, 
-                        stops: [
-                            [0, '#3498db'],
-                            [0.5, '#2980b9'],
-                            [1, '#1f4e79']
-                        ]
+                    labels: {
+                        style: {
+                            fontSize: '12px',
+                            color: '#34495e'
+                        }
                     },
-                    states: {
-                        hover: {
-                            color: {
-                                linearGradient: { x1: 0, y1: 0, x2: 1, y2: 0 },
-                                stops: [
-                                    [0, '#5dade2'],
-                                    [0.5, '#3498db'],
-                                    [1, '#2874a6']
-                                ]
+                    gridLineColor: '#ecf0f1',
+                    gridLineDashStyle: 'Dot',
+                    min: 0,
+                    allowDecimals: false
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(50, 50, 50, 0.95)',
+                    borderRadius: 10,
+                    borderWidth: 0,
+                    shadow: true,
+                    style: {
+                        color: '#ffffff',
+                        fontSize: '13px'
+                    },
+                    formatter: function () {
+                        var total = atividades.length;
+                        var percentage = ((this.y / total) * 100).toFixed(1);
+                        var nomeCompleto = formatarNomeMes(this.x);
+
+                        return '<div style="text-align: center;">' +
+                            '<b style="font-size: 14px; color: #3498db;">📅 ' + nomeCompleto + '</b><br/><br/>' +
+                            '<span style="font-size: 16px; font-weight: bold;">📊 ' + this.y + '</span> processos<br/>' +
+                            '<span style="color: #95a5a6;">(' + percentage + '% do total)</span>' +
+                            '</div>';
+                    },
+                    useHTML: true
+                },
+                plotOptions: {
+                    bar: {
+                        borderRadius: 6,
+                        borderWidth: 0,
+                        pointPadding: 0.15,
+                        groupPadding: 0.1,
+                        shadow: {
+                            color: 'rgba(52, 152, 219, 0.3)',
+                            offsetX: 0,
+                            offsetY: 4,
+                            opacity: 0.4,
+                            width: 6
+                        },
+                        dataLabels: {
+                            enabled: true,
+                            color: '#2c3e50',
+                            style: {
+                                fontSize: '12px',
+                                fontWeight: 'bold',
+                                textOutline: '1px contrast',
+                                textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
                             },
-                            shadow: {
-                                color: 'rgba(52, 152, 219, 0.5)',
-                                offsetX: 0,
-                                offsetY: 6,
-                                opacity: 0.6,
-                                width: 8
+                            inside: false,
+                            align: 'left',
+                            x: 5,
+                            formatter: function () {
+                                return this.y > 0 ? '<b>' + this.y + '</b>' : '';
+                            }
+                        },
+                        animation: {
+                            duration: 1200,
+                            easing: 'easeOutQuart'
+                        },
+                        colorByPoint: false,
+                        gradient: true,
+                        color: {
+                            linearGradient: { x1: 0, y1: 0, x2: 1, y2: 0 },
+                            stops: [
+                                [0, '#3498db'],
+                                [0.5, '#2980b9'],
+                                [1, '#1f4e79']
+                            ]
+                        },
+                        states: {
+                            hover: {
+                                color: {
+                                    linearGradient: { x1: 0, y1: 0, x2: 1, y2: 0 },
+                                    stops: [
+                                        [0, '#5dade2'],
+                                        [0.5, '#3498db'],
+                                        [1, '#2874a6']
+                                    ]
+                                },
+                                shadow: {
+                                    color: 'rgba(52, 152, 219, 0.5)',
+                                    offsetX: 0,
+                                    offsetY: 6,
+                                    opacity: 0.6,
+                                    width: 8
+                                }
+                            }
+                        }
+                    },
+                    series: {
+                        cursor: 'pointer',
+                        point: {
+                            events: {
+                                click: function () {
+                                    var mesClicado = formatarNomeMes(this.category);
+                                    console.log('Mês selecionado:', mesClicado, '- Processos:', this.y);
+                                }
                             }
                         }
                     }
                 },
-                series: {
-                    cursor: 'pointer',
-                    point: {
-                        events: {
-                            click: function () {
-                                var mesClicado = formatarNomeMes(this.category);
-                                console.log('Mês selecionado:', mesClicado, '- Processos:', this.y);
-                            }
-                        }
-                    }
-                }
-            },
-            series: [{
-                name: 'Processos por Mês',
-                data: mesesOrdenados.map(mes => processosPorMes[mes]),
-                showInLegend: false
-            }],
-            responsive: {
-                rules: [{
-                    condition: {
-                        maxWidth: 768
-                    },
-                    chartOptions: {
-                        chart: {
-                            spacingLeft: 60,
-                            spacingRight: 50
+                series: [{
+                    name: 'Processos por Mês',
+                    data: mesesOrdenados.map(mes => processosPorMes[mes]),
+                    showInLegend: false
+                }],
+                responsive: {
+                    rules: [{
+                        condition: {
+                            maxWidth: 768
                         },
-                        xAxis: {
-                            labels: {
-                                style: {
-                                    fontSize: '10px'
-                                }
-                            }
-                        },
-                        plotOptions: {
-                            bar: {
-                                dataLabels: {
+                        chartOptions: {
+                            chart: {
+                                spacingLeft: 60,
+                                spacingRight: 50
+                            },
+                            xAxis: {
+                                labels: {
                                     style: {
-                                        fontSize: '11px'
-                                    },
-                                    color: '#2c3e50'
+                                        fontSize: '10px'
+                                    }
+                                }
+                            },
+                            plotOptions: {
+                                bar: {
+                                    dataLabels: {
+                                        style: {
+                                            fontSize: '11px'
+                                        },
+                                        color: '#2c3e50'
+                                    }
                                 }
                             }
                         }
-                    }
-                }, {
-                    condition: {
-                        maxWidth: 480
-                    },
-                    chartOptions: {
-                        chart: {
-                            spacingLeft: 50,
-                            spacingRight: 40
+                    }, {
+                        condition: {
+                            maxWidth: 480
                         },
-                        title: {
-                            style: {
-                                fontSize: '16px'
-                            }
-                        },
-                        subtitle: {
-                            style: {
-                                fontSize: '12px'
-                            }
-                        },
-                        plotOptions: {
-                            bar: {
-                                dataLabels: {
-                                    enabled: false
+                        chartOptions: {
+                            chart: {
+                                spacingLeft: 50,
+                                spacingRight: 40
+                            },
+                            title: {
+                                style: {
+                                    fontSize: '16px'
+                                }
+                            },
+                            subtitle: {
+                                style: {
+                                    fontSize: '12px'
+                                }
+                            },
+                            plotOptions: {
+                                bar: {
+                                    dataLabels: {
+                                        enabled: false
+                                    }
                                 }
                             }
                         }
-                    }
-                }]
-            }
-        });
+                    }]
+                }
+            });
 
             // Gráfico de Situação dos Processos
             Highcharts.chart('situacaoChart', {

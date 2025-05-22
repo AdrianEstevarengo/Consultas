@@ -13,7 +13,7 @@ namespace Infra.Data.Repositories.Interfaces
     public interface IAtividadeRepository : IRepository<Atividade>
     {
         Task<IEnumerable<AtividadeCardDto>> BuscarAtividadesPorTermo(
-            string termoDeBusca,
+            ConsultaDto consulta,
             string ug
         );
         Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug);
