@@ -1,21 +1,32 @@
-using System.Diagnostics;
 using AgendaConsulta.Models;
+using Aion.Factories;
+using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
+using System.Diagnostics;
 
 namespace AgendaConsulta.Controllers;
 
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
+    private readonly IAtividadeRepository _atividadeRepository;
+    private readonly IUnidadeGestoraRepository _unidadeGestoraRepository;
 
-    public HomeController(ILogger<HomeController> logger)
+    public HomeController(ILogger<HomeController> logger, IAtividadeRepository atividadeRepository, IUnidadeGestoraRepository unidadeGestoraRepository)
     {
         _logger = logger;
+        _atividadeRepository = atividadeRepository;
+        _unidadeGestoraRepository = unidadeGestoraRepository;
     }
 
-    public IActionResult Index()
+    public async Task<IActionResult> IndexAsync()
     {
-        return View();
+        var atividades = await _atividadeRepository.GetAtividadeByMesaAsync("COGEN1");
+        var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
+
+        ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades);
+        return View(atividadeViewModel);
     }
 
     public IActionResult Privacy()

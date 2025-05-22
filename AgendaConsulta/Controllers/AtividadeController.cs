@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
+using Aion.Factories;
 using Domain.DTOs;
 using Domain.Entities;
 using Infra.Data.Repositories.Interfaces;
@@ -24,11 +25,11 @@ namespace AgendaConsulta.Controllers
             _atividadeRepository = atividadeRepository;
             _unidadeGestoraRepository = unidadeGestoraRepository;
         }
-
-        public async Task<IEnumerable<Atividade>> Index()
+        public async Task<IActionResult> IndexAsync()
         {
             var atividades = await _atividadeRepository.GetAtividadeByMesaAsync("Todas");
-            return atividades;
+            var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
+            return View(atividadeViewModel);
         }
     }
 }
