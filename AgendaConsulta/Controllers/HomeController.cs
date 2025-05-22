@@ -1,19 +1,25 @@
+using System.Diagnostics;
 using AgendaConsulta.Models;
 using Aion.Factories;
 using Infra.Data.Repositories.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
-using System.Diagnostics;
 
 namespace AgendaConsulta.Controllers;
 
+[Authorize]
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
     private readonly IAtividadeRepository _atividadeRepository;
     private readonly IUnidadeGestoraRepository _unidadeGestoraRepository;
 
-    public HomeController(ILogger<HomeController> logger, IAtividadeRepository atividadeRepository, IUnidadeGestoraRepository unidadeGestoraRepository)
+    public HomeController(
+        ILogger<HomeController> logger,
+        IAtividadeRepository atividadeRepository,
+        IUnidadeGestoraRepository unidadeGestoraRepository
+    )
     {
         _logger = logger;
         _atividadeRepository = atividadeRepository;
@@ -22,7 +28,8 @@ public class HomeController : Controller
 
     public async Task<IActionResult> IndexAsync()
     {
-        var atividades = await _atividadeRepository.GetAtividadeByMesaAsync("COGEN1");
+        var orgao = User.FindFirst("Orgao")?.Value;
+        var atividades = await _atividadeRepository.GetAtividadeByUGAsync("SUPEL");
         var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
 
         ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades);

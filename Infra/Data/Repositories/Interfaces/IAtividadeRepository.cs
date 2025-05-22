@@ -14,10 +14,10 @@ namespace Infra.Data.Repositories.Interfaces
     {
         Task<IEnumerable<AtividadeCardDto>> BuscarAtividadesPorTermo(
             string termoDeBusca,
-            string mesa
+            string ug
         );
-        Task<IEnumerable<Atividade>> GetAtividadeByMesaAsync(string mesa);
+        Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug);
 
-        Task<Atividade> GetByNumeroProcessoAsync(string numeroProcesso);
+        Task<Atividade> GetByNumeroProcessoAsync(string numeroProcesso, string ug);
     }
 }

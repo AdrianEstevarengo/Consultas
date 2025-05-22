@@ -1,0 +1,63 @@
+using System.Security.Claims;
+using AgendaConsulta.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc;
+
+namespace AgendaConsulta.Controllers
+{
+    public class AuthController : Controller
+    {
+        private readonly LDAPService _ldapService;
+
+        public AuthController(LDAPService ldapService)
+        {
+            _ldapService = ldapService;
+        }
+
+        public IActionResult Login() => View();
+
+        [HttpPost]
+        public async Task<IActionResult> Login(string CPF, string password)
+        {
+            var (isAuthenticated, givenName, surname, orgao) = _ldapService.Authenticate(
+                CPF,
+                password
+            );
+
+            if (!isAuthenticated)
+            {
+                ModelState.AddModelError("", "Usuário ou senha inválidos.");
+                return View();
+            }
+
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.Name, CPF),
+                new Claim(ClaimTypes.GivenName, givenName),
+                new Claim(ClaimTypes.Surname, surname),
+                new Claim("Orgao", orgao)
+            };
+
+            var identity = new ClaimsIdentity(
+                claims,
+                CookieAuthenticationDefaults.AuthenticationScheme
+            );
+            var principal = new ClaimsPrincipal(identity);
+
+            await HttpContext.SignInAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                principal
+            );
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Logout()
+        {
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToAction("Login", "Auth"); // Redireciona para a tela de login
+        }
+    }
+}
