@@ -417,7 +417,7 @@ tr.status-success {
   height: 18px;
   cursor: pointer;
 }
-/* Bot�o de pesquisa */
+/* Botão de pesquisa */
 .search-button {
   display: flex;
   justify-content: flex-end;
@@ -457,5 +457,205 @@ tr.status-success {
 
   .search-button {
     grid-column: 1;
+  }
+}
+
+/* Estilos para os containers dos gráficos */
+.charts-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin: 30px 0;
+  padding: 0 15px;
+}
+
+.chart-box {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3498db, #2ecc71, #f39c12, #e74c3c);
+  border-radius: 12px 12px 0 0;
+}
+
+.chart-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilos específicos para cada tipo de gráfico */
+.period-chart {
+  position: relative;
+}
+
+.period-chart::after {
+  content: "📊";
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+.status-chart {
+  position: relative;
+}
+
+.status-chart::after {
+  content: "📊";
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+/* Responsividade para tablets */
+@media (max-width: 1024px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .chart-box {
+    padding: 20px;
+  }
+
+  #unidadeGestoraChart,
+  #situacaoChart {
+    height: 40vh !important;
+  }
+}
+
+/* Responsividade para mobile */
+@media (max-width: 768px) {
+  .charts-container {
+    padding: 0 10px;
+    gap: 15px;
+  }
+
+  .chart-box {
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  #unidadeGestoraChart,
+  #situacaoChart {
+    height: 35vh !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-box {
+    padding: 12px;
+    margin: 0 5px;
+  }
+
+  #unidadeGestoraChart,
+  #situacaoChart {
+    height: 30vh !important;
+  }
+}
+
+/* Animações personalizadas */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart-box {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.chart-box:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+/* Melhorias na aparência geral */
+.container h1 {
+  text-align: center;
+  color: #2c3e50;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para loading dos gráficos */
+.chart-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 44vh;
+  font-size: 16px;
+  color: #7f8c8d;
+}
+
+.chart-loading::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ecf0f1;
+  border-top: 2px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Personalização dos tooltips do Highcharts */
+.highcharts-tooltip-box {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+}
+
+/* Melhorias na legenda */
+.highcharts-legend-item text {
+  font-weight: 500 !important;
+}
+
+/* Estilos para telas de alta resolução */
+@media (min-width: 1400px) {
+  .charts-container {
+    max-width: 1200px;
+    margin: 30px auto;
+  }
+
+  .chart-box {
+    padding: 30px;
+  }
+
+  #unidadeGestoraChart,
+  #situacaoChart {
+    height: 50vh !important;
   }
 }
