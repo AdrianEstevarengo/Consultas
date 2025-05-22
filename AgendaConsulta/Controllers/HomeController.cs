@@ -22,10 +22,16 @@ public class HomeController : Controller
 
     public async Task<IActionResult> IndexAsync()
     {
-        var atividades = await _atividadeRepository.GetAtividadeByMesaAsync("COGEN1");
+        var atividades = await _atividadeRepository.GetAtividadeByMesaAsync("Todas");
         var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
 
-        ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades);
+        var settings = new JsonSerializerSettings
+        {
+            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+        };
+
+        ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
+
         return View(atividadeViewModel);
     }
 

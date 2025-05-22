@@ -1,0 +1,71 @@
+@using Domain.Enums
+@model Aion.ViewModels.AtividadeViewModel
+
+@{
+    var safeProcessNumber = Model.NumeroProcesso.Replace(".", "-").Replace("/", "-");
+}
+
+<div class="col-lg-3 mb-4">
+    <div class="card mb-4 shadow-sm @(Model.Prioridade ? "card-prioritario" : "") card-atividade">
+        <div class="card-body">
+            <a class="card-link" data-bs-toggle="collapse" href="#collapseCard-@safeProcessNumber" role="button"
+               aria-expanded="false" aria-controls="collapseCard-@safeProcessNumber"
+               style="text-decoration: none; color: inherit; display: block;">
+                @{
+                    var atividade = Model;
+                    // Atraso por data de previsão
+                    if (atividade.DataPrevisao.HasValue && atividade.DataPrevisao.Value.Date < DateTime.Now.Date)
+                    {
+                        var diasAtraso = (DateTime.Now.Date - atividade.DataPrevisao.Value.Date).Days;
+                        <div class="border rounded px-3 py-2 bg-white text-center">
+                            @atividade.NumeroProcesso está atrasado @diasAtraso dia@(diasAtraso > 1 ? "s" : "")
+                        </div>
+                    }
+
+                    // Sem data de evento
+                    if (!atividade.Eventos?.Any() ?? true)
+                    {
+                        <div class="border rounded px-3 py-2 bg-white text-center">
+                            @atividade.NumeroProcesso está sem data de evento
+                        </div>
+                    }
+
+                    // Sem movimentação a X dias (baseado na data do último evento)
+                    var ultimoEvento = atividade.Eventos?.OrderByDescending(e => e.DataCriacao).FirstOrDefault();
+                    if (ultimoEvento != null)
+                    {
+                        var diasSemMovimentacao = (DateTime.Now.Date - ultimoEvento.DataCriacao.Date).Days;
+                        if (diasSemMovimentacao >= 5)
+                        {
+                            <div class="border rounded px-3 py-2 bg-white text-center">
+                                @atividade.NumeroProcesso sem movimentação a @diasSemMovimentacao dia@(diasSemMovimentacao > 1 ? "s" : "")
+                            </div>
+                        }
+                    }
+
+                    // Atrasado em fase externa
+                    if (atividade.Eventos?.Any() == true)
+                    {
+                        var eventoAtual = atividade.Eventos.OrderByDescending(e => e.DataCriacao).FirstOrDefault();
+                        if (eventoAtual?.TipoEvento.Titulo == "Externo" && atividade.DataPrevisao.HasValue && atividade.DataPrevisao.Value.Date < DateTime.Now.Date)
+                        {
+                            <div class="border rounded px-3 py-2 bg-white text-center">
+                                @atividade.NumeroProcesso está atrasado em fase externa
+                            </div>
+                        }
+                    }
+                }
+            </a>
+            <div class="collapse" id="collapseCard-@safeProcessNumber">
+                <div class="card card-body">
+                    <div class="informacao-atividade">
+                        <ul class="list-group list-group-flush" style="list-style-type: none;">
+                            <li><strong>Último Evento:</strong> @Model.UltimoEvento?.Localizacao</li>
+                            <li><strong>Data Da Criação:</strong> @Model.UltimoEvento?.DataCriacao.ToShortDateString()</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

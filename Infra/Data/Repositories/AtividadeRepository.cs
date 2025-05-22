@@ -95,12 +95,16 @@ namespace Infra.Data.Repositories
                 return await _context
                     .Atividades.OrderByDescending(a => a.DataEntrada)
                     .Include(a => a.UnidadeGestora)
+                    .Include(a => a.Eventos)
+                    .ThenInclude(e => e.TipoEvento)
                     .ToListAsync();
             else
                 return await _context
                     .Atividades.Where(a => a.Mesa == mesa)
                     .OrderByDescending(a => a.EstaNaMesa)
                     .Include(a => a.UnidadeGestora)
+                    .Include(a => a.Eventos)
+                    .ThenInclude(e => e.TipoEvento)
                     .ToListAsync();
         }
 
