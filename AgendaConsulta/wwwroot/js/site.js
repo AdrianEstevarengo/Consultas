@@ -2,3 +2,10 @@
 // for details on configuring this project to bundle and minify static web assets.
 
 // Write your JavaScript code.
+$(document).ready(function () {
+
+    // Aplica a máscara de entrada no campo de processo
+    $('.mascara-processo').inputmask({
+        mask: "9999.999999/9999-99[[-C9]]"
+    });
+});
