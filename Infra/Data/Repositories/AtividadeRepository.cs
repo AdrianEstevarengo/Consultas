@@ -89,11 +89,21 @@ namespace Infra.Data.Repositories
 
         public async Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug)
         {
-            return await _context
-                .Atividades.Include(a => a.UnidadeGestora)
-                .Where(a => a.UnidadeGestora!.Sigla == ug) // ou .Nome == ug dependendo da propriedade
-                .OrderByDescending(a => a.DataEntrada)
-                .ToListAsync();
+            if (mesa == "Todas")
+                return await _context
+                    .Atividades.OrderByDescending(a => a.DataEntrada)
+                    .Include(a => a.UnidadeGestora)
+                    .Include(a => a.Eventos)
+                    .ThenInclude(e => e.TipoEvento)
+                    .ToListAsync();
+            else
+                return await _context
+                    .Atividades.Where(a => a.Mesa == mesa)
+                    .OrderByDescending(a => a.EstaNaMesa)
+                    .Include(a => a.UnidadeGestora)
+                    .Include(a => a.Eventos)
+                    .ThenInclude(e => e.TipoEvento)
+                    .ToListAsync();
         }
 
         public async Task<Atividade> GetByNumeroProcessoAsync(string numeroProcesso, string ug)

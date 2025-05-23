@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using AionRhC_.Models.ViewModels;
 using Domain.Entities;
 using Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
@@ -7,12 +8,12 @@ namespace Aion.ViewModels
 {
     public class AtividadeViewModel
     {
-        //public AtividadeViewModel()
-        //{
-        //    Id = Guid.NewGuid();
-        //    DataCriacao = DateTime.Now;
-        //    Eventos = new List<EventoViewModel>();
-        //}
+        public AtividadeViewModel()
+        {
+            Id = Guid.NewGuid();
+            DataCriacao = DateTime.Now;
+            Eventos = new List<EventoViewModel>();
+        }
 
         public Guid Id { get; set; }
 
@@ -94,6 +95,8 @@ namespace Aion.ViewModels
         [Display(Name = "Data de Previsão")]
         [DataType(DataType.Date)]
         public DateTime? DataPrevisao { get; set; }
+        public EventoViewModel? UltimoEvento { get; set; }
+        public ICollection<EventoViewModel>? Eventos { get; set; }
         public bool EstaNaMesa { get; set; }
         public List<UnidadeGestoraViewModel> UnidadesExternas { get; set; } =
             new List<UnidadeGestoraViewModel>();

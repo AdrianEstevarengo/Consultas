@@ -1,4 +1,5 @@
 ﻿using Aion.ViewModels;
+using AionRhC_.Models.ViewModels;
 using Domain.DTOs;
 using Domain.Entities;
 using Domain.Enums;
@@ -65,9 +66,9 @@ namespace Aion.Factories
                 IdPNCP = entity.IdPNCP,
                 EstaNaMesa = entity.EstaNaMesa,
                 UnidadeGestora = entity.UnidadeGestora != null ? UnidadeGestoraFactory.EntityParaUnidadeGestoraViewModel(entity.UnidadeGestora) : new UnidadeGestoraViewModel(),
-                //Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>(),
+                Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>(),
                 UnidadesExternas = new List<UnidadeGestoraViewModel>(),
-                //UltimoEvento = ultimoEvento != null ? EventoFactory.EntityParaEventoViewModel(ultimoEvento) : null,
+                UltimoEvento = ultimoEvento != null ? EventoFactory.EntityParaEventoViewModel(ultimoEvento) : null,
             };
         }
 
