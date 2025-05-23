@@ -20,8 +20,9 @@ namespace AgendaConsulta.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(string CPF, string password)
         {
+            var Cpf = CPF.Replace(".", "").Replace("-", "");
             var (isAuthenticated, givenName, surname, orgao) = _ldapService.Authenticate(
-                CPF,
+                Cpf,
                 password
             );
 
