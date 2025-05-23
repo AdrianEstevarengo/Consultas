@@ -23,8 +23,13 @@ namespace Infra.Data.Repositories
       string ug
   )
         {
-            var query = _context
-                .Atividades.Where(a => a.UnidadeGestora!.Sigla == ug)
+            IQueryable<Atividade> query = _context
+                .Atividades.AsNoTracking(); 
+            if(ug != "SUPEL") {
+                query = query.Where(a => a.UnidadeGestora!.Sigla == ug);
+            }
+
+            query = query
                 .Where(a =>
                     string.IsNullOrEmpty(consulta.PalavraChave)
                     || a.Objeto.Contains(consulta.PalavraChave)
@@ -73,13 +78,22 @@ namespace Infra.Data.Repositories
 
         public async Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug)
         {
-            return await _context
-                .Atividades.Where(a => a.UnidadeGestora!.Sigla == ug)
+            IQueryable<Atividade> query = _context.Atividades.AsNoTracking();
+
+            if (ug != "SUPEL")
+            {
+                query = query.Where(a => a.UnidadeGestora!.Sigla == ug);
+            }
+
+            // Aplicar ordenação e includes antes de executar
+            query = query
                 .OrderByDescending(a => a.DataEntrada)
                 .Include(a => a.UnidadeGestora)
                 .Include(a => a.Eventos)
-                .ThenInclude(e => e.TipoEvento)
-                .ToListAsync();
+                .ThenInclude(e => e.TipoEvento);
+
+            // Executar a query e retornar o resultado
+            return await query.ToListAsync();
         }
 
         public async Task<Atividade> GetByNumeroProcessoAsync(string numeroProcesso, string ug)
