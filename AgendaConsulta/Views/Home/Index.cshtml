@@ -10,12 +10,338 @@
     var trintaDiasParaTras = hoje.AddDays(-30);
 }
 
+<style>
+    :root {
+        --primary-blue: #1e3c72;
+        --secondary-blue: #2a5298;
+        --light-blue: #e3f2fd;
+        --success-green: #4CAF50;
+        --warning-orange: #FF9800;
+        --danger-red: #f44336;
+        --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container {
+        max-width: 1400px;
+    }
+
+    /* Título Principal */
+    .page-title {
+        background: #1e3c72;
+        color: white;
+        padding: 2.5rem 2rem;
+        border-radius: 20px;
+        text-align: center;
+        margin: 2rem 0;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .page-title::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        color: white;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" fill="none"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="20" fill="url(%23grid)"/></svg>');
+        pointer-events: none;
+    }
+
+    .page-title h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: white;
+        margin: 0;
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        letter-spacing: -1px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .page-title::after {
+        content: '📋';
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 3rem;
+        opacity: 0.2;
+    }
+
+    /* Seção de Busca */
+    .search-section {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        border: 1px solid rgba(30, 60, 114, 0.1);
+    }
+
+    .search-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        color: var(--primary-blue);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .form-control,
+    .input-group-text {
+        border-radius: 12px;
+        border: 2px solid #e1e8ed;
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+        border-color: var(--secondary-blue);
+        box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.15);
+        transform: translateY(-1px);
+    }
+
+    .input-group-text {
+        background: var(--light-blue);
+        border-right: none;
+        color: var(--primary-blue);
+    }
+
+    .barra-pesquisa {
+        border-left: none !important;
+    }
+
+    .rounded-box {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    /* Filtros */
+    .filter-options {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 2px solid #f0f2f5;
+    }
+
+    .filter-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        background: #f8f9fa;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .filter-checkbox:hover {
+        background: var(--light-blue);
+        transform: translateY(-2px);
+    }
+
+    .filter-checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--secondary-blue);
+    }
+
+    .filter-checkbox label {
+        margin: 0;
+        font-weight: 500;
+        color: var(--primary-blue);
+        cursor: pointer;
+    }
+
+    /* Gráficos */
+    .charts-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .chart-box {
+        background: white;
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(30, 60, 114, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .chart-box:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Seção de Alertas */
+    .alerts-section {
+        margin-bottom: 2rem;
+    }
+
+    .quadro-atividades-urgentes {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+        color: white;
+        align-items: center;
+        justify-content: center;
+        justify-items: center;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(238, 90, 36, 0.3);
+        margin-bottom: 2rem;
+    }
+
+    .alerts-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .alert-icon {
+        font-size: 2rem;
+        animation: pulse 2s infinite;
+    }
+
+
+
+    /* Tabela */
+    .table-container {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        border: 1px solid rgba(30, 60, 114, 0.1);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    thead th {
+        background: #1e3c72;
+        color: white;
+        padding: 1.25rem 1rem;
+        text-align: left;
+        font-weight: 600;
+        border: none;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    thead th:first-child {
+        border-top-left-radius: 12px;
+    }
+
+    thead th:last-child {
+        border-top-right-radius: 12px;
+    }
+
+    tbody tr {
+        transition: all 0.3s ease;
+        border-bottom: 1px solid #f0f2f5;
+    }
+
+    tbody tr:hover {
+        background: #f8f9fa;
+        transform: scale(1.01);
+    }
+
+    tbody td {
+        padding: 1.25rem 1rem;
+        border: none;
+    }
+
+    .process-number {
+        font-weight: 600;
+        color: var(--primary-blue);
+    }
+
+    .status {
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-weight: 600;
+        text-align: center;
+        font-size: 0.85rem;
+    }
+
+    .status-success {
+        background-color: rgba(76, 175, 80, 0.1);
+    }
+
+    .status-success .status {
+        background: var(--success-green);
+        color: white;
+    }
+
+    .status-warning {
+        background-color: rgba(255, 152, 0, 0.1);
+    }
+
+    .status-warning .status {
+        background: var(--warning-orange);
+        color: white;
+    }
+
+    .status-danger {
+        background-color: rgba(244, 67, 54, 0.1);
+    }
+
+    .status-danger .status {
+        background: var(--danger-red);
+        color: white;
+    }
+
+    /* Responsividade */
+
+
+
+    /* Animações de entrada */
+    .fade-in {
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+
+
+    .search-section,
+    .chart-box,
+    .table-container {
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .chart-box:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+</style>
+
 <div class="container">
-    <h1>AGENDA DE COMPRAS PÚBLICAS</h1>
+    <div class="page-title fade-in">
+        <h1>AGENDA DE COMPRAS PÚBLICAS</h1>
+    </div>
+
     <div class="search-section">
         <!-- Campo de busca por palavra-chave -->
         <div class="search-group">
-            <label class="form-label fw-bold">Palavra-chave</label>
+            <label class="form-label fw-bold">
+                <i class="fas fa-search me-2"></i>Palavra-chave
+            </label>
             <div class="input-group rounded-box">
                 <span class="input-group-text barra-pesquisa border-0">
                     <span class="bi bi-search"></span>
@@ -27,7 +353,9 @@
 
         <!-- Campo de Número do Processo -->
         <div class="search-group">
-            <label class="form-label fw-bold">Número do Processo</label>
+            <label class="form-label fw-bold">
+                <i class="fas fa-file-alt me-2"></i>Número do Processo
+            </label>
             <input type="text" id="NumeroProcesso" name="NumeroProcesso" class="form-control mascara-processo"
                 placeholder="0012.016499/2000-53" required />
             <span class="text-danger" id="NumeroProcessoValidation"></span>
@@ -35,7 +363,9 @@
 
         <!-- Campo de Data Inicial -->
         <div class="search-group">
-            <label class="form-label fw-bold">Data Inicial</label>
+            <label class="form-label fw-bold">
+                <i class="fas fa-calendar-alt me-2"></i>Data Inicial
+            </label>
             <div class="input-group">
                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                 <input type="date" id="dataInicial" name="dataInicial" class="form-control">
@@ -44,7 +374,9 @@
 
         <!-- Campo de Data Final -->
         <div class="search-group">
-            <label class="form-label fw-bold">Data Final</label>
+            <label class="form-label fw-bold">
+                <i class="fas fa-calendar-check me-2"></i>Data Final
+            </label>
             <div class="input-group">
                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                 <input type="date" id="dataFinal" name="dataFinal" class="form-control">
@@ -55,17 +387,23 @@
         <div class="filter-options">
             <div class="filter-checkbox">
                 <input type="checkbox" id="in-progress" name="in-progress" checked>
-                <label for="in-progress">Em andamento</label>
+                <label for="in-progress">
+                    <i class="fas fa-clock me-1"></i>Em andamento
+                </label>
             </div>
 
             <div class="filter-checkbox">
                 <input type="checkbox" id="completed" name="completed" checked>
-                <label for="completed">Concluídos</label>
+                <label for="completed">
+                    <i class="fas fa-check-circle me-1"></i>Concluídos
+                </label>
             </div>
 
             <div class="filter-checkbox">
                 <input type="checkbox" id="delayed" name="delayed" checked>
-                <label for="delayed">Atrasados</label>
+                <label for="delayed">
+                    <i class="fas fa-exclamation-triangle me-1"></i>Atrasados
+                </label>
             </div>
         </div>
     </div>
@@ -73,22 +411,16 @@
     <div class="charts-container">
         <div class="chart-box">
             <div class="period-chart">
-                <div class="">
-                    <div id="unidadeGestoraChart" style="height: 44vh;"></div>
-                </div>
+                <div id="unidadeGestoraChart" style="height: 44vh;"></div>
             </div>
         </div>
 
         <div class="chart-box">
             <div class="status-chart">
-                <div class="">
-                    <div id="situacaoChart" style="height: 44vh;"></div>
-                </div>
+                <div id="situacaoChart" style="height: 44vh;"></div>
             </div>
         </div>
     </div>
-
-
 
     <div class="alerts-section">
         <div class="tab-pane fade show active" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
@@ -99,660 +431,649 @@
                             <span class="alert-icon">⚠️</span>
                             QUADRO DE AVISOS
                         </h4>
-                        @if (Model != null && Model.Any(m => m.Eventos != null && m.Eventos.Any()))
-                        {
-                            <div class="row">
-                                @foreach (var processo in Model.Where(m => m.Eventos != null && m.Eventos.Any()))
-                                {
-                                    @await Html.PartialAsync("_CardAtividadePrioridade", processo)
-                                }
-                            </div>
-                        }
-                        else
-                        {
-                            <p style="color:white">Não há processos com eventos no momento.</p>
-                        }
+                        <p style="color:white; opacity: 0.9;">Não há processos com eventos no momento.</p>
                     </div>
                 </div>
             </div>
         </div>
 
-
         <div class="table-container">
             <table>
                 <thead>
                     <tr>
-                        <th>Processo</th>
-                        <th>Objeto</th>
-                        <th>Data Conclusão Fase Interna</th>
-                        <th>Data Conclusão Fase externa</th>
-                        <th>Data Prevista para Conclusão do Processo</th>
-                        <th>Andamento %</th>
-                        <th>Situação do processo</th>
+                        <th><i class="fas fa-hashtag me-2"></i>Processo</th>
+                        <th><i class="fas fa-info-circle me-2"></i>Objeto</th>
+                        <th><i class="fas fa-calendar me-2"></i>Data Conclusão Fase Interna</th>
+                        <th><i class="fas fa-calendar me-2"></i>Data Conclusão Fase externa</th>
+                        <th><i class="fas fa-calendar-check me-2"></i>Data Prevista para Conclusão do Processo</th>
+                        <th><i class="fas fa-chart-line me-2"></i>Andamento %</th>
+                        <th><i class="fas fa-flag me-2"></i>Situação do processo</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var atividade in Model)
-                    {
-                        string statusClass = atividade.Situacao switch
-                        {
-                            Domain.Enums.SituacaoAtividadeEnum.Fracassado => "status-danger",
-                            Domain.Enums.SituacaoAtividadeEnum.Andamento => "status-warning",
-                            Domain.Enums.SituacaoAtividadeEnum.Exito => "status-success",
-                            _ => ""
-                        };
-
-                        <tr class="@statusClass">
-                            <td class="process-number">@atividade.NumeroProcesso</td>
-                            <td>@atividade.Objeto</td>
-                            <td>@(atividade.DataPrevisaoEmissao.HasValue?
-                                                        atividade.DataPrevisaoEmissao.Value.ToString("dd/MM/yyyy") : "")</td>
-                        <td>@(atividade.DataPrevisaoAssinatura.HasValue?
-                                                        atividade.DataPrevisaoAssinatura.Value.ToString("dd/MM/yyyy") : "")</td>
-                        <td>@(atividade.DataPrevisao.HasValue? atividade.DataPrevisao.Value.ToString("dd/MM/yyyy") : "")
-                        </td>
+                    <tr class="status-warning">
+                        <td class="process-number">0012.016499/2000-53</td>
+                        <td>Aquisição de Material de Escritório</td>
+                        <td>15/12/2024</td>
+                        <td>20/01/2025</td>
+                        <td>25/01/2025</td>
                         <td>70%</td>
-                        @*  <td>@atividade.DataConclusaoFaseInterna?.ToString("dd/MM/yyyy")</td>
-                        <td>@atividade.DataConclusaoFaseExterna?.ToString("dd/MM/yyyy")</td>
-                        <td>@atividade.DataPrevistaConclusao?.ToString("dd/MM/yyyy")</td> *@
-                            @*   <td>
-                            <div class="progress-bar-container">
-                                <div class="progress-bar" style="width:@atividade.AndamentoPorcentagem%">
-                                    @atividade.AndamentoPorcentagem%
-                                </div>
-                            </div>
-                        </td> *@
-                            <td>
-                                <div class="status">@atividade.Situacao</div>
-                            </td>
-                        </tr>
-                                        }
+                        <td>
+                            <div class="status">Andamento</div>
+                        </td>
+                    </tr>
+                    <tr class="status-success">
+                        <td class="process-number">0015.021456/2024-12</td>
+                        <td>Contratação de Serviços de Limpeza</td>
+                        <td>10/11/2024</td>
+                        <td>15/12/2024</td>
+                        <td>20/12/2024</td>
+                        <td>100%</td>
+                        <td>
+                            <div class="status">Êxito</div>
+                        </td>
+                    </tr>
+                    <tr class="status-danger">
+                        <td class="process-number">0018.025789/2024-87</td>
+                        <td>Aquisição de Equipamentos de TI</td>
+                        <td>05/10/2024</td>
+                        <td>-</td>
+                        <td>30/11/2024</td>
+                        <td>45%</td>
+                        <td>
+                            <div class="status">Fracassado</div>
+                        </td>
+                    </tr>
                 </tbody>
             </table>
         </div>
     </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.highcharts.com/highcharts.js"></script>
 
 @section Scripts {
-        <script src="https://code.highcharts.com/highcharts.js"></script>
-        <script>
-            $(document).ready(function () {
-                var atividades = @Html.Raw(atividadesJson);
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script>
+        $(document).ready(function () {
+            var atividades = @Html.Raw(atividadesJson);
 
-                var situacaoData = atividades.reduce((acc, atividade) => {
-                    if (atividade.Situacao) {
-                        var situacao = atividade.Situacao.trim();
-                        acc[situacao] = (acc[situacao] || 0) + 1;
+            var situacaoData = atividades.reduce((acc, atividade) => {
+                if (atividade.Situacao) {
+                    var situacao = atividade.Situacao.trim();
+                    acc[situacao] = (acc[situacao] || 0) + 1;
+                }
+                return acc;
+            }, {});
+
+            function processarDadosPorMes(atividades, campoData = 'DataEntrada') {
+                var dados = atividades.reduce((acc, atividade) => {
+                    var dataRef = atividade[campoData];
+
+                    if (dataRef) {
+                        var data = new Date(dataRef);
+
+                        // Verifica se a data é válida
+                        if (!isNaN(data.getTime())) {
+                            var mesAno = String(data.getMonth() + 1).padStart(2, '0') + '/' + data.getFullYear();
+                            acc[mesAno] = (acc[mesAno] || 0) + 1;
+                        }
                     }
                     return acc;
                 }, {});
 
-                function processarDadosPorMes(atividades, campoData = 'DataEntrada') {
-                    var dados = atividades.reduce((acc, atividade) => {
-                        var dataRef = atividade[campoData];
-
-                        if (dataRef) {
-                            var data = new Date(dataRef);
-
-                            // Verifica se a data é válida
-                            if (!isNaN(data.getTime())) {
-                                var mesAno = String(data.getMonth() + 1).padStart(2, '0') + '/' + data.getFullYear();
-                                acc[mesAno] = (acc[mesAno] || 0) + 1;
-                            }
-                        }
-                        return acc;
-                    }, {});
-
-                    // Ordena os meses cronologicamente
-                    var mesesOrdenados = Object.keys(dados).sort((a, b) => {
-                        var [mesA, anoA] = a.split('/').map(Number);
-                        var [mesB, anoB] = b.split('/').map(Number);
-                        return (anoA - anoB) || (mesA - mesB);
-                    });
-
-                    return { dados, mesesOrdenados };
-                }
-
-                function formatarNomeMes(mesAno) {
-                    var [mes, ano] = mesAno.split('/');
-                    var nomesMeses = [
-                        'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-                        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
-                    ];
-                    return nomesMeses[parseInt(mes) - 1] + '/' + ano;
-                }
-
-                // Função para formatar nome do mês abreviado
-                function formatarNomeMesAbrev(mesAno) {
-                    var [mes, ano] = mesAno.split('/');
-                    var nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-                        'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-                    return nomesMeses[parseInt(mes) - 1] + '/' + ano;
-                }
-
-                // Processa dados por mês (usando DataEntrada como padrão)
-                var { dados: processosPorMes, mesesOrdenados } = processarDadosPorMes(atividades, 'DataEntrada');
-
-                // Dados de situação (mantido como estava)
-                var situacaoData = atividades.reduce((acc, atividade) => {
-                    if (atividade.Situacao) {
-                        var situacao = atividade.Situacao.trim();
-                        acc[situacao] = (acc[situacao] || 0) + 1;
-                    }
-                    return acc;
-                }, {});
-
-                // Configurações de tema personalizadas
-                Highcharts.setOptions({
-                    colors: ['#2E8B57', '#4682B4', '#DAA520', '#CD5C5C', '#9370DB', '#20B2AA', '#FF6347', '#32CD32'],
-                    chart: {
-                        backgroundColor: 'transparent',
-                        style: {
-                            fontFamily: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif'
-                        }
-                    },
-                    credits: {
-                        enabled: false
-                    }
+                // Ordena os meses cronologicamente
+                var mesesOrdenados = Object.keys(dados).sort((a, b) => {
+                    var [mesA, anoA] = a.split('/').map(Number);
+                    var [mesB, anoB] = b.split('/').map(Number);
+                    return (anoA - anoB) || (mesA - mesB);
                 });
 
-                // Gráfico de Colunas - Processos por Mês
-                Highcharts.chart('unidadeGestoraChart', {
-                    chart: {
-                        type: 'bar',
-                        backgroundColor: 'transparent',
-                        borderRadius: 8,
-                        plotShadow: true,
-                        animation: {
-                            duration: 1200
-                        },
-                        spacingTop: 20,
-                        spacingBottom: 30,
-                        spacingLeft: 80,
-                        spacingRight: 60
+                return { dados, mesesOrdenados };
+            }
+
+            function formatarNomeMes(mesAno) {
+                var [mes, ano] = mesAno.split('/');
+                var nomesMeses = [
+                    'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+                ];
+                return nomesMeses[parseInt(mes) - 1] + '/' + ano;
+            }
+
+            // Função para formatar nome do mês abreviado
+            function formatarNomeMesAbrev(mesAno) {
+                var [mes, ano] = mesAno.split('/');
+                var nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+                    'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+                return nomesMeses[parseInt(mes) - 1] + '/' + ano;
+            }
+
+            // Processa dados por mês (usando DataEntrada como padrão)
+            var { dados: processosPorMes, mesesOrdenados } = processarDadosPorMes(atividades, 'DataEntrada');
+
+            // Dados de situação (mantido como estava)
+            var situacaoData = atividades.reduce((acc, atividade) => {
+                if (atividade.Situacao) {
+                    var situacao = atividade.Situacao.trim();
+                    acc[situacao] = (acc[situacao] || 0) + 1;
+                }
+                return acc;
+            }, {});
+
+            // Configurações de tema personalizadas
+            Highcharts.setOptions({
+                colors: ['#2E8B57', '#4682B4', '#DAA520', '#CD5C5C', '#9370DB', '#20B2AA', '#FF6347', '#32CD32'],
+                chart: {
+                    backgroundColor: 'transparent',
+                    style: {
+                        fontFamily: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif'
+                    }
+                },
+                credits: {
+                    enabled: false
+                }
+            });
+
+            // Gráfico de Colunas - Processos por Mês
+            Highcharts.chart('unidadeGestoraChart', {
+                chart: {
+                    type: 'bar',
+                    backgroundColor: 'transparent',
+                    borderRadius: 8,
+                    plotShadow: true,
+                    animation: {
+                        duration: 1200
                     },
+                    spacingTop: 20,
+                    spacingBottom: 30,
+                    spacingLeft: 80,
+                    spacingRight: 60
+                },
+                title: {
+                    text: '📅 Processos por Mês',
+                    style: {
+                        fontSize: '18px',
+                        fontWeight: 'bold',
+                        color: '#2c3e50'
+                    },
+                    margin: 30
+                },
+                subtitle: {
+                    text: 'Distribuição temporal dos processos iniciados',
+                    style: {
+                        fontSize: '14px',
+                        color: '#7f8c8d'
+                    }
+                },
+                xAxis: {
+                    categories: mesesOrdenados,
                     title: {
-                        text: '📅 Processos por Mês',
-                        style: {
-                            fontSize: '18px',
-                            fontWeight: 'bold',
-                            color: '#2c3e50'
-                        },
-                        margin: 30
-                    },
-                    subtitle: {
-                        text: 'Distribuição temporal dos processos iniciados',
+                        text: 'Período (Mês/Ano)',
                         style: {
                             fontSize: '14px',
-                            color: '#7f8c8d'
+                            fontWeight: 'bold',
+                            color: '#34495e'
                         }
                     },
-                    xAxis: {
-                        categories: mesesOrdenados,
-                        title: {
-                            text: 'Período (Mês/Ano)',
-                            style: {
-                                fontSize: '14px',
-                                fontWeight: 'bold',
-                                color: '#34495e'
-                            }
+                    labels: {
+                        style: {
+                            fontSize: '12px',
+                            color: '#34495e',
+                            fontWeight: '500'
                         },
-                        labels: {
+                        formatter: function () {
+                            return formatarNomeMesAbrev(this.value);
+                        }
+                    },
+                    gridLineWidth: 0,
+                    lineColor: '#bdc3c7',
+                    tickColor: '#bdc3c7',
+                    tickLength: 0
+                },
+                yAxis: {
+                    title: {
+                        text: 'Quantidade de Processos',
+                        style: {
+                            fontSize: '14px',
+                            fontWeight: 'bold',
+                            color: '#34495e'
+                        }
+                    },
+                    labels: {
+                        style: {
+                            fontSize: '12px',
+                            color: '#34495e'
+                        }
+                    },
+                    gridLineColor: '#ecf0f1',
+                    gridLineDashStyle: 'Dot',
+                    min: 0,
+                    allowDecimals: false
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(50, 50, 50, 0.95)',
+                    borderRadius: 10,
+                    borderWidth: 0,
+                    shadow: true,
+                    style: {
+                        color: '#ffffff',
+                        fontSize: '13px'
+                    },
+                    formatter: function () {
+                        var total = atividades.length;
+                        var percentage = ((this.y / total) * 100).toFixed(1);
+                        var nomeCompleto = formatarNomeMes(this.x);
+
+                        return '<div style="text-align: center;">' +
+                            '<b style="font-size: 14px; color: #3498db;">📅 ' + nomeCompleto + '</b><br/><br/>' +
+                            '<span style="font-size: 16px; font-weight: bold;">📊 ' + this.y + '</span> processos<br/>' +
+                            '<span style="color: #95a5a6;">(' + percentage + '% do total)</span>' +
+                            '</div>';
+                    },
+                    useHTML: true
+                },
+                plotOptions: {
+                    bar: {
+                        borderRadius: 6,
+                        borderWidth: 0,
+                        pointPadding: 0.15,
+                        groupPadding: 0.1,
+                        shadow: {
+                            color: 'rgba(52, 152, 219, 0.3)',
+                            offsetX: 0,
+                            offsetY: 4,
+                            opacity: 0.4,
+                            width: 6
+                        },
+                        dataLabels: {
+                            enabled: true,
+                            color: '#2c3e50',
                             style: {
                                 fontSize: '12px',
-                                color: '#34495e',
-                                fontWeight: '500'
+                                fontWeight: 'bold',
+                                textOutline: '1px contrast',
+                                textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
+                            },
+                            inside: false,
+                            align: 'left',
+                            x: 5,
+                            formatter: function () {
+                                return this.y > 0 ? '<b>' + this.y + '</b>' : '';
+                            }
+                        },
+                        animation: {
+                            duration: 1200,
+                            easing: 'easeOutQuart'
+                        },
+                        colorByPoint: false,
+                        gradient: true,
+                        color: {
+                            linearGradient: { x1: 0, y1: 0, x2: 1, y2: 0 },
+                            stops: [
+                                [0, '#3498db'],
+                                [0.5, '#2980b9'],
+                                [1, '#1f4e79']
+                            ]
+                        },
+                        states: {
+                            hover: {
+                                color: {
+                                    linearGradient: { x1: 0, y1: 0, x2: 1, y2: 0 },
+                                    stops: [
+                                        [0, '#5dade2'],
+                                        [0.5, '#3498db'],
+                                        [1, '#2874a6']
+                                    ]
+                                },
+                                shadow: {
+                                    color: 'rgba(52, 152, 219, 0.5)',
+                                    offsetX: 0,
+                                    offsetY: 6,
+                                    opacity: 0.6,
+                                    width: 8
+                                }
+                            }
+                        }
+                    },
+                    series: {
+                        cursor: 'pointer',
+                        point: {
+                            events: {
+                                click: function () {
+                                    var mesClicado = formatarNomeMes(this.category);
+                                    console.log('Mês selecionado:', mesClicado, '- Processos:', this.y);
+                                }
+                            }
+                        }
+                    }
+                },
+                series: [{
+                    name: 'Processos por Mês',
+                    data: mesesOrdenados.map(mes => processosPorMes[mes]),
+                    showInLegend: false
+                }],
+                responsive: {
+                    rules: [{
+                        condition: {
+                            maxWidth: 768
+                        },
+                        chartOptions: {
+                            chart: {
+                                spacingLeft: 60,
+                                spacingRight: 50
+                            },
+                            xAxis: {
+                                labels: {
+                                    style: {
+                                        fontSize: '10px'
+                                    }
+                                }
+                            },
+                            plotOptions: {
+                                bar: {
+                                    dataLabels: {
+                                        style: {
+                                            fontSize: '11px'
+                                        },
+                                        color: '#2c3e50'
+                                    }
+                                }
+                            }
+                        }
+                    }, {
+                        condition: {
+                            maxWidth: 480
+                        },
+                        chartOptions: {
+                            chart: {
+                                spacingLeft: 50,
+                                spacingRight: 40
+                            },
+                            title: {
+                                style: {
+                                    fontSize: '16px'
+                                }
+                            },
+                            subtitle: {
+                                style: {
+                                    fontSize: '12px'
+                                }
+                            },
+                            plotOptions: {
+                                bar: {
+                                    dataLabels: {
+                                        enabled: false
+                                    }
+                                }
+                            }
+                        }
+                    }]
+                }
+            });
+
+            // Gráfico de Situação dos Processos
+            Highcharts.chart('situacaoChart', {
+                chart: {
+                    type: 'bar',
+                    backgroundColor: 'transparent',
+                    borderRadius: 8,
+                    plotShadow: true,
+                    animation: {
+                        duration: 1200
+                    },
+                    spacingTop: 20,
+                    spacingRight: 40,
+                    spacingBottom: 20,
+                    spacingLeft: 40
+                },
+                title: {
+                    text: 'Situação dos Processos',
+                    style: {
+                        fontSize: '18px',
+                        fontWeight: 'bold',
+                        color: '#2c3e50'
+                    },
+                    margin: 30
+                },
+                subtitle: {
+                    text: 'Distribuição por status atual',
+                    style: {
+                        fontSize: '14px',
+                        color: '#7f8c8d'
+                    }
+                },
+                xAxis: {
+                    categories: Object.entries(situacaoData).map(([key, value]) => {
+                        let iconColor = '⚪';
+                        if (key.includes('Andamento')) iconColor = '🟡';
+                        else if (key.includes('Deserto')) iconColor = '🟤';
+                        else if (key.includes('Êxito') || key.includes('Exito')) iconColor = '🟢';
+                        else if (key.includes('Finalizado parcial')) iconColor = '🔵';
+                        else if (key.includes('Fracassado')) iconColor = '🔴';
+                        else if (key.includes('Retorno de fase')) iconColor = '🟠';
+                        else if (key.includes('Revogado')) iconColor = '⚫';
+                        else if (key.includes('Suspenso')) iconColor = '🟣';
+                        else if (key.includes('Termo de Encerramento')) iconColor = '🟦';
+                        return iconColor + ' ' + key;
+                    }),
+                    title: {
+                        text: null
+                    },
+                    labels: {
+                        style: {
+                            fontSize: '13px',
+                            fontWeight: 'bold',
+                            color: '#34495e'
+                        }
+                    },
+                    gridLineWidth: 0,
+                    lineColor: '#bdc3c7',
+                    tickLength: 0
+                },
+                yAxis: {
+                    title: {
+                        text: 'Quantidade de Processos',
+                        style: {
+                            fontSize: '14px',
+                            fontWeight: 'bold',
+                            color: '#34495e'
+                        }
+                    },
+                    labels: {
+                        style: {
+                            fontSize: '12px',
+                            color: '#34495e'
+                        }
+                    },
+                    gridLineColor: '#ecf0f1',
+                    gridLineDashStyle: 'Dot',
+                    min: 0
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(50, 50, 50, 0.9)',
+                    borderRadius: 8,
+                    borderWidth: 0,
+                    shadow: true,
+                    style: {
+                        color: '#ffffff',
+                        fontSize: '13px'
+                    },
+                    formatter: function () {
+                        var total = Object.values(situacaoData).reduce((a, b) => a + b, 0);
+                        var percentage = ((this.y / total) * 100).toFixed(1);
+                        return '<b>' + this.series.name + '</b><br/>' +
+                            this.category.replace(/[🟡🟢🔴⚪]\s/, '') + '<br/>' +
+                            'Quantidade: <b>' + this.y + '</b><br/>' +
+                            'Percentual: <b>' + percentage + '%</b>';
+                    }
+                },
+                plotOptions: {
+                    bar: {
+                        borderRadius: 6,
+                        borderWidth: 0,
+                        pointPadding: 0.15,
+                        groupPadding: 0.1,
+                        shadow: {
+                            color: 'rgba(0,0,0,0.1)',
+                            offsetX: 2,
+                            offsetY: 2,
+                            opacity: 0.3,
+                            width: 3
+                        },
+                        dataLabels: {
+                            enabled: true,
+                            color: '#ffffff',
+                            style: {
+                                fontSize: '12px',
+                                fontWeight: 'bold',
+                                textOutline: 'none'
                             },
                             formatter: function () {
-                                return formatarNomeMesAbrev(this.value);
-                            }
-                        },
-                        gridLineWidth: 0,
-                        lineColor: '#bdc3c7',
-                        tickColor: '#bdc3c7',
-                        tickLength: 0
-                    },
-                    yAxis: {
-                        title: {
-                            text: 'Quantidade de Processos',
-                            style: {
-                                fontSize: '14px',
-                                fontWeight: 'bold',
-                                color: '#34495e'
-                            }
-                        },
-                        labels: {
-                            style: {
-                                fontSize: '12px',
-                                color: '#34495e'
-                            }
-                        },
-                        gridLineColor: '#ecf0f1',
-                        gridLineDashStyle: 'Dot',
-                        min: 0,
-                        allowDecimals: false
-                    },
-                    tooltip: {
-                        backgroundColor: 'rgba(50, 50, 50, 0.95)',
-                        borderRadius: 10,
-                        borderWidth: 0,
-                        shadow: true,
-                        style: {
-                            color: '#ffffff',
-                            fontSize: '13px'
-                        },
-                        formatter: function () {
-                            var total = atividades.length;
-                            var percentage = ((this.y / total) * 100).toFixed(1);
-                            var nomeCompleto = formatarNomeMes(this.x);
-
-                            return '<div style="text-align: center;">' +
-                                '<b style="font-size: 14px; color: #3498db;">📅 ' + nomeCompleto + '</b><br/><br/>' +
-                                '<span style="font-size: 16px; font-weight: bold;">📊 ' + this.y + '</span> processos<br/>' +
-                                '<span style="color: #95a5a6;">(' + percentage + '% do total)</span>' +
-                                '</div>';
-                        },
-                        useHTML: true
-                    },
-                    plotOptions: {
-                        bar: {
-                            borderRadius: 6,
-                            borderWidth: 0,
-                            pointPadding: 0.15,
-                            groupPadding: 0.1,
-                            shadow: {
-                                color: 'rgba(52, 152, 219, 0.3)',
-                                offsetX: 0,
-                                offsetY: 4,
-                                opacity: 0.4,
-                                width: 6
+                                var total = Object.values(situacaoData).reduce((a, b) => a + b, 0);
+                                var percentage = ((this.y / total) * 100).toFixed(1);
+                                return this.y + ' (' + percentage + '%)';
                             },
-                            dataLabels: {
-                                enabled: true,
-                                color: '#2c3e50',
-                                style: {
-                                    fontSize: '12px',
-                                    fontWeight: 'bold',
-                                    textOutline: '1px contrast',
-                                    textShadow: '1px 1px 2px rgba(255,255,255,0.8)'
-                                },
-                                inside: false,
-                                align: 'left',
-                                x: 5,
-                                formatter: function () {
-                                    return this.y > 0 ? '<b>' + this.y + '</b>' : '';
-                                }
-                            },
-                            animation: {
-                                duration: 1200,
-                                easing: 'easeOutQuart'
-                            },
-                            colorByPoint: false,
-                            gradient: true,
-                            color: {
-                                linearGradient: { x1: 0, y1: 0, x2: 1, y2: 0 },
-                                stops: [
-                                    [0, '#3498db'],
-                                    [0.5, '#2980b9'],
-                                    [1, '#1f4e79']
-                                ]
-                            },
-                            states: {
-                                hover: {
-                                    color: {
-                                        linearGradient: { x1: 0, y1: 0, x2: 1, y2: 0 },
-                                        stops: [
-                                            [0, '#5dade2'],
-                                            [0.5, '#3498db'],
-                                            [1, '#2874a6']
-                                        ]
-                                    },
-                                    shadow: {
-                                        color: 'rgba(52, 152, 219, 0.5)',
-                                        offsetX: 0,
-                                        offsetY: 6,
-                                        opacity: 0.6,
-                                        width: 8
-                                    }
-                                }
-                            }
+                            inside: true,
+                            align: 'right'
                         },
-                        series: {
-                            cursor: 'pointer',
-                            point: {
-                                events: {
-                                    click: function () {
-                                        var mesClicado = formatarNomeMes(this.category);
-                                        console.log('Mês selecionado:', mesClicado, '- Processos:', this.y);
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    series: [{
-                        name: 'Processos por Mês',
-                        data: mesesOrdenados.map(mes => processosPorMes[mes]),
-                        showInLegend: false
-                    }],
-                    responsive: {
-                        rules: [{
-                            condition: {
-                                maxWidth: 768
-                            },
-                            chartOptions: {
-                                chart: {
-                                    spacingLeft: 60,
-                                    spacingRight: 50
-                                },
-                                xAxis: {
-                                    labels: {
-                                        style: {
-                                            fontSize: '10px'
-                                        }
-                                    }
-                                },
-                                plotOptions: {
-                                    bar: {
-                                        dataLabels: {
-                                            style: {
-                                                fontSize: '11px'
-                                            },
-                                            color: '#2c3e50'
-                                        }
-                                    }
-                                }
-                            }
-                        }, {
-                            condition: {
-                                maxWidth: 480
-                            },
-                            chartOptions: {
-                                chart: {
-                                    spacingLeft: 50,
-                                    spacingRight: 40
-                                },
-                                title: {
-                                    style: {
-                                        fontSize: '16px'
-                                    }
-                                },
-                                subtitle: {
-                                    style: {
-                                        fontSize: '12px'
-                                    }
-                                },
-                                plotOptions: {
-                                    bar: {
-                                        dataLabels: {
-                                            enabled: false
-                                        }
-                                    }
-                                }
-                            }
-                        }]
-                    }
-                });
-
-                // Gráfico de Situação dos Processos
-                Highcharts.chart('situacaoChart', {
-                    chart: {
-                        type: 'bar',
-                        backgroundColor: 'transparent',
-                        borderRadius: 8,
-                        plotShadow: true,
                         animation: {
-                            duration: 1200
-                        },
-                        spacingTop: 20,
-                        spacingRight: 40,
-                        spacingBottom: 20,
-                        spacingLeft: 40
-                    },
-                    title: {
-                        text: 'Situação dos Processos',
-                        style: {
-                            fontSize: '18px',
-                            fontWeight: 'bold',
-                            color: '#2c3e50'
-                        },
-                        margin: 30
-                    },
-                    subtitle: {
-                        text: 'Distribuição por status atual',
-                        style: {
-                            fontSize: '14px',
-                            color: '#7f8c8d'
+                            duration: 1200,
+                            easing: 'easeOutQuart'
                         }
                     },
-                    xAxis: {
-                        categories: Object.entries(situacaoData).map(([key, value]) => {
-                            let iconColor = '⚪';
-                            if (key.includes('Andamento')) iconColor = '🟡';
-                            else if (key.includes('Deserto')) iconColor = '🟤';
-                            else if (key.includes('Êxito') || key.includes('Exito')) iconColor = '🟢';
-                            else if (key.includes('Finalizado parcial')) iconColor = '🔵';
-                            else if (key.includes('Fracassado')) iconColor = '🔴';
-                            else if (key.includes('Retorno de fase')) iconColor = '🟠';
-                            else if (key.includes('Revogado')) iconColor = '⚫';
-                            else if (key.includes('Suspenso')) iconColor = '🟣';
-                            else if (key.includes('Termo de Encerramento')) iconColor = '🟦';
-                            return iconColor + ' ' + key;
-                        }),
-                        title: {
-                            text: null
-                        },
-                        labels: {
-                            style: {
-                                fontSize: '13px',
-                                fontWeight: 'bold',
-                                color: '#34495e'
+                    series: {
+                        cursor: 'pointer',
+                        states: {
+                            hover: {
+                                brightness: 0.1
                             }
-                        },
-                        gridLineWidth: 0,
-                        lineColor: '#bdc3c7',
-                        tickLength: 0
-                    },
-                    yAxis: {
-                        title: {
-                            text: 'Quantidade de Processos',
-                            style: {
-                                fontSize: '14px',
-                                fontWeight: 'bold',
-                                color: '#34495e'
-                            }
-                        },
-                        labels: {
-                            style: {
-                                fontSize: '12px',
-                                color: '#34495e'
-                            }
-                        },
-                        gridLineColor: '#ecf0f1',
-                        gridLineDashStyle: 'Dot',
-                        min: 0
-                    },
-                    tooltip: {
-                        backgroundColor: 'rgba(50, 50, 50, 0.9)',
-                        borderRadius: 8,
-                        borderWidth: 0,
-                        shadow: true,
-                        style: {
-                            color: '#ffffff',
-                            fontSize: '13px'
-                        },
-                        formatter: function () {
-                            var total = Object.values(situacaoData).reduce((a, b) => a + b, 0);
-                            var percentage = ((this.y / total) * 100).toFixed(1);
-                            return '<b>' + this.series.name + '</b><br/>' +
-                                this.category.replace(/[🟡🟢🔴⚪]\s/, '') + '<br/>' +
-                                'Quantidade: <b>' + this.y + '</b><br/>' +
-                                'Percentual: <b>' + percentage + '%</b>';
                         }
-                    },
-                    plotOptions: {
-                        bar: {
-                            borderRadius: 6,
-                            borderWidth: 0,
-                            pointPadding: 0.15,
-                            groupPadding: 0.1,
+                    }
+                },
+                legend: {
+                    enabled: false
+                },
+                series: [{
+                    name: 'Processos',
+                    colorByPoint: true,
+                    data: Object.entries(situacaoData).map(([key, value]) => {
+                        let cor = '#95a5a6'; // Cor padrão (cinza)
+
+                        // Mapeamento completo de cores para cada situação
+                        if (key.includes('Andamento')) {
+                            cor = '#f39c12'; // Laranja - Em progresso
+                        } else if (key.includes('Deserto')) {
+                            cor = '#8b4513'; // Marrom - Sem licitantes
+                        } else if (key.includes('Êxito') || key.includes('Exito')) {
+                            cor = '#27ae60'; // Verde - Sucesso
+                        } else if (key.includes('Finalizado parcial')) {
+                            cor = '#3498db'; // Azul - Parcialmente concluído
+                        } else if (key.includes('Fracassado')) {
+                            cor = '#e74c3c'; // Vermelho - Insucesso
+                        } else if (key.includes('Retorno de fase')) {
+                            cor = '#e67e22'; // Laranja escuro - Retornado
+                        } else if (key.includes('Revogado')) {
+                            cor = '#2c3e50'; // Cinza escuro - Cancelado
+                        } else if (key.includes('Suspenso')) {
+                            cor = '#9b59b6'; // Roxo - Pausado
+                        } else if (key.includes('Termo de Encerramento')) {
+                            cor = '#1abc9c'; // Verde água - Finalizado oficialmente
+                        }
+
+                        return {
+                            y: value,
+                            color: cor,
+                            borderColor: cor,
                             shadow: {
-                                color: 'rgba(0,0,0,0.1)',
-                                offsetX: 2,
-                                offsetY: 2,
-                                opacity: 0.3,
-                                width: 3
-                            },
-                            dataLabels: {
-                                enabled: true,
-                                color: '#ffffff',
-                                style: {
-                                    fontSize: '12px',
-                                    fontWeight: 'bold',
-                                    textOutline: 'none'
-                                },
-                                formatter: function () {
-                                    var total = Object.values(situacaoData).reduce((a, b) => a + b, 0);
-                                    var percentage = ((this.y / total) * 100).toFixed(1);
-                                    return this.y + ' (' + percentage + '%)';
-                                },
-                                inside: true,
-                                align: 'right'
-                            },
-                            animation: {
-                                duration: 1200,
-                                easing: 'easeOutQuart'
-                            }
-                        },
-                        series: {
-                            cursor: 'pointer',
-                            states: {
-                                hover: {
-                                    brightness: 0.1
-                                }
-                            }
-                        }
-                    },
-                    legend: {
-                        enabled: false
-                    },
-                    series: [{
-                        name: 'Processos',
-                        colorByPoint: true,
-                        data: Object.entries(situacaoData).map(([key, value]) => {
-                            let cor = '#95a5a6'; // Cor padrão (cinza)
-
-                            // Mapeamento completo de cores para cada situação
-                            if (key.includes('Andamento')) {
-                                cor = '#f39c12'; // Laranja - Em progresso
-                            } else if (key.includes('Deserto')) {
-                                cor = '#8b4513'; // Marrom - Sem licitantes
-                            } else if (key.includes('Êxito') || key.includes('Exito')) {
-                                cor = '#27ae60'; // Verde - Sucesso
-                            } else if (key.includes('Finalizado parcial')) {
-                                cor = '#3498db'; // Azul - Parcialmente concluído
-                            } else if (key.includes('Fracassado')) {
-                                cor = '#e74c3c'; // Vermelho - Insucesso
-                            } else if (key.includes('Retorno de fase')) {
-                                cor = '#e67e22'; // Laranja escuro - Retornado
-                            } else if (key.includes('Revogado')) {
-                                cor = '#2c3e50'; // Cinza escuro - Cancelado
-                            } else if (key.includes('Suspenso')) {
-                                cor = '#9b59b6'; // Roxo - Pausado
-                            } else if (key.includes('Termo de Encerramento')) {
-                                cor = '#1abc9c'; // Verde água - Finalizado oficialmente
-                            }
-
-                            return {
-                                y: value,
                                 color: cor,
-                                borderColor: cor,
-                                shadow: {
-                                    color: cor,
-                                    opacity: 0.3
-                                }
-                            };
-                        })
-                    }],
-                    responsive: {
-                        rules: [{
-                            condition: {
-                                maxWidth: 768
+                                opacity: 0.3
+                            }
+                        };
+                    })
+                }],
+                responsive: {
+                    rules: [{
+                        condition: {
+                            maxWidth: 768
+                        },
+                        chartOptions: {
+                            chart: {
+                                spacingLeft: 20,
+                                spacingRight: 20
                             },
-                            chartOptions: {
-                                chart: {
-                                    spacingLeft: 20,
-                                    spacingRight: 20
-                                },
-                                xAxis: {
-                                    labels: {
+                            xAxis: {
+                                labels: {
+                                    style: {
+                                        fontSize: '11px'
+                                    }
+                                }
+                            },
+                            plotOptions: {
+                                bar: {
+                                    dataLabels: {
                                         style: {
                                             fontSize: '11px'
                                         }
                                     }
-                                },
-                                plotOptions: {
-                                    bar: {
-                                        dataLabels: {
-                                            style: {
-                                                fontSize: '11px'
-                                            }
-                                        }
-                                    }
                                 }
                             }
-                        }, {
-                            condition: {
-                                maxWidth: 480
+                        }
+                    }, {
+                        condition: {
+                            maxWidth: 480
+                        },
+                        chartOptions: {
+                            chart: {
+                                spacingLeft: 15,
+                                spacingRight: 15
                             },
-                            chartOptions: {
-                                chart: {
-                                    spacingLeft: 15,
-                                    spacingRight: 15
-                                },
-                                xAxis: {
-                                    labels: {
-                                        style: {
-                                            fontSize: '10px'
-                                        }
+                            xAxis: {
+                                labels: {
+                                    style: {
+                                        fontSize: '10px'
                                     }
-                                },
-                                plotOptions: {
-                                    bar: {
-                                        dataLabels: {
-                                            enabled: false
-                                        }
+                                }
+                            },
+                            plotOptions: {
+                                bar: {
+                                    dataLabels: {
+                                        enabled: false
                                     }
                                 }
                             }
-                        }]
-                    }
-                });
-
-                // Aplica a máscara de entrada no campo de processo
-                $('.mascara-processo').inputmask({
-                    mask: "9999.999999/9999-99[[-C9]]"
-                });
-
-                // Adiciona animação de fade-in aos gráficos
-                $('.charts-container .chart-box').hide().fadeIn(1000);
-
-                // Adiciona efeito hover nos containers dos gráficos
-                $('.chart-box').hover(
-                    function () {
-                        $(this).css({
-                            'transform': 'translateY(-2px)',
-                            'box-shadow': '0 8px 25px rgba(0,0,0,0.15)',
-                            'transition': 'all 0.3s ease'
-                        });
-                    },
-                    function () {
-                        $(this).css({
-                            'transform': 'translateY(0)',
-                            'box-shadow': '0 4px 15px rgba(0,0,0,0.1)',
-                            'transition': 'all 0.3s ease'
-                        });
-                    }
-                );
+                        }
+                    }]
+                }
             });
-        </script>
+
+            // Aplica a máscara de entrada no campo de processo
+            $('.mascara-processo').inputmask({
+                mask: "9999.999999/9999-99[[-C9]]"
+            });
+
+            // Adiciona animação de fade-in aos gráficos
+            $('.charts-container .chart-box').hide().fadeIn(1000);
+
+            // Adiciona efeito hover nos containers dos gráficos
+            $('.chart-box').hover(
+                function () {
+                    $(this).css({
+                        'transform': 'translateY(-2px)',
+                        'box-shadow': '0 8px 25px rgba(0,0,0,0.15)',
+                        'transition': 'all 0.3s ease'
+                    });
+                },
+                function () {
+                    $(this).css({
+                        'transform': 'translateY(0)',
+                        'box-shadow': '0 4px 15px rgba(0,0,0,0.1)',
+                        'transition': 'all 0.3s ease'
+                    });
+                }
+            );
+        });
+    </script>
 
 }
