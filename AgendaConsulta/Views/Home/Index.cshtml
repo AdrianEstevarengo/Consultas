@@ -231,13 +231,16 @@
                 <input type="date" id="dataInicial" name="dataInicial" class="form-control">
             </div>
         </div>
-        <div id="subObjetoGroup" class="form-group">
-            <label for="SubObjeto" class="control-label">Subobjetos</label>
-            <select class="form-control" id="SubObjeto" name="SubObjeto"
-                    asp-items="Html.GetEnumSelectList<SubObjetoAtividadeEnum>()">
-                <option value="">Selecione...</option>
-            </select>
+        <div class="search-group">
+            <div id="subObjetoGroup" class="form-group">
+                <label for="SubObjeto" class="form-label fw-bold">Sub Objetos</label>
+                <select class="form-control" id="SubObjeto" name="SubObjeto"
+                        asp-items="Html.GetEnumSelectList<SubObjetoAtividadeEnum>()">
+                    <option value="">Selecione...</option>
+                </select>
+            </div>
         </div>
+  
         <!-- Campo de Data Final -->
         <div class="search-group">
             <label class="form-label fw-bold">
