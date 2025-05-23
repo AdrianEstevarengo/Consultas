@@ -754,29 +754,5 @@
                 );
             });
         </script>
-        // Adiciona efeito hover nos containers dos gráficos
-        $('.chart-box').hover(
-        function () {
-        $(this).css({
-        'transform': 'translateY(-2px)',
-        'box-shadow': '0 8px 25px rgba(0,0,0,0.15)',
-        'transition': 'all 0.3s ease'
-        });
-        },
-        function () {
-        $(this).css({
-        'transform': 'translateY(0)',
-        'box-shadow': '0 4px 15px rgba(0,0,0,0.1)',
-        'transition': 'all 0.3s ease'
-        });
-        }
-        );
-        // Aplica a máscara de entrada no campo de processo
-        $('.mascara-processo').inputmask({
-        mask: "9999.999999/9999-99[[-C9]]"
-        });
 
 }
-);
-</script>
-    }
