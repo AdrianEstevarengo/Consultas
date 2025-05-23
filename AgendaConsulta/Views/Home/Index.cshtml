@@ -1,4 +1,5 @@
 ﻿@using Aion.ViewModels
+@using Domain.Enums
 @model List<AtividadeViewModel>
 
 @{
@@ -230,7 +231,13 @@
                 <input type="date" id="dataInicial" name="dataInicial" class="form-control">
             </div>
         </div>
-
+        <div id="subObjetoGroup" class="form-group">
+            <label for="SubObjeto" class="control-label">Subobjetos</label>
+            <select class="form-control" id="SubObjeto" name="SubObjeto"
+                    asp-items="Html.GetEnumSelectList<SubObjetoAtividadeEnum>()">
+                <option value="">Selecione...</option>
+            </select>
+        </div>
         <!-- Campo de Data Final -->
         <div class="search-group">
             <label class="form-label fw-bold">
@@ -719,6 +726,7 @@
                     numeroProcesso: document.getElementById('NumeroProcesso').value,
                     dataInicial: document.getElementById('dataInicial').value || null,
                     dataFinal: document.getElementById('dataFinal').value || null,
+                    subObjeto: document.getElementById('SubObjeto').value || null,
                     emAndamento: document.getElementById('in-progress').checked,
                     concluidos: document.getElementById('completed').checked,
                     atrasados: document.getElementById('delayed') ? document.getElementById('delayed').checked : false
@@ -761,7 +769,7 @@
             // ============== EVENT LISTENERS ==============
 
             // Event listeners para os campos de filtro com debounce
-            $('#searchInput, #NumeroProcesso, #dataInicial, #dataFinal, #in-progress, #completed, #delayed')
+            $('#searchInput, #NumeroProcesso, #dataInicial, #dataFinal, #SubObjeto, #in-progress, #completed, #delayed')
                 .on('input change', function() {
                     // Debounce para evitar muitas requisições
                     clearTimeout(window.searchTimeout);

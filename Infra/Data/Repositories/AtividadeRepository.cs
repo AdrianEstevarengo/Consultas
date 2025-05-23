@@ -19,9 +19,9 @@ namespace Infra.Data.Repositories
             : base(context) { }
 
         public async Task<IEnumerable<Atividade>> BuscarAtividadesPorTermo(
-            ConsultaDto consulta,
-            string ug
-        )
+      ConsultaDto consulta,
+      string ug
+  )
         {
             var query = _context
                 .Atividades.Where(a => a.UnidadeGestora!.Sigla == ug)
@@ -33,24 +33,26 @@ namespace Infra.Data.Repositories
                     string.IsNullOrEmpty(consulta.NumeroProcesso)
                     || a.NumeroProcesso.Contains(consulta.NumeroProcesso)
                 )
+                // NOVO: Filtro por SubObjeto
+                .Where(a =>
+                    string.IsNullOrEmpty(consulta.SubObjeto.ToString())
+                    || a.SubObjeto == consulta.SubObjeto.ToString()
+                )
                 .Where(a => !consulta.DataInicial.HasValue || a.DataEntrada >= consulta.DataInicial)
                 .Where(a => !consulta.DataFinal.HasValue || a.DataEntrada <= consulta.DataFinal);
 
             var atividades = await query.ToListAsync();
 
             var situacoesPermitidas = new List<string>();
-
             if (consulta.EmAndamento)
             {
                 situacoesPermitidas.Add(SituacaoAtividadeEnum.Andamento.ToString());
             }
-
             if (consulta.Concluidos)
             {
                 situacoesPermitidas.Add(SituacaoAtividadeEnum.Exito.ToString());
                 situacoesPermitidas.Add(SituacaoAtividadeEnum.Finalizado_parcial.ToString());
             }
-
             if (consulta.Atrasados)
             {
                 atividades = atividades
@@ -66,7 +68,6 @@ namespace Infra.Data.Repositories
                     .Where(a => situacoesPermitidas.Contains(a.Situacao))
                     .ToList();
             }
-
             return atividades;
         }
 
