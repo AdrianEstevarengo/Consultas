@@ -1,5 +1,6 @@
 ﻿using Aion.ViewModels;
 using AionRhC_.Models.ViewModels;
+using AionRhC_.Models.ViewModels;
 using Domain.DTOs;
 using Domain.Entities;
 using Domain.Enums;
@@ -40,7 +41,9 @@ namespace Aion.Factories
 
         public static AtividadeViewModel EntityParaAtividadeViewModel(Atividade entity)
         {
-            var ultimoEvento = entity.Eventos?.OrderByDescending(e => e.DataInicial).FirstOrDefault();
+            var ultimoEvento = entity
+                .Eventos?.OrderByDescending(e => e.DataInicial)
+                .FirstOrDefault();
 
             return new AtividadeViewModel
             {
@@ -65,14 +68,24 @@ namespace Aion.Factories
                 DataPrevisaoEmissao = entity.DataPrevisaoEmissao,
                 IdPNCP = entity.IdPNCP,
                 EstaNaMesa = entity.EstaNaMesa,
-                UnidadeGestora = entity.UnidadeGestora != null ? UnidadeGestoraFactory.EntityParaUnidadeGestoraViewModel(entity.UnidadeGestora) : new UnidadeGestoraViewModel(),
-                Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>(),
+                UnidadeGestora =
+                    entity.UnidadeGestora != null
+                        ? UnidadeGestoraFactory.EntityParaUnidadeGestoraViewModel(
+                            entity.UnidadeGestora
+                        )
+                        : new UnidadeGestoraViewModel(),
+                //Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>(),
                 UnidadesExternas = new List<UnidadeGestoraViewModel>(),
-                UltimoEvento = ultimoEvento != null ? EventoFactory.EntityParaEventoViewModel(ultimoEvento) : null,
+                UltimoEvento =
+                    ultimoEvento != null
+                        ? EventoFactory.EntityParaEventoViewModel(ultimoEvento)
+                        : null,
             };
         }
 
-        public static AtividadeViewModel AtividadeCardDtoParaAtividadeViewModel(AtividadeCardDto entity)
+        public static AtividadeViewModel AtividadeCardDtoParaAtividadeViewModel(
+            AtividadeCardDto entity
+        )
         {
             return new AtividadeViewModel
             {
@@ -95,12 +108,19 @@ namespace Aion.Factories
                 DataPrevisao = entity.DataPrevisao,
                 IdPNCP = entity.IdPNCP,
                 EstaNaMesa = entity.EstaNaMesa,
-                UnidadeGestora = entity.UnidadeGestora != null ? UnidadeGestoraFactory.EntityParaUnidadeGestoraViewModel(entity.UnidadeGestora) : new UnidadeGestoraViewModel(),
+                UnidadeGestora =
+                    entity.UnidadeGestora != null
+                        ? UnidadeGestoraFactory.EntityParaUnidadeGestoraViewModel(
+                            entity.UnidadeGestora
+                        )
+                        : new UnidadeGestoraViewModel(),
                 //UltimoEvento = entity.UltimoEvento != null ? EventoFactory.EventoDtoParaEventoViewModel(entity.UltimoEvento) : null,
             };
         }
 
-        public static List<AtividadeViewModel> ListEntityParaListAtividadeViewModel(IEnumerable<Atividade> entities)
+        public static List<AtividadeViewModel> ListEntityParaListAtividadeViewModel(
+            IEnumerable<Atividade> entities
+        )
         {
             var viewModels = new List<AtividadeViewModel>();
 
@@ -113,7 +133,9 @@ namespace Aion.Factories
             return viewModels;
         }
 
-        public static List<AtividadeViewModel> ListAtividadeCardDtoParaListAtividadeViewModel(IEnumerable<AtividadeCardDto> entities)
+        public static List<AtividadeViewModel> ListAtividadeCardDtoParaListAtividadeViewModel(
+            IEnumerable<AtividadeCardDto> entities
+        )
         {
             var viewModels = new List<AtividadeViewModel>();
 
@@ -125,6 +147,5 @@ namespace Aion.Factories
 
             return viewModels;
         }
-
     }
 }
