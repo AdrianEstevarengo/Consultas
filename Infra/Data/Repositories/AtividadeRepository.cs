@@ -73,9 +73,11 @@ namespace Infra.Data.Repositories
         public async Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug)
         {
             return await _context
-                .Atividades.Include(a => a.UnidadeGestora)
-                .Where(a => a.UnidadeGestora!.Sigla == ug) // ou .Nome == ug dependendo da propriedade
+                .Atividades.Where(a => a.UnidadeGestora!.Sigla == ug)
                 .OrderByDescending(a => a.DataEntrada)
+                .Include(a => a.UnidadeGestora)
+                .Include(a => a.Eventos)
+                .ThenInclude(e => e.TipoEvento)
                 .ToListAsync();
         }
 

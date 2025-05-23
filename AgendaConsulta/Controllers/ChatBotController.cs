@@ -20,7 +20,29 @@ namespace AgendaConsulta.Controllers
 
             // Saudações
             if (message.Contains("olá") || message.Contains("oi") || message.Contains("bom dia") || message.Contains("boa tarde") || message.Contains("boa noite"))
-                return BotMessage("Olá! Eu sou o Supel Dog, assistente virtual da Superintendência de Compras e Licitações de Rondônia. Em que posso ajudar?");
+            {
+                var messageHtml = BotMessage("Olá! Eu sou o Supel Dog, assistente virtual da Superintendência de Compras e Licitações de Rondônia. Em que posso ajudar?");
+                var buttonsHtml = @"
+        <div class='chat-options'>
+            <button onclick='sendBotMessage(""detalhe de processo"")'>Detalhe de Processo</button>
+            <button onclick='sendBotMessage(""andamento de processo"")'>Andamento de Processo</button>
+            <button onclick='sendBotMessage(""outra"")'>Outra</button>
+        </div>
+        <script>
+            function sendBotMessage(message) {
+                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        const chat = document.getElementById('chat-messages');
+                        chat.innerHTML += html;
+                        chat.scrollTop = chat.scrollHeight;
+                    });
+            }
+        </script>
+    ";
+                return messageHtml + buttonsHtml;
+            }
+
 
             // Perguntas sobre processo
             if (message.Contains("processo") || message.Contains("número do processo") || message.Contains("acompanhar processo"))

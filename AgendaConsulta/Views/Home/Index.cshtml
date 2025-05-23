@@ -4,6 +4,10 @@
 @{
     var atividadesJson = ViewBag.AtividadesJson;
     ViewData["Title"] = "Index";
+
+    var hoje = DateTime.Now;
+    var trintaDiasParaFrente = hoje.AddDays(30);
+    var trintaDiasParaTras = hoje.AddDays(-30);
 }
 
 <div class="container">
@@ -84,174 +88,149 @@
         </div>
     </div>
 
+
+
     <div class="alerts-section">
-        <div class="alerts-header">
-            <span class="alert-icon">⚠️</span>
-            QUADRO DE AVISOS
+        <div class="tab-pane fade show active" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+            <div class="row justify-content-center my-5">
+                <div class="col-12">
+                    <div class="quadro-atividades-urgentes">
+                        <h4 class="alerts-header">
+                            <span class="alert-icon">⚠️</span>
+                            QUADRO DE AVISOS
+                        </h4>
+                        @if (Model != null && Model.Any(m => m.Eventos != null && m.Eventos.Any()))
+                        {
+                            <div class="row">
+                                @foreach (var processo in Model.Where(m => m.Eventos != null && m.Eventos.Any()))
+                                {
+                                    @await Html.PartialAsync("_CardAtividadePrioridade", processo)
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p style="color:white">Não há processos com eventos no momento.</p>
+                        }
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="alert-item">0012.016499/2000-53 está atrasado 2 dias</div>
-        <div class="alert-item">0012.016499/2000-53 está sem data de evento</div>
-        <div class="alert-item">0012.016499/2000-53 sem movimentação a 5 dias</div>
-        <div class="alert-item">0012.016499/2000-53 está atrasado em fase externa</div>
-    </div>
 
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Processo</th>
-                    <th>Objeto</th>
-                    <th>Data Conclusão Fase Interna</th>
-                    <th>Data Conclusão Fase externa</th>
-                    <th>Data Prevista para Conclusão do Processo</th>
-                    <th>Andamento %</th>
-                    <th>Situação do processo</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var atividade in Model)
-                {
-                    string statusClass = atividade.Situacao switch
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Processo</th>
+                        <th>Objeto</th>
+                        <th>Data Conclusão Fase Interna</th>
+                        <th>Data Conclusão Fase externa</th>
+                        <th>Data Prevista para Conclusão do Processo</th>
+                        <th>Andamento %</th>
+                        <th>Situação do processo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var atividade in Model)
                     {
-                        Domain.Enums.SituacaoAtividadeEnum.Fracassado => "status-danger",
-                        Domain.Enums.SituacaoAtividadeEnum.Andamento => "status-warning",
-                        Domain.Enums.SituacaoAtividadeEnum.Exito => "status-success",
-                        _ => ""
-                    };
+                        string statusClass = atividade.Situacao switch
+                        {
+                            Domain.Enums.SituacaoAtividadeEnum.Fracassado => "status-danger",
+                            Domain.Enums.SituacaoAtividadeEnum.Andamento => "status-warning",
+                            Domain.Enums.SituacaoAtividadeEnum.Exito => "status-success",
+                            _ => ""
+                        };
 
-                    <tr class="@statusClass">
-                        <td class="process-number">@atividade.NumeroProcesso</td>
-                        <td>@atividade.Objeto</td>
-                        <td>@(atividade.DataPrevisaoEmissao.HasValue?
-                                                atividade.DataPrevisaoEmissao.Value.ToString("dd/MM/yyyy") : "")</td>
-                    <td>@(atividade.DataPrevisaoAssinatura.HasValue?
-                                                atividade.DataPrevisaoAssinatura.Value.ToString("dd/MM/yyyy") : "")</td>
-                    <td>@(atividade.DataPrevisao.HasValue? atividade.DataPrevisao.Value.ToString("dd/MM/yyyy") : "")
-                    </td>
-                    <td>70%</td>
-                    @*  <td>@atividade.DataConclusaoFaseInterna?.ToString("dd/MM/yyyy")</td>
+                        <tr class="@statusClass">
+                            <td class="process-number">@atividade.NumeroProcesso</td>
+                            <td>@atividade.Objeto</td>
+                            <td>@(atividade.DataPrevisaoEmissao.HasValue?
+                                                        atividade.DataPrevisaoEmissao.Value.ToString("dd/MM/yyyy") : "")</td>
+                        <td>@(atividade.DataPrevisaoAssinatura.HasValue?
+                                                        atividade.DataPrevisaoAssinatura.Value.ToString("dd/MM/yyyy") : "")</td>
+                        <td>@(atividade.DataPrevisao.HasValue? atividade.DataPrevisao.Value.ToString("dd/MM/yyyy") : "")
+                        </td>
+                        <td>70%</td>
+                        @*  <td>@atividade.DataConclusaoFaseInterna?.ToString("dd/MM/yyyy")</td>
                         <td>@atividade.DataConclusaoFaseExterna?.ToString("dd/MM/yyyy")</td>
                         <td>@atividade.DataPrevistaConclusao?.ToString("dd/MM/yyyy")</td> *@
-                        @*   <td>
+                            @*   <td>
                             <div class="progress-bar-container">
                                 <div class="progress-bar" style="width:@atividade.AndamentoPorcentagem%">
                                     @atividade.AndamentoPorcentagem%
                                 </div>
                             </div>
                         </td> *@
-                        <td>
-                            <div class="status">@atividade.Situacao</div>
-                        </td>
-                    </tr>
-                                }
-            </tbody>
-        </table>
+                            <td>
+                                <div class="status">@atividade.Situacao</div>
+                            </td>
+                        </tr>
+                                        }
+                </tbody>
+            </table>
+        </div>
     </div>
-</div>
 
 @section Scripts {
-    <script src="https://code.highcharts.com/highcharts.js"></script>
-    <script>
-        $(document).ready(function () {
-            var atividades = @Html.Raw(atividadesJson);
+        <script src="https://code.highcharts.com/highcharts.js"></script>
+        <script>
+            $(document).ready(function () {
+                var atividades = @Html.Raw(atividadesJson);
 
-            atualizarGraficos(atividades);
-
-            function buscarProcessos() {
-                const filtro = {
-                    palavraChave: document.getElementById('searchInput').value,
-                    numeroProcesso: document.getElementById('NumeroProcesso').value,
-                    dataInicial: document.getElementById('dataInicial').value || null,
-                    dataFinal: document.getElementById('dataFinal').value || null,
-                    emAndamento: document.getElementById('in-progress').checked,
-                    concluidos: document.getElementById('completed').checked,
-                    atrasados: document.getElementById('delayed').checked
-                };
-
-
-                const params = new URLSearchParams();
-
-                Object.keys(filtro).forEach(key => {
-                    if (filtro[key] !== null && filtro[key] !== '') {
-                        params.append(key, filtro[key]);
-                    }
-                });
-
-                $.post('@Url.Action("BuscarProcessos", "Atividade")', params.toString(), function (response) {
-                    debugger;
-                    atividades = response;
-                    processarDadosPorMes(atividades);
-                    atualizarGraficos(atividades);
-
-                })
-
-
-
-            }
-
-            $('#searchInput, #NumeroProcesso, #dataInicial, #dataFinal, #in-progress, #completed, #delayed')
-                .on('input change', buscarProcessos);
-
-
-
-            var situacaoData = atividades.reduce((acc, atividade) => {
-                if (atividade.Situacao) {
-                    var situacao = atividade.Situacao.trim();
-                    acc[situacao] = (acc[situacao] || 0) + 1;
-                }
-                return acc;
-            }, {});
-
-
-            function processarDadosPorMes(atividades, campoData = 'dataEntrada') {
-                var dados = atividades.reduce((acc, atividade) => {
-                    var dataRef = atividade[campoData];
-
-                    if (dataRef) {
-                        var data = new Date(dataRef);
-
-                        // Verifica se a data é válida
-                        if (!isNaN(data.getTime())) {
-                            var mesAno = String(data.getMonth() + 1).padStart(2, '0') + '/' + data.getFullYear();
-                            acc[mesAno] = (acc[mesAno] || 0) + 1;
-                        }
+                var situacaoData = atividades.reduce((acc, atividade) => {
+                    if (atividade.Situacao) {
+                        var situacao = atividade.Situacao.trim();
+                        acc[situacao] = (acc[situacao] || 0) + 1;
                     }
                     return acc;
                 }, {});
 
-                // Ordena os meses cronologicamente
-                var mesesOrdenados = Object.keys(dados).sort((a, b) => {
-                    var [mesA, anoA] = a.split('/').map(Number);
-                    var [mesB, anoB] = b.split('/').map(Number);
-                    return (anoA - anoB) || (mesA - mesB);
-                });
+                function processarDadosPorMes(atividades, campoData = 'DataEntrada') {
+                    var dados = atividades.reduce((acc, atividade) => {
+                        var dataRef = atividade[campoData];
 
-                return { dados, mesesOrdenados };
-            }
+                        if (dataRef) {
+                            var data = new Date(dataRef);
 
-            function formatarNomeMes(mesAno) {
-                var [mes, ano] = mesAno.split('/');
-                var nomesMeses = [
-                    'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
-                    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
-                ];
-                return nomesMeses[parseInt(mes) - 1] + '/' + ano;
-            }
+                            // Verifica se a data é válida
+                            if (!isNaN(data.getTime())) {
+                                var mesAno = String(data.getMonth() + 1).padStart(2, '0') + '/' + data.getFullYear();
+                                acc[mesAno] = (acc[mesAno] || 0) + 1;
+                            }
+                        }
+                        return acc;
+                    }, {});
 
-            // Função para formatar nome do mês abreviado
-            function formatarNomeMesAbrev(mesAno) {
-                var [mes, ano] = mesAno.split('/');
-                var nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-                    'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-                return nomesMeses[parseInt(mes) - 1] + '/' + ano;
-            }
+                    // Ordena os meses cronologicamente
+                    var mesesOrdenados = Object.keys(dados).sort((a, b) => {
+                        var [mesA, anoA] = a.split('/').map(Number);
+                        var [mesB, anoB] = b.split('/').map(Number);
+                        return (anoA - anoB) || (mesA - mesB);
+                    });
 
+                    return { dados, mesesOrdenados };
+                }
 
-            function atualizarGraficos(atividadesResponse) {
-                atividades = atividadesResponse;
+                function formatarNomeMes(mesAno) {
+                    var [mes, ano] = mesAno.split('/');
+                    var nomesMeses = [
+                        'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                        'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+                    ];
+                    return nomesMeses[parseInt(mes) - 1] + '/' + ano;
+                }
+
+                // Função para formatar nome do mês abreviado
+                function formatarNomeMesAbrev(mesAno) {
+                    var [mes, ano] = mesAno.split('/');
+                    var nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+                        'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+                    return nomesMeses[parseInt(mes) - 1] + '/' + ano;
+                }
 
                 // Processa dados por mês (usando DataEntrada como padrão)
-                var { dados: processosPorMes, mesesOrdenados } = processarDadosPorMes(atividades, 'dataEntrada');
+                var { dados: processosPorMes, mesesOrdenados } = processarDadosPorMes(atividades, 'DataEntrada');
 
                 // Dados de situação (mantido como estava)
                 var situacaoData = atividades.reduce((acc, atividade) => {
@@ -747,34 +726,57 @@
                         }]
                     }
                 });
-            }
 
+                // Aplica a máscara de entrada no campo de processo
+                $('.mascara-processo').inputmask({
+                    mask: "9999.999999/9999-99[[-C9]]"
+                });
 
-            // Adiciona animação de fade-in aos gráficos
-            $('.charts-container .chart-box').hide().fadeIn(1000);
+                // Adiciona animação de fade-in aos gráficos
+                $('.charts-container .chart-box').hide().fadeIn(1000);
 
-            // Adiciona efeito hover nos containers dos gráficos
-            $('.chart-box').hover(
-                function () {
-                    $(this).css({
-                        'transform': 'translateY(-2px)',
-                        'box-shadow': '0 8px 25px rgba(0,0,0,0.15)',
-                        'transition': 'all 0.3s ease'
-                    });
-                },
-                function () {
-                    $(this).css({
-                        'transform': 'translateY(0)',
-                        'box-shadow': '0 4px 15px rgba(0,0,0,0.1)',
-                        'transition': 'all 0.3s ease'
-                    });
-                }
-            );
-            // Aplica a máscara de entrada no campo de processo
-            $('.mascara-processo').inputmask({
-                mask: "9999.999999/9999-99[[-C9]]"
+                // Adiciona efeito hover nos containers dos gráficos
+                $('.chart-box').hover(
+                    function () {
+                        $(this).css({
+                            'transform': 'translateY(-2px)',
+                            'box-shadow': '0 8px 25px rgba(0,0,0,0.15)',
+                            'transition': 'all 0.3s ease'
+                        });
+                    },
+                    function () {
+                        $(this).css({
+                            'transform': 'translateY(0)',
+                            'box-shadow': '0 4px 15px rgba(0,0,0,0.1)',
+                            'transition': 'all 0.3s ease'
+                        });
+                    }
+                );
             });
-
+        </script>
+        // Adiciona efeito hover nos containers dos gráficos
+        $('.chart-box').hover(
+        function () {
+        $(this).css({
+        'transform': 'translateY(-2px)',
+        'box-shadow': '0 8px 25px rgba(0,0,0,0.15)',
+        'transition': 'all 0.3s ease'
         });
-    </script>
+        },
+        function () {
+        $(this).css({
+        'transform': 'translateY(0)',
+        'box-shadow': '0 4px 15px rgba(0,0,0,0.1)',
+        'transition': 'all 0.3s ease'
+        });
+        }
+        );
+        // Aplica a máscara de entrada no campo de processo
+        $('.mascara-processo').inputmask({
+        mask: "9999.999999/9999-99[[-C9]]"
+        });
+
 }
+);
+</script>
+    }

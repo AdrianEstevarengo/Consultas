@@ -32,7 +32,13 @@ public class HomeController : Controller
         var atividades = await _atividadeRepository.GetAtividadeByUGAsync("SUPEL");
         var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
 
-        ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades);
+        var settings = new JsonSerializerSettings
+        {
+            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+        };
+
+        ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
+
         return View(atividadeViewModel);
     }
 
