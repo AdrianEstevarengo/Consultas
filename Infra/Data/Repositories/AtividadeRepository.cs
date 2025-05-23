@@ -18,7 +18,7 @@ namespace Infra.Data.Repositories
         public AtividadeRepository(AgendaDbContext context)
             : base(context) { }
 
-        public async Task<IEnumerable<AtividadeCardDto>> BuscarAtividadesPorTermo(
+        public async Task<IEnumerable<Atividade>> BuscarAtividadesPorTermo(
             ConsultaDto consulta,
             string ug
         )
@@ -36,47 +36,7 @@ namespace Infra.Data.Repositories
                 .Where(a => !consulta.DataInicial.HasValue || a.DataEntrada >= consulta.DataInicial)
                 .Where(a => !consulta.DataFinal.HasValue || a.DataEntrada <= consulta.DataFinal);
 
-            var atividades = await query
-                .Select(a => new AtividadeCardDto
-                {
-                    Id = a.Id,
-                    NumeroProcesso = a.NumeroProcesso,
-                    NumeroCertame = a.NumeroCertame,
-                    Mesa = a.Mesa,
-                    Objeto = a.Objeto,
-                    IdPNCP = a.IdPNCP!,
-                    Legislacao = a.Legislacao,
-                    Modalidade = a.Modalidade,
-                    Localizacao = a.Localizacao,
-                    Situacao = a.Situacao,
-                    MotivoRevogacao = a.MotivoRevogacao,
-                    DataEntrada = a.DataEntrada,
-                    UnidadeGestoraId = a.UnidadeGestoraId,
-                    UnidadeGestora = a.UnidadeGestora,
-                    Prioridade = a.Prioridade,
-                    IdPrioridade = a.IdPrioridade,
-                    MotivoPrioridade = a.MotivoPrioridade,
-                    DataPrevisao = a.DataPrevisao,
-                    EstaNaMesa = a.EstaNaMesa,
-                    UltimoEvento = a.Eventos!.OrderByDescending(e => e.DataInicial)
-                        .Select(e => new EventoDto
-                        {
-                            TipoEventoId = e.TipoEventoId,
-                            TipoEventoTitulo = e.TipoEvento!.Titulo,
-                            TipoEventoDescricao = e.TipoEvento.Descricao,
-                            DataInicial = e.DataInicial,
-                            DataFinal = e.DataFinal,
-                            DataCriacao = e.DataCriacao
-                        })
-                        .FirstOrDefault(),
-                    FusoHorarioAbertura = a.FusoHorarioAbertura,
-                    DataAberturaCertame =
-                        a.Eventos.Where(e => e.TipoEvento!.Titulo!.Contains("Abertura do Certame"))
-                            .OrderByDescending(e => e.DataInicial)
-                            .Select(e => (DateTime?)e.DataInicial)
-                            .FirstOrDefault(e => e != DateTime.MinValue) ?? null
-                })
-                .ToListAsync();
+            var atividades = await query.ToListAsync();
 
             var situacoesPermitidas = new List<string>();
 

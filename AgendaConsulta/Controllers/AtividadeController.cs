@@ -44,8 +44,9 @@ namespace AgendaConsulta.Controllers
                     consulta,
                     orgao!
                 );
-                var atividadeViewModel =
-                    AtividadeFactory.ListAtividadeCardDtoParaListAtividadeViewModel(atividades);
+                var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(
+                    atividades
+                );
                 return atividadeViewModel;
             }
             catch
