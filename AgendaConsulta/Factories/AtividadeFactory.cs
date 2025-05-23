@@ -74,7 +74,7 @@ namespace Aion.Factories
                             entity.UnidadeGestora
                         )
                         : new UnidadeGestoraViewModel(),
-                //Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>(),
+                Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>(),
                 UnidadesExternas = new List<UnidadeGestoraViewModel>(),
                 UltimoEvento =
                     ultimoEvento != null

@@ -1,9 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Threading.Tasks;
-using AgendaConsulta.Models;
 using Aion.Factories;
 using Aion.ViewModels;
 using Domain.DTOs;
@@ -11,58 +5,83 @@ using Domain.Entities;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
+using Newtonsoft.Json;
 
-namespace AgendaConsulta.Controllers
+[Authorize]
+public class AtividadeController : Controller
 {
-    [Authorize]
-    public class AtividadeController : Controller
+    private readonly IAtividadeRepository _atividadeRepository;
+    private readonly IUnidadeGestoraRepository _unidadeGestoraRepository;
+
+    public AtividadeController(
+        IAtividadeRepository atividadeRepository,
+        IUnidadeGestoraRepository unidadeGestoraRepository
+    )
     {
-        private readonly IAtividadeRepository _atividadeRepository;
-        private readonly IUnidadeGestoraRepository _unidadeGestoraRepository;
+        _atividadeRepository = atividadeRepository;
+        _unidadeGestoraRepository = unidadeGestoraRepository;
+    }
 
-        public AtividadeController(
-            IAtividadeRepository atividadeRepository,
-            IUnidadeGestoraRepository unidadeGestoraRepository
-        )
+    [HttpPost]
+    public async Task<List<Atividade>> BuscarProcessos(ConsultaDto consulta)
+    {
+        try
         {
-            _atividadeRepository = atividadeRepository;
-            _unidadeGestoraRepository = unidadeGestoraRepository;
+            if (!consulta.ValidarDatas())
+            {
+                return new List<Atividade>();
+            }
+
+            var orgao = User.FindFirst("Orgao")?.Value;
+            var atividades = await _atividadeRepository.BuscarAtividadesPorTermo(
+                consulta,
+                orgao!
+            );
+
+            return atividades.ToList();
         }
-
-        [HttpPost]
-        public async Task<List<AtividadeViewModel>> BuscarProcessos(ConsultaDto consulta)
+        catch
         {
-            try
-            {
-                if (!consulta.ValidarDatas())
-                {
-                    return new List<AtividadeViewModel>();
-                }
-                var orgao = User.FindFirst("Orgao")?.Value;
-                var atividades = await _atividadeRepository.BuscarAtividadesPorTermo(
-                    consulta,
-                    orgao!
-                );
-                var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(
-                    atividades
-                );
-                return atividadeViewModel;
-            }
-            catch
-            {
-                throw;
-            }
+            throw;
         }
     }
 
-    /*  public async Task<IActionResult> IndexAsync()
-     {
-         var orgao = User.FindFirst("Orgao")?.Value;
-         if (orgao == null)
-             return Enumerable.Empty<Atividade>();
+    public async Task<IActionResult> IndexAsync()
+    {
+        var orgao = User.FindFirst("Orgao")?.Value;
+        var atividades = await _atividadeRepository.GetAtividadeByUGAsync("SUPEL");
+        var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
 
-         var atividades = await _atividadeRepository.GetAtividadeByUGAsync(orgao);
-         return atividades;
-     } */
+        var settings = new JsonSerializerSettings
+        {
+            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+        };
+
+        ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
+
+        return View(atividadeViewModel);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> CarregarConteudoDinamico(string atividadesJson)
+    {
+        try
+        {
+            var atividades = JsonConvert.DeserializeObject<List<Atividade>>(atividadesJson ?? "[]");
+            var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
+
+            var settings = new JsonSerializerSettings
+            {
+                ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+            };
+
+            ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
+
+            return PartialView("_ConteudoDinamico", atividadeViewModel);
+        }
+        catch
+        {
+            return PartialView("_ConteudoDinamico", new List<AtividadeViewModel>());
+        }
+    }
 }
