@@ -38,8 +38,8 @@ namespace Domain.Entities
         public DateTime? DataPrevisaoEmissao { get; set; }
         public DateTime? DataPrevisaoAssinatura { get; set; }
         public string? NaturezaDoObjeto { get; set; }
-        public string ClasseObjeto { get; set; } = string.Empty;
-        public int ComplexidadeTecnica { get; set; }
+        //public string ClasseObjeto { get; set; } = string.Empty;
+        //public int ComplexidadeTecnica { get; set; }
         public int? NumeroItem { get; set; }
         public string? SubObjeto { get; set; }
         public string? ElementoDespesa { get; set; }
