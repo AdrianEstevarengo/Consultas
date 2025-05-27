@@ -863,3 +863,161 @@ body {
 .search-section {
     animation: fadeInUp 0.8s ease-out;
 }
+/* Cores específicas para cada situação nas linhas da tabela */
+.table-row {
+    transition: all 0.3s ease;
+    color: white !important;
+    font-weight: 500;
+}
+
+/* Situação: Êxito/Concluído - Verde forte na linha */
+.status-exito {
+    background: linear-gradient(135deg, #4CAF50, #388E3C) !important;
+    border-left: 5px solid #2e7d32;
+    color: white !important;
+}
+
+    .status-exito:hover {
+        background: linear-gradient(135deg, #66BB6A, #4CAF50) !important;
+    }
+
+    .status-exito td {
+        color: white !important;
+    }
+
+/* Situação: Em Andamento - Azul forte na linha */
+.status-andamento {
+    background: linear-gradient(135deg, #2196F3, #1976D2) !important;
+    border-left: 5px solid #1565c0;
+    color: white !important;
+}
+
+    .status-andamento:hover {
+        background: linear-gradient(135deg, #42A5F5, #2196F3) !important;
+    }
+
+    .status-andamento td {
+        color: white !important;
+    }
+
+/* Situação: Fracassado - Vermelho forte na linha */
+.status-fracassado {
+    background: linear-gradient(135deg, #f44336, #D32F2F) !important;
+    border-left: 5px solid #c62828;
+    color: white !important;
+}
+
+    .status-fracassado:hover {
+        background: linear-gradient(135deg, #EF5350, #f44336) !important;
+    }
+
+    .status-fracassado td {
+        color: white !important;
+    }
+
+/* Situação: Deserto - Laranja forte na linha */
+.status-deserto {
+    background: linear-gradient(135deg, #FF9800, #F57C00) !important;
+    border-left: 5px solid #ef6c00;
+    color: white !important;
+}
+
+    .status-deserto:hover {
+        background: linear-gradient(135deg, #FFB74D, #FF9800) !important;
+    }
+
+    .status-deserto td {
+        color: white !important;
+    }
+
+/* Situação: Revogado - Roxo forte na linha */
+.status-revogado {
+    background: linear-gradient(135deg, #9C27B0, #7B1FA2) !important;
+    border-left: 5px solid #6a1b9a;
+    color: white !important;
+}
+
+    .status-revogado:hover {
+        background: linear-gradient(135deg, #AB47BC, #9C27B0) !important;
+    }
+
+    .status-revogado td {
+        color: white !important;
+    }
+
+/* Situação: Default/Outras - Cinza forte na linha */
+.status-default {
+    background: linear-gradient(135deg, #9E9E9E, #757575) !important;
+    border-left: 5px solid #616161;
+    color: white !important;
+}
+
+    .status-default:hover {
+        background: linear-gradient(135deg, #BDBDBD, #9E9E9E) !important;
+    }
+
+    .status-default td {
+        color: white !important;
+    }
+
+/* Badges de status na última coluna - cores suaves */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    color: #333 !important;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+    .status-badge.status-exito {
+        background: rgba(200, 230, 201, 0.9);
+        color: white !important;
+        box-shadow: 0 2px 8px rgba(76, 175, 80, 0.2);
+    }
+
+    .status-badge.status-andamento {
+        background: rgba(187, 222, 251, 0.9);
+        color: white !important;
+        box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+    }
+
+    .status-badge.status-fracassado {
+        background: rgba(255, 205, 210, 0.9);
+        color: white !important;
+        box-shadow: 0 2px 8px rgba(244, 67, 54, 0.2);
+    }
+
+    .status-badge.status-deserto {
+        background: rgba(255, 224, 178, 0.9);
+        color: white !important;
+        box-shadow: 0 2px 8px rgba(255, 152, 0, 0.2);
+    }
+
+    .status-badge.status-revogado {
+        background: rgba(225, 190, 231, 0.9);
+        color: white !important;
+        box-shadow: 0 2px 8px rgba(156, 39, 176, 0.2);
+    }
+
+    .status-badge.status-default {
+        background: rgba(245, 245, 245, 0.9);
+        color: white !important;
+        box-shadow: 0 2px 8px rgba(158, 158, 158, 0.2);
+    }
+
+/* Melhorar a aparência geral da tabela */
+.table-container table tr {
+    border-bottom: 1px solid #e9ecef;
+}
+
+    .table-container table tr:last-child {
+        border-bottom: none;
+    }
+
+/* Efeito hover para todas as linhas */
+.table-row:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
