@@ -1,10 +1,11 @@
-using System.Diagnostics;
 using AgendaConsulta.Models;
 using Aion.Factories;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Newtonsoft.Json;
+using System.Diagnostics;
 
 namespace AgendaConsulta.Controllers;
 
@@ -31,12 +32,14 @@ public class HomeController : Controller
         var orgao = User.FindFirst("Orgao")?.Value;
         var atividades = await _atividadeRepository.GetAtividadeByUGAsync("SUPEL");
         var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
+        var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
         var settings = new JsonSerializerSettings
         {
             ReferenceLoopHandling = ReferenceLoopHandling.Ignore
         };
 
+        ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
         ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
 
         return View(atividadeViewModel);

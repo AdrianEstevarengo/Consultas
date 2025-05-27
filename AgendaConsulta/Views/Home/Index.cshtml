@@ -45,18 +45,6 @@
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
     }
 
-    .page-title::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        color: white;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" fill="none"><defs><pattern width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="20" fill="url(%23grid)"/></svg>');
-        pointer-events: none;
-    }
-
         .page-title h1 {
             font-size: 3rem;
             font-weight: 800;
@@ -66,15 +54,6 @@
             letter-spacing: -1px;
             position: relative;
             z-index: 1;
-        }
-
-        .page-title::after {
-            content: '📋';
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 3rem;
-            opacity: 0.2;
         }
 
     /* Seção de Busca */
@@ -127,35 +106,141 @@
         overflow: hidden;
     }
 
-    /* Filtros */
-    .filter-options {
+    /* ============== FILTROS COLAPSÁVEIS ============== */
+    .filters-section {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        border: 1px solid rgba(30, 60, 114, 0.1);
+        overflow: hidden;
+    }
+
+    .filters-header {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        color: white;
+        padding: 0.5rem 2rem;
+        cursor: pointer;
         display: flex;
-        gap: 2rem;
-        flex-wrap: wrap;
-        margin-top: 2rem;
-        padding-top: 2rem;
-        border-top: 2px solid #f0f2f5;
+        align-items: center;
+        justify-content: end;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+        .filters-header:hover {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            transform: translateY(-1px);
+        }
+
+    .filters-cabecalho {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        color: white;
+        padding: 0.5rem 2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+        .filters-cabecalho:hover {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            transform: translateY(-1px);
+        }
+
+    .filters-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+        .filters-title i {
+            font-size: 1.3rem;
+            color: #ffffff;
+        }
+
+    .collapse-arrow {
+        font-size: 1.2rem;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        color: #ffffff;
+    }
+
+        .collapse-arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+    .filters-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        padding: 0 2rem;
+    }
+
+        .filters-content.expanded {
+            max-height: 500px;
+            padding: 2rem;
+        }
+
+    .filter-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+    }
+
+    .filters-content.expanded .filter-options {
+        opacity: 1;
+        transform: translateY(0);
     }
 
     .filter-checkbox {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        padding: 0.75rem 1.25rem;
-        background: #f8f9fa;
-        border-radius: 12px;
-        transition: all 0.3s ease;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 15px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
     }
 
-        .filter-checkbox:hover {
-            background: var(--light-blue);
-            transform: translateY(-2px);
+        .filter-checkbox::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
         }
 
+        .filter-checkbox:hover {
+            background: linear-gradient(135deg, var(--light-blue) 0%, #cce7ff 100%);
+            transform: translateY(-3px) scale(1.02);
+            border-color: var(--secondary-blue);
+            box-shadow: 0 8px 25px rgba(42, 82, 152, 0.15);
+        }
+
+            .filter-checkbox:hover::before {
+                left: 100%;
+            }
+
         .filter-checkbox input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
+            width: 20px;
+            height: 20px;
             accent-color: var(--secondary-blue);
+            cursor: pointer;
+            position: relative;
         }
 
         .filter-checkbox label {
@@ -163,23 +248,43 @@
             font-weight: 500;
             color: var(--primary-blue);
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
         }
 
-    /* Loading */
-    .loading {
-        display: none;
-        text-align: center;
-        padding: 3rem;
-    }
 
-        .loading.show {
-            display: block;
+            .filter-checkbox label i {
+                font-size: 1.1rem;
+                opacity: 0.8;
+            }
+
+        /* Estados dos checkboxes */
+        .filter-checkbox input[type="checkbox"]:checked + label {
+            color: var(--success-green);
+            font-weight: 600;
         }
 
-    .spinner-border {
-        color: var(--primary-blue);
-        width: 3rem;
-        height: 3rem;
+            .filter-checkbox input[type="checkbox"]:checked + label i {
+                color: var(--success-green);
+                opacity: 1;
+            }
+
+    /* Indicador de quantos filtros estão ativos */
+    .active-filters-count {
+        background: var(--success-green);
+        color: white;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+        margin-left: 0.5rem;
+        animation: pulse 2s infinite;
     }
 
     /* Animações de entrada */
@@ -187,10 +292,15 @@
         animation: fadeInUp 0.8s ease-out;
     }
 
-    .search-section {
-        animation: fadeInUp 0.8s ease-out;
+    /* Conteúdo dinâmico placeholder */
+    .content-placeholder {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        color: var(--primary-blue);
     }
-
 </style>
 
 <div class="container">
@@ -199,83 +309,129 @@
     </div>
 
     <div class="search-section">
-        <!-- Campo de busca por palavra-chave -->
-        <div class="search-group">
-            <label class="form-label fw-bold">
-                <i class="fas fa-search me-2"></i>Palavra-chave
-            </label>
-            <div class="input-group rounded-box">
-                <span class="input-group-text barra-pesquisa border-0">
-                    <span class="bi bi-search"></span>
-                </span>
-                <input type="text" id="searchInput" class="form-control border-0 barra-pesquisa"
-                       placeholder="Buscar por palavra chave...">
+        <div class="row">
+            <!-- SEÇÃO DE FILTROS COLAPSÁVEIS -->
+            <div class="filters-section fade-in">
+                <div class="filters-header" onclick="toggleFilters()">
+                    <i class="fas fa-chevron-down collapse-arrow" id="collapseArrow"></i>
+                </div>
             </div>
-        </div>
-        <!-- Campo de Número do Processo -->
-        <div class="search-group">
-            <label class="form-label fw-bold">
-                <i class="fas fa-file-alt me-2"></i>Número do Processo
-            </label>
-            <input type="text" id="NumeroProcesso" name="NumeroProcesso" class="form-control mascara-processo"
-                   placeholder="0012.016499/2000-53" />
-            <span class="text-danger" id="NumeroProcessoValidation"></span>
-        </div>
-        <!-- Campo de Data Inicial -->
-        <div class="search-group">
-            <label class="form-label fw-bold">
-                <i class="fas fa-calendar-alt me-2"></i>Data Inicial
-            </label>
-            <div class="input-group">
-                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
-                <input type="date" id="dataInicial" name="dataInicial" class="form-control">
-            </div>
-        </div>
-        <div class="search-group">
-            <div id="subObjetoGroup" class="form-group">
-                <label for="SubObjeto" class="form-label fw-bold">Sub Objetos</label>
-                <select class="form-control" id="SubObjeto" name="SubObjeto"
-                        asp-items="Html.GetEnumSelectList<SubObjetoAtividadeEnum>()">
-                    <option value="">Selecione...</option>
-                </select>
-            </div>
-        </div>
-  
-        <!-- Campo de Data Final -->
-        <div class="search-group">
-            <label class="form-label fw-bold">
-                <i class="fas fa-calendar-check me-2"></i>Data Final
-            </label>
-            <div class="input-group">
-                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
-                <input type="date" id="dataFinal" name="dataFinal" class="form-control">
-            </div>
-        </div>
+            <div class="col">
+                <div class="search-group">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-search me-2"></i>Palavra-chave
+                    </label>
+                    <div class="input-group rounded-box">
+                        <span class="input-group-text barra-pesquisa border-0">
+                            <span class="bi bi-search"></span>
+                        </span>
+                        <input type="text" id="searchInput" class="form-control border-0 barra-pesquisa"
+                               placeholder="Buscar por palavra chave...">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="search-group col-md-6">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-calendar-check me-2"></i>Data Final
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                            <input type="date" id="dataFinal" name="dataFinal" class="form-control">
+                        </div>
+                    </div>
 
-        <!-- Filtros por status -->
-        <div class="filter-options">
-            <div class="filter-checkbox">
-                <input type="checkbox" id="in-progress" name="in-progress" checked>
-                <label for="in-progress">
-                    <i class="fas fa-clock me-1"></i>Em andamento
-                </label>
+                    <div class="search-group col-md-6">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-calendar-alt me-2"></i>Data Inicial
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                            <input type="date" id="dataInicial" name="dataInicial" class="form-control">
+                        </div>
+                    </div>
+                </div>
             </div>
+            <div class="col-md-6">
+                <div class="search-group">
+                    <div id="subObjetoGroup" class="form-group">
+                        <label for="SubObjeto" class="form-label fw-bold">Temas</label>
+                        <select class="form-control" id="SubObjeto" name="SubObjeto">
+                            <option value="">Selecione...</option>
+                            @foreach (var item in Html.GetEnumSelectList<SubObjetoAtividadeEnum>())
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
 
-            <div class="filter-checkbox">
-                <input type="checkbox" id="completed" name="completed" checked>
-                <label for="completed">
-                    <i class="fas fa-check-circle me-1"></i>Concluídos
-                </label>
+                    </div>
+                </div>
+
+                @if (User.FindFirst("Orgao")?.Value == "SUPEL")
+                {
+                    <div class="search-group">
+                        <div class="search-group">
+                            <div id="UnidadeGestora" class="form-group">
+                                <label for="UnidadeGestoraId" class="control-label">Unidade Gestora</label>
+                                <select id="UnidadeGestoraId" class="form-control" asp-items="ViewBag.UnidadesGestoras" name="UnidadeGestoraId">
+                                    <option value="">Selecione...</option>
+                                </select>
+
+                            </div>
+                        </div>
+                    </div>
+                }
+
             </div>
+            <div class="filters-content" id="filtersContent">
+                <div class="filters-cabecalho" onclick="toggleFilters()">
+                    <div class="filters-title">
+                        <span>Filtros por Situação de Processos</span>
+                    </div>
+                </div>
+                <div class="filter-options">
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="Andamento" name="Andamento" onchange="updateFilterCount()">
+                        <label for="Andamento">
+                            <i class="fas fa-clock"></i>
+                            <span>Em andamento</span>
+                        </label>
+                    </div>
 
-            @*      <div class="filter-checkbox">
-                <input type="checkbox" id="delayed" name="delayed" checked>
-                <label for="delayed">
-                    <i class="fas fa-exclamation-triangle me-1"></i>Atrasados
-                </label>
-            </div> *@
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="Exito" name="Exito" onchange="updateFilterCount()">
+                        <label for="Exito">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Concluídos</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="Deserto" name="Deserto" onchange="updateFilterCount()">
+                        <label for="Deserto">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Deserto</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="Revogado" name="Revogado" onchange="updateFilterCount()">
+                        <label for="Revogado">
+                            <i class="fas fa-pause-circle"></i>
+                            <span>Revogado</span>
+                        </label>
+                    </div>
+                    <div class="filter-checkbox">
+                        <input type="checkbox" id="Atrasados" name="Atrasados">
+                        <label for="delayed">
+                            <i class="fas fa-exclamation-triangle me-1"></i>Atrasados
+                        </label>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+
 
     <!-- CONTEÚDO DINÂMICO -->
     <div id="conteudo-dinamico">
@@ -306,8 +462,6 @@
             var atividades = @Html.Raw(atividadesJson);
             var isLoading = false;
 
-            // ============== FUNÇÕES DOS GRÁFICOS (MOVIDAS DA PARTIAL) ==============
-
             // Função global para inicializar gráficos
             window.inicializarGraficos = function(atividadesData) {
                 // Aguarda o DOM estar pronto e as bibliotecas carregadas
@@ -315,8 +469,6 @@
                     console.error('Highcharts não está carregado');
                     return;
                 }
-
-                console.log('Inicializando gráficos com dados:', atividadesData);
 
                 // Verifica se os containers existem
                 if (!document.getElementById('unidadeGestoraChart') || !document.getElementById('situacaoChart')) {
@@ -331,8 +483,63 @@
                 }
             };
 
+
+           // Função principal de busca
+            function buscarProcessos() {
+                if (isLoading) return; // Evita múltiplas requisições simultâneas
+
+                isLoading = true;
+                toggleLoading(true);
+
+                const filtro = {
+                    palavraChave: document.getElementById('searchInput').value,
+                    dataInicial: document.getElementById('dataInicial').value || null,
+                    dataFinal: document.getElementById('dataFinal').value || null,
+                    subObjeto: document.getElementById('SubObjeto').value || null,
+                    emAndamento: document.getElementById('Andamento').checked,
+                    concluidos: document.getElementById('Exito').checked,
+                    deserto: document.getElementById('Deserto').checked,
+                    revogado: document.getElementById('Revogado').checked,
+                    atrasados: document.getElementById('Atrasados').checked,
+                    unidadeGestoraId: document.getElementById('UnidadeGestoraId').value || null
+                };
+                console.log('Filtro sendo enviado:', filtro);
+                console.log('Unidade Gestora selecionada:', document.getElementById('UnidadeGestoraId').value);
+                // Requisição AJAX para buscar dados
+                $.post('@Url.Action("BuscarProcessos", "Atividade")', filtro)
+                    .done(function (response) {
+                        atividades = response;
+
+                        // Requisição para carregar o partial com os novos dados
+                        $.post('@Url.Action("CarregarConteudoDinamico", "Atividade")', {
+                            atividadesJson: JSON.stringify(atividades)
+                        })
+                        .done(function (html) {
+                            $('#conteudo-dinamico').html(html);
+
+                            // Reinitializa os gráficos após carregar novo conteúdo
+                            setTimeout(function() {
+                                if (typeof window.inicializarGraficos === 'function') {
+                                    window.inicializarGraficos(atividades);
+                                }
+                            }, 100);
+                        })
+                        .fail(function() {
+                            alert('Erro ao carregar o conteúdo. Tente novamente.');
+                        })
+                        .always(function() {
+                            isLoading = false;
+                            toggleLoading(false);
+                        });
+                    })
+                    .fail(function() {
+                        alert('Erro na busca. Tente novamente.');
+                        isLoading = false;
+                        toggleLoading(false);
+                    });
+            }
+
             function atualizarGraficos(atividades) {
-                console.log('Atualizando gráficos com:', atividades.length, 'atividades');
 
                 // Configurações de tema personalizadas
                 Highcharts.setOptions({
@@ -354,7 +561,6 @@
                 // Dados de situação
                 var situacaoData = atividades.reduce((acc, atividade) => {
                       var situacaoRef = atividade['Situacao'] || atividade['situacao'];
-                      debugger
                     if (situacaoRef !== null) {
                         acc[situacaoRef] = (acc[situacaoRef] || 0) + 1;
                     }
@@ -704,8 +910,6 @@
                 return nomesMeses[parseInt(mes) - 1] + '/' + ano;
             }
 
-            // ============== FUNÇÕES DE BUSCA E FILTROS ==============
-
             // Função para mostrar/ocultar loading
             function toggleLoading(show) {
                 if (show) {
@@ -717,62 +921,8 @@
                 }
             }
 
-            // Função principal de busca
-            function buscarProcessos() {
-                if (isLoading) return; // Evita múltiplas requisições simultâneas
-
-                isLoading = true;
-                toggleLoading(true);
-
-                const filtro = {
-                    palavraChave: document.getElementById('searchInput').value,
-                    numeroProcesso: document.getElementById('NumeroProcesso').value,
-                    dataInicial: document.getElementById('dataInicial').value || null,
-                    dataFinal: document.getElementById('dataFinal').value || null,
-                    subObjeto: document.getElementById('SubObjeto').value || null,
-                    emAndamento: document.getElementById('in-progress').checked,
-                    concluidos: document.getElementById('completed').checked,
-                    atrasados: document.getElementById('delayed') ? document.getElementById('delayed').checked : false
-                };
-
-                // Requisição AJAX para buscar dados
-                $.post('@Url.Action("BuscarProcessos", "Atividade")', filtro)
-                    .done(function (response) {
-                        atividades = response;
-
-                        // Requisição para carregar o partial com os novos dados
-                        $.post('@Url.Action("CarregarConteudoDinamico", "Atividade")', {
-                            atividadesJson: JSON.stringify(atividades)
-                        })
-                        .done(function (html) {
-                            $('#conteudo-dinamico').html(html);
-
-                            // Reinitializa os gráficos após carregar novo conteúdo
-                            setTimeout(function() {
-                                if (typeof window.inicializarGraficos === 'function') {
-                                    window.inicializarGraficos(atividades);
-                                }
-                            }, 100);
-                        })
-                        .fail(function() {
-                            alert('Erro ao carregar o conteúdo. Tente novamente.');
-                        })
-                        .always(function() {
-                            isLoading = false;
-                            toggleLoading(false);
-                        });
-                    })
-                    .fail(function() {
-                        alert('Erro na busca. Tente novamente.');
-                        isLoading = false;
-                        toggleLoading(false);
-                    });
-            }
-
-            // ============== EVENT LISTENERS ==============
-
             // Event listeners para os campos de filtro com debounce
-            $('#searchInput, #NumeroProcesso, #dataInicial, #dataFinal, #SubObjeto, #in-progress, #completed, #delayed')
+            $('#searchInput, #dataInicial, #dataFinal, #SubObjeto, #Andamento, #Exito, #Deserto, #Revogado, #Atrasados, #UnidadeGestoraId')
                 .on('input change', function() {
                     // Debounce para evitar muitas requisições
                     clearTimeout(window.searchTimeout);
@@ -784,12 +934,6 @@
                 mask: "9999.999999/9999-99[[-C9]]"
             });
 
-            // ============== INICIALIZAÇÃO ==============
-
-            // Inicialização dos gráficos quando o documento estiver pronto
-            console.log('Documento pronto, tentando inicializar gráficos');
-            console.log('Dados do ViewBag:', atividades);
-
             // Aguarda um pouco para garantir que tudo está carregado
             setTimeout(function() {
                 if (typeof window.inicializarGraficos === 'function') {
@@ -797,5 +941,49 @@
                 }
             }, 500);
         });
+
+         let filtersExpanded = false;
+
+        function toggleFilters() {
+            const content = document.getElementById('filtersContent');
+            const arrow = document.getElementById('collapseArrow');
+
+            filtersExpanded = !filtersExpanded;
+
+            if (filtersExpanded) {
+                content.classList.add('expanded');
+                arrow.classList.add('rotated');
+            } else {
+                content.classList.remove('expanded');
+                arrow.classList.remove('rotated');
+            }
+        }
+
+        function updateFilterCount() {
+            const checkboxes = document.querySelectorAll('.filter-checkbox input[type="checkbox"]:checked');
+            const count = checkboxes.length;
+            const countElement = document.getElementById('activeFiltersCount');
+
+            if (count > 0) {
+                countElement.textContent = count;
+                countElement.style.display = 'flex';
+            } else {
+                countElement.style.display = 'none';
+            }
+        }
+
+        // Inicializa o contador de filtros ativos
+        document.addEventListener('DOMContentLoaded', function() {
+            updateFilterCount();
+
+            // Adiciona animação de entrada aos elementos
+            setTimeout(function() {
+                document.querySelectorAll('.fade-in').forEach(function(element) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                });
+            }, 100);
+        });
+
     </script>
 }

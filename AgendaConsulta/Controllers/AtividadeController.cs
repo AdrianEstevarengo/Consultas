@@ -5,6 +5,7 @@ using Domain.Entities;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Newtonsoft.Json;
 
 [Authorize]
@@ -33,10 +34,7 @@ public class AtividadeController : Controller
             }
 
             var orgao = User.FindFirst("Orgao")?.Value;
-            var atividades = await _atividadeRepository.BuscarAtividadesPorTermo(
-                consulta,
-                orgao!
-            );
+            var atividades = await _atividadeRepository.BuscarAtividadesPorTermo(consulta, orgao!);
 
             return atividades.ToList();
         }
@@ -51,12 +49,15 @@ public class AtividadeController : Controller
         var orgao = User.FindFirst("Orgao")?.Value;
         var atividades = await _atividadeRepository.GetAtividadeByUGAsync("SUPEL");
         var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
+        var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
+      
 
         var settings = new JsonSerializerSettings
         {
             ReferenceLoopHandling = ReferenceLoopHandling.Ignore
         };
 
+        ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
         ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
 
         return View(atividadeViewModel);

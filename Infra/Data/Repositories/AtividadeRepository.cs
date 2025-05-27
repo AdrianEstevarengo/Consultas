@@ -24,9 +24,18 @@ namespace Infra.Data.Repositories
   )
         {
             IQueryable<Atividade> query = _context
-                .Atividades.AsNoTracking(); 
-            if(ug != "SUPEL") {
+                .Atividades.AsNoTracking();
+
+            // Filtro por Unidade Gestora (UG)
+            if (ug != "SUPEL")
+            {
                 query = query.Where(a => a.UnidadeGestora!.Sigla == ug);
+            }
+
+            // Filtro adicional por UnidadeGestoraId, se informado no DTO
+            if (consulta.UnidadeGestoraId.HasValue)
+            {
+                query = query.Where(a => a.UnidadeGestoraId == consulta.UnidadeGestoraId.Value);
             }
 
             query = query
@@ -38,10 +47,15 @@ namespace Infra.Data.Repositories
                     string.IsNullOrEmpty(consulta.NumeroProcesso)
                     || a.NumeroProcesso.Contains(consulta.NumeroProcesso)
                 )
-                // NOVO: Filtro por SubObjeto
+                // Filtro por SubObjeto
                 .Where(a =>
-                    string.IsNullOrEmpty(consulta.SubObjeto.ToString())
+                    consulta.SubObjeto == null
                     || a.SubObjeto == consulta.SubObjeto.ToString()
+                )
+                // Filtro por EOrgao
+                .Where(a =>
+                    consulta.EOrgao == null
+                    || a.SubObjeto == consulta.EOrgao.ToString()
                 )
                 .Where(a => !consulta.DataInicial.HasValue || a.DataEntrada >= consulta.DataInicial)
                 .Where(a => !consulta.DataFinal.HasValue || a.DataEntrada <= consulta.DataFinal);
@@ -58,6 +72,14 @@ namespace Infra.Data.Repositories
                 situacoesPermitidas.Add(SituacaoAtividadeEnum.Exito.ToString());
                 situacoesPermitidas.Add(SituacaoAtividadeEnum.Finalizado_parcial.ToString());
             }
+            if (consulta.Deserto)
+            {
+                situacoesPermitidas.Add(SituacaoAtividadeEnum.Deserto.ToString());
+            }
+            if (consulta.Revogado)
+            {
+                situacoesPermitidas.Add(SituacaoAtividadeEnum.Revogado.ToString());
+            }
             if (consulta.Atrasados)
             {
                 atividades = atividades
@@ -67,6 +89,7 @@ namespace Infra.Data.Repositories
                     )
                     .ToList();
             }
+
             if (situacoesPermitidas.Any())
             {
                 atividades = atividades
