@@ -1,3 +1,4 @@
+using Domain.Entities;
 using Domain.Enums;
 using System;
 using System.ComponentModel.DataAnnotations;
@@ -33,8 +34,22 @@ namespace Domain.DTOs
         [Display(Name = "Atrasados")]
         public bool Atrasados { get; set; } = true;
 
+        [Display(Name = "Deserto")]
+        public bool Deserto { get; set; } = true;
+
+        [Display(Name = "Revogado")]
+
+        public bool Revogado { get; set; }
+
         [Display(Name = "Sub Objeto")]
-        public SubObjetoAtividadeEnum SubObjeto { get; set; }
+        public SubObjetoAtividadeEnum? SubObjeto { get; set; } = null; // MUDANÇA AQUI
+
+        [Display(Name = "EOrgao")]
+        public EOrgao? EOrgao { get; set; } = null;
+
+        [Display(Name = "Unidade Gestora")]
+        public int? UnidadeGestoraId { get; set; }
+
 
         // Método para validar se as datas são consistentes
         public bool ValidarDatas()
