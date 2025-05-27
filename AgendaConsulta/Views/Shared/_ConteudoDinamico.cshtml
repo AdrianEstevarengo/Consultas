@@ -62,13 +62,15 @@
                     {
                         string statusClass = atividade.Situacao switch
                         {
-                            Domain.Enums.SituacaoAtividadeEnum.Fracassado => "status-danger",
-                            Domain.Enums.SituacaoAtividadeEnum.Andamento => "status-warning",
-                            Domain.Enums.SituacaoAtividadeEnum.Exito => "status-success",
-                            _ => ""
+                            Domain.Enums.SituacaoAtividadeEnum.Fracassado => "status-fracassado",
+                            Domain.Enums.SituacaoAtividadeEnum.Andamento => "status-andamento",
+                            Domain.Enums.SituacaoAtividadeEnum.Exito => "status-exito",
+                            Domain.Enums.SituacaoAtividadeEnum.Deserto => "status-deserto",
+                            Domain.Enums.SituacaoAtividadeEnum.Revogado => "status-revogado",
+                            _ => "status-default"
                         };
 
-                        <tr class="@statusClass">
+                        <tr class="table-row @statusClass">
                             <td class="process-number">@atividade.NumeroProcesso</td>
                             <td>@atividade.Objeto</td>
                             <td>
@@ -78,13 +80,14 @@
                                                                                                                     <td>
                                 @(atividade.DataPrevisaoAssinatura.HasValue ?
                                                         atividade.DataPrevisaoAssinatura.Value.ToString("dd/MM/yyyy") : "")
-                    </td>
-                    <td>
-                        @(atividade.DataPrevisao.HasValue? atividade.DataPrevisao.Value.ToString("dd/MM/yyyy") : "")
+                                                                                                                       </td>
+                                                                                                                       <td>
+                                @(atividade.DataPrevisao.HasValue ?
+                                                        atividade.DataPrevisao.Value.ToString("dd/MM/yyyy") : "")
                     </td>
                     <td>70%</td>
                     <td>
-                        <div class="status @statusClass">@atividade.Situacao</div>
+                        <div class="status-badge @statusClass">@atividade.Situacao</div>
                     </td>
                 </tr>
                                 }

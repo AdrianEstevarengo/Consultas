@@ -140,7 +140,7 @@
         cursor: pointer;
         display: flex;
         align-items: center;
-        justify-content: flex-start;
+        justify-content: space-between;
         transition: all 0.3s ease;
         position: relative;
     }
@@ -312,7 +312,10 @@
         <div class="row">
             <!-- SEÇÃO DE FILTROS COLAPSÁVEIS -->
             <div class="filters-section fade-in">
-                <div class="filters-header" onclick="toggleFilters()">
+                <div class="filters-cabecalho" onclick="toggleFilters()">
+                    <div class="filters-title">
+                        <span>Filtros por Situação de Processos</span>
+                    </div>
                     <i class="fas fa-chevron-down collapse-arrow" id="collapseArrow"></i>
                 </div>
             </div>
@@ -384,9 +387,9 @@
             </div>
             <div class="filters-content" id="filtersContent">
                 <div class="filters-cabecalho" onclick="toggleFilters()">
-                    <div class="filters-title">
+                   @*  <div class="filters-title">
                         <span>Filtros por Situação de Processos</span>
-                    </div>
+                    </div> *@
                 </div>
                 <div class="filter-options">
                     <div class="filter-checkbox">
