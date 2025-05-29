@@ -13,14 +13,56 @@ public class AtividadeController : Controller
 {
     private readonly IAtividadeRepository _atividadeRepository;
     private readonly IUnidadeGestoraRepository _unidadeGestoraRepository;
+    private readonly IAgendaRepository _agendaRepository;
 
     public AtividadeController(
         IAtividadeRepository atividadeRepository,
-        IUnidadeGestoraRepository unidadeGestoraRepository
+        IUnidadeGestoraRepository unidadeGestoraRepository,
+        IAgendaRepository agendaRepository
     )
     {
         _atividadeRepository = atividadeRepository;
         _unidadeGestoraRepository = unidadeGestoraRepository;
+        _agendaRepository = agendaRepository;
+    }
+
+    public async Task<ActionResult> CreateAsync()
+    {
+
+        var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
+        ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
+        return View();
+    }
+
+    [HttpPost]
+    public async Task<ActionResult> CreateAsync(ProcessoAgenda viewModel)
+    {
+        var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
+
+        if (ModelState.IsValid)
+        {
+            // Obter o valor do órgão do usuário logado
+            var orgao = User.FindFirst("Orgao")?.Value;
+            // Verificar se o NumeroProcesso já existe
+            var existeAtividade = await _atividadeRepository.GetByNumeroProcessoAsync(viewModel.NumeroProcesso!, orgao!);
+
+            if (existeAtividade != null)
+            {
+                ModelState.AddModelError(
+                    "NumeroProcesso",
+                    "Número do Processo já existe. tente como um complementar ex.:\"C1\"."
+                );
+                ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
+                return View(viewModel);
+            }
+
+            await _agendaRepository.InsertAsync(viewModel);
+            await _agendaRepository.SaveAsync();
+
+            ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
+            return RedirectToAction("Create", "Atividade");
+        }
+        return View(viewModel);
     }
 
     [HttpPost]
@@ -50,7 +92,7 @@ public class AtividadeController : Controller
         var atividades = await _atividadeRepository.GetAtividadeByUGAsync("SUPEL");
         var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
-      
+
 
         var settings = new JsonSerializerSettings
         {

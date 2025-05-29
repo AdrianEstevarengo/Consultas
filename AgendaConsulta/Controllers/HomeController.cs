@@ -15,23 +15,31 @@ public class HomeController : Controller
     private readonly ILogger<HomeController> _logger;
     private readonly IAtividadeRepository _atividadeRepository;
     private readonly IUnidadeGestoraRepository _unidadeGestoraRepository;
+    private readonly IAgendaRepository _agendaRepository;
 
     public HomeController(
         ILogger<HomeController> logger,
         IAtividadeRepository atividadeRepository,
-        IUnidadeGestoraRepository unidadeGestoraRepository
+        IUnidadeGestoraRepository unidadeGestoraRepository,
+        IAgendaRepository agendaRepository
     )
     {
         _logger = logger;
         _atividadeRepository = atividadeRepository;
         _unidadeGestoraRepository = unidadeGestoraRepository;
+        _agendaRepository = agendaRepository;
     }
 
     public async Task<IActionResult> IndexAsync()
     {
         var orgao = User.FindFirst("Orgao")?.Value;
-        var atividades = await _atividadeRepository.GetAtividadeByUGAsync("SUPEL");
-        var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
+
+        var atividades = await _atividadeRepository.GetAtividadeByUGAsync(orgao);
+
+        var procesos = await _agendaRepository.GetAtividadeByUGAsync("SUPEL");
+        var procesosViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(procesos);
+
+
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
         var settings = new JsonSerializerSettings
@@ -42,7 +50,7 @@ public class HomeController : Controller
         ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
         ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
 
-        return View(atividadeViewModel);
+        return View(procesosViewModel);
     }
 
     public IActionResult Privacy()

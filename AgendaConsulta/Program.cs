@@ -1,8 +1,4 @@
-using System.Collections.ObjectModel;
-using System.Data;
 using AgendaConsulta.Services;
-using Domain.Entities;
-using Infra.CrossCutting.Common;
 using Infra.Data.Context;
 using Infra.Data.Repositories;
 using Infra.Data.Repositories.Interfaces;
@@ -17,6 +13,8 @@ var connectionString =
     ?? throw new InvalidOperationException("Connection string 'AionContextConnection' not found.");
 
 builder.Services.AddDbContext<AgendaDbContext>(options => options.UseSqlServer(connectionString));
+
+builder.Services.AddDbContext<AionDbContext>(options => options.UseSqlServer(connectionString));
 
 // Configuração de autenticação via Cookies
 builder
@@ -39,6 +37,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<LDAPService>();
 builder.Services.AddScoped<IAtividadeRepository, AtividadeRepository>();
 builder.Services.AddScoped<IUnidadeGestoraRepository, UnidadeGestoraRepository>();
+builder.Services.AddScoped<IAgendaRepository, AgendaRepository>();
 
 var app = builder.Build();
 

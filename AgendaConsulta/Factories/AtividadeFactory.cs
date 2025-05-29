@@ -1,11 +1,9 @@
 ﻿using Aion.ViewModels;
 using AionRhC_.Models.ViewModels;
-using AionRhC_.Models.ViewModels;
 using Domain.DTOs;
 using Domain.Entities;
 using Domain.Enums;
 using Infra.CrossCutting.Helpers;
-using Microsoft.IdentityModel.Tokens;
 
 namespace Aion.Factories
 {
@@ -116,6 +114,41 @@ namespace Aion.Factories
                         : new UnidadeGestoraViewModel(),
                 //UltimoEvento = entity.UltimoEvento != null ? EventoFactory.EventoDtoParaEventoViewModel(entity.UltimoEvento) : null,
             };
+        }
+
+        public static ProcessoAgendaViewModel EntityParaProcessoAgendaViewModel(ProcessoAgenda entity)
+        {
+
+            return new ProcessoAgendaViewModel
+            {
+                Id = entity.Id,
+                NumeroProcesso = entity.NumeroProcesso,
+                Objeto = entity.Objeto,
+                Situacao = entity.Situacao.ToEnumValue<SituacaoAtividadeEnum>(),
+                UnidadeGestoraId = entity.UnidadeGestoraId,
+                Prioridade = entity.Prioridade,
+                IdPrioridade = entity.IdPrioridade,
+                MotivoPrioridade = entity.MotivoPrioridade?.ToEnumValue<MotivoPrioridadeEnum>(),
+                DataPrevisao = entity.DataPrevisao,
+                DataConclusaoExterna = entity.DataConclusaoExterna,
+                DataConclusaoInterna = entity.DataConclusaoInterna
+            };
+        }
+
+
+        public static List<ProcessoAgendaViewModel> ListEntityParaListProcessoAgendaViewModel(IEnumerable<ProcessoAgenda> entities)
+
+
+        {
+            var viewModels = new List<ProcessoAgendaViewModel>();
+
+            foreach (var entity in entities)
+            {
+                var viewModel = EntityParaProcessoAgendaViewModel(entity);
+                viewModels.Add(viewModel);
+            }
+
+            return viewModels;
         }
 
         public static List<AtividadeViewModel> ListEntityParaListAtividadeViewModel(
