@@ -387,7 +387,7 @@
             </div>
             <div class="filters-content" id="filtersContent">
                 <div class="filters-cabecalho" onclick="toggleFilters()">
-                   @*  <div class="filters-title">
+                    @*  <div class="filters-title">
                         <span>Filtros por Situação de Processos</span>
                     </div> *@
                 </div>
@@ -658,13 +658,14 @@
                             formatter: function () {
                                 var total = atividades.length;
                                 var percentage = ((this.y / total) * 100).toFixed(1);
-                                var nomeCompleto = formatarNomeMes(this.x);
+                                var nomeCompleto = formatarNomeMesAbrev(this.category);
 
-                                return '<div style="text-align: center;">' +
-                                    '<b style="font-size: 14px; color: #3498db;">📅 ' + nomeCompleto + '</b><br/><br/>' +
-                                    '<span style="font-size: 16px; font-weight: bold;">📊 ' + this.y + '</span> processos<br/>' +
-                                    '<span style="color: #95a5a6;">(' + percentage + '% do total)</span>' +
-                                    '</div>';
+                                   return '<div style="text-align: center;">' +
+                            '<b style="font-size: 14px; color: #3498db;">📅 ' + nomeCompleto + '</b><br/><br/>' +
+                            '<span style="font-size: 16px; font-weight: bold;">📊 ' + this.y + '</span> processos<br/>' +
+                            '<span style="color: #95a5a6;">(' + percentage + '% do total)</span>' +
+                            '</div>';
+
                             },
                             useHTML: true
                         },
@@ -873,24 +874,22 @@
                 });
             }
 
-            function processarDadosPorMes(atividades, campoData = 'DataEntrada') {
-                var dados = atividades.reduce((acc, atividade) => {
-                    var dataRef = atividade['DataEntrada'] || atividade['dataEntrada'];
-
-                    if (dataRef) {
-                        var data = new Date(dataRef);
-                        if (!isNaN(data.getTime())) {
-                            var mesAno = String(data.getMonth() + 1).padStart(2, '0') + '/' + data.getFullYear();
-                            acc[mesAno] = (acc[mesAno] || 0) + 1;
-                        }
+            function processarDadosPorMes(atividades, campoData) {
+                const dados = {};
+                atividades.forEach(atividade => {
+                    const data = atividade[campoData];
+                    if (data && data !== "0001-01-01T00:00:00") {
+                        const dataObj = new Date(data);
+                        const mes = ('0' + (dataObj.getMonth() + 1)).slice(-2);
+                        const ano = dataObj.getFullYear();
+                        const chave = mes + '/' + ano; 
+                        dados[chave] = (dados[chave] || 0) + 1;
                     }
-                    return acc;
-                }, {});
+                });
 
-                // Ordena os meses cronologicamente
-                var mesesOrdenados = Object.keys(dados).sort((a, b) => {
-                    var [mesA, anoA] = a.split('/').map(Number);
-                    var [mesB, anoB] = b.split('/').map(Number);
+                const mesesOrdenados = Object.keys(dados).sort((a, b) => {
+                    const [mesA, anoA] = a.split('/').map(Number);
+                    const [mesB, anoB] = b.split('/').map(Number);
                     return (anoA - anoB) || (mesA - mesB);
                 });
 
@@ -898,20 +897,27 @@
             }
 
             function formatarNomeMes(mesAno) {
-                var [mes, ano] = mesAno.split('/');
-                var nomesMeses = [
+                if (typeof mesAno !== 'string' || !mesAno.includes('/')) return 'Data Inválida';
+                const [mes, ano] = mesAno.split('/');
+                const nomesMeses = [
                     'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
                     'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
                 ];
-                return nomesMeses[parseInt(mes) - 1] + '/' + ano;
+                const mesIndex = parseInt(mes, 10);
+                if (isNaN(mesIndex) || mesIndex < 1 || mesIndex > 12) return 'Data Inválida';
+                return nomesMeses[mesIndex - 1] + '/' + ano;
             }
 
-            function formatarNomeMesAbrev(mesAno) {
-                var [mes, ano] = mesAno.split('/');
-                var nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-                    'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-                return nomesMeses[parseInt(mes) - 1] + '/' + ano;
+
+           function formatarNomeMesAbrev(mesAno) {
+                if (typeof mesAno !== 'string' || !mesAno.includes('/')) return 'Inválido';
+                const [mes, ano] = mesAno.split('/');
+                const nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+                const mesIndex = parseInt(mes, 10);
+                if (isNaN(mesIndex) || mesIndex < 1 || mesIndex > 12) return 'Inválido';
+                return nomesMeses[mesIndex - 1] + '/' + ano;
             }
+
 
             // Função para mostrar/ocultar loading
             function toggleLoading(show) {
