@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Domain.Entities;
-using Infra.Data.Context;
+﻿using Infra.Data.Context;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,10 +7,10 @@ namespace Infra.Data.Repositories
     public class Repository<T> : IRepository<T>
         where T : class
     {
-        protected readonly AgendaDbContext _context;
+        protected readonly DbContext _context;
         protected readonly DbSet<T> _dbSet;
 
-        public Repository(AgendaDbContext context)
+        public Repository(DbContext context)
         {
             _context = context;
             _dbSet = _context.Set<T>();

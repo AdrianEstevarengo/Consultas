@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Domain.DTOs;
+﻿using Domain.DTOs;
 using Domain.Entities;
 using Domain.Enums;
-using Infra.CrossCutting.Helpers;
 using Infra.Data.Context;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
@@ -15,15 +9,19 @@ namespace Infra.Data.Repositories
 {
     public class AtividadeRepository : Repository<Atividade>, IAtividadeRepository
     {
-        public AtividadeRepository(AgendaDbContext context)
-            : base(context) { }
+        private readonly AionDbContext _aionContext;
+
+        public AtividadeRepository(AionDbContext context) : base(context)
+        {
+            _aionContext = context; 
+        }
 
         public async Task<IEnumerable<Atividade>> BuscarAtividadesPorTermo(
       ConsultaDto consulta,
       string ug
   )
         {
-            IQueryable<Atividade> query = _context
+            IQueryable<Atividade> query = _aionContext
                 .Atividades.AsNoTracking();
 
             // Filtro por Unidade Gestora (UG)
@@ -101,7 +99,7 @@ namespace Infra.Data.Repositories
 
         public async Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug)
         {
-            IQueryable<Atividade> query = _context.Atividades.AsNoTracking();
+            IQueryable<Atividade> query = _aionContext.Atividades.AsNoTracking();
 
             if (ug != "SUPEL")
             {
@@ -121,7 +119,7 @@ namespace Infra.Data.Repositories
 
         public async Task<Atividade> GetByNumeroProcessoAsync(string numeroProcesso, string ug)
         {
-            var atividade = await _context
+            var atividade = await _aionContext
                 .Atividades.AsNoTracking()
                 .Include(a => a.UnidadeGestora)
                 .Where(a => a.UnidadeGestora!.Sigla == ug) // ou .Nome == ug dependendo da propriedade

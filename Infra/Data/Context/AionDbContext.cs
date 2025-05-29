@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infra.Data.Context;
 
-public class AgendaDbContext : DbContext
+public class AionDbContext : DbContext
 {
-    public AgendaDbContext(DbContextOptions<AgendaDbContext> options)
+    public AionDbContext(DbContextOptions<AionDbContext> options)
         : base(options) { }
 
     public DbSet<Atendimento> Atendimentos { get; set; }

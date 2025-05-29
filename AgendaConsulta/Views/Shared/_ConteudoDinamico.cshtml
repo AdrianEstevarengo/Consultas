@@ -1,5 +1,5 @@
 @using Aion.ViewModels
-@model List<AtividadeViewModel>
+@model List<ProcessoAgendaViewModel>
 
 <div class="charts-container">
     <div class="chart-box">
@@ -16,7 +16,7 @@
 </div>
 
 <div class="alerts-section">
-    <div class="tab-pane fade show active" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+@*     <div class="tab-pane fade show active" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
         <div class="row justify-content-center my-5">
             <div class="col-12">
                 <div class="quadro-atividades-urgentes">
@@ -40,7 +40,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> *@
 
     <div class="table-container">
         <table>
@@ -67,6 +67,8 @@
                             Domain.Enums.SituacaoAtividadeEnum.Exito => "status-exito",
                             Domain.Enums.SituacaoAtividadeEnum.Deserto => "status-deserto",
                             Domain.Enums.SituacaoAtividadeEnum.Revogado => "status-revogado",
+                            Domain.Enums.SituacaoAtividadeEnum.Suspenso => "status-suspenso",
+                            Domain.Enums.SituacaoAtividadeEnum.Finalizado_parcial => "status-finalizado_parcial",
                             _ => "status-default"
                         };
 
@@ -74,12 +76,12 @@
                             <td class="process-number">@atividade.NumeroProcesso</td>
                             <td>@atividade.Objeto</td>
                             <td>
-                                @(atividade.DataPrevisaoEmissao.HasValue ?
-                                                        atividade.DataPrevisaoEmissao.Value.ToString("dd/MM/yyyy") : "")
+                                @(atividade.DataConclusaoInterna.HasValue ?
+                                                        atividade.DataConclusaoInterna.Value.ToString("dd/MM/yyyy") : "")
                                                                                                                     </td>
                                                                                                                     <td>
-                                @(atividade.DataPrevisaoAssinatura.HasValue ?
-                                                        atividade.DataPrevisaoAssinatura.Value.ToString("dd/MM/yyyy") : "")
+                                @(atividade.DataConclusaoExterna.HasValue ?
+                                                        atividade.DataConclusaoExterna.Value.ToString("dd/MM/yyyy") : "")
                                                                                                                        </td>
                                                                                                                        <td>
                                 @(atividade.DataPrevisao.HasValue ?

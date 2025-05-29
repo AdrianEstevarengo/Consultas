@@ -12,12 +12,16 @@ namespace Infra.Data.Repositories
 {
     public class EventoRepository : Repository<Evento>, IEventoRepository
     {
-        public EventoRepository(AgendaDbContext context)
-            : base(context) { }
+        private readonly AionDbContext _aionContext;
+
+        public EventoRepository(AionDbContext context) : base(context)
+        {
+            _aionContext = context;
+        }
 
         public async Task<IEnumerable<Evento>> ConsultarEventosPorAtividadeId(Guid atividadeId)
         {
-            var eventos = await _context
+            var eventos = await _aionContext
                 .Eventos.AsNoTracking()
                 .Where(e => e.AtividadeId == atividadeId)
                 .ToListAsync();
