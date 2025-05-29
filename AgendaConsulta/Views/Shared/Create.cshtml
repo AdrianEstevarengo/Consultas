@@ -176,13 +176,13 @@
                     <span asp-validation-for="Prioridade" class="text-danger"></span>
                 </div>
 
-                <div class="form-group col-md-3">
+                <div class="form-group col-md-3 campo-prioridade">
                     <label asp-for="IdPrioridade" class="control-label">ID da Prioridade</label>
                     <input asp-for="IdPrioridade" class="form-control" type="number" min="1" />
                     <span asp-validation-for="IdPrioridade" class="text-danger"></span>
                 </div>
 
-                <div class="form-group col-md-6">
+                <div class="form-group col-md-6 campo-prioridade">
                     <label asp-for="MotivoPrioridade" class="control-label">Motivo da Prioridade</label>
                     <select asp-for="MotivoPrioridade" class="form-control" asp-items="Html.GetEnumSelectList<MotivoPrioridadeEnum>()">
                         <option value="">Selecione um motivo...</option>
@@ -233,8 +233,10 @@
 
 @section Scripts {
     <script>
+
+
         $(document).ready(function () {
-            // Aplicar máscara ao campo de número do processo
+              // Aplicar máscara ao campo de número do processo
             $('.mascara-processo').inputmask({
                 mask: "9999.999999/9999-99[[-C9]]",
                 placeholder: "____._____/_____-__"
@@ -266,6 +268,24 @@
                     $(this).removeClass('is-invalid');
                 }
             });
+
+        // Função para mostrar ou ocultar os campos conforme a prioridade
+        function toggleCamposPrioridade() {
+            var prioridade = $('#Prioridade').val();
+            if (prioridade === "true") {
+                $('.campo-prioridade').show();
+            } else {
+                $('.campo-prioridade').hide();
+            }
+        }
+
+            toggleCamposPrioridade();
+
+            // Chamar quando mudar a seleção
+            $('#Prioridade').change(function () {
+                toggleCamposPrioridade();
+            });
         });
+
     </script>
 }

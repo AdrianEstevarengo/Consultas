@@ -170,8 +170,8 @@
                         </div>
                     </a>
 
-                    <!-- Botão Criar Atividade posicionado ao lado do título -->
-                    @if (!(ViewContext.RouteData.Values["controller"]?.ToString() == "Atividade" && ViewContext.RouteData.Values["action"]?.ToString() == "Create"))
+                    @if (ViewContext.RouteData.Values["controller"]?.ToString() == "Home" &&
+                                        ViewContext.RouteData.Values["action"]?.ToString() == "Index")
                     {
                         <div class="d-none d-lg-block">
                             <a asp-area="" asp-controller="Atividade" asp-action="Create" class="btn-criar-atividade">

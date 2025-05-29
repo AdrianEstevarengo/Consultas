@@ -36,7 +36,7 @@ public class HomeController : Controller
 
         var atividades = await _atividadeRepository.GetAtividadeByUGAsync(orgao);
 
-        var procesos = await _agendaRepository.GetAtividadeByUGAsync("SUPEL");
+        var procesos = await _agendaRepository.GetAtividadeByUGAsync(orgao);
         var procesosViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(procesos);
 
 
