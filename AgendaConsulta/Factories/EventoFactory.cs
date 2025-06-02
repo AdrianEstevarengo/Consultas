@@ -1,11 +1,11 @@
-﻿using AionRhC_.Models.ViewModels;
-using Domain.DTOs;
+﻿using Domain.DTOs;
 using Domain.Enums;
 
 using Infra.CrossCutting.Helpers;
 using Domain.Entities;
+using AgendaConsulta.Models;
 
-namespace Aion.Factories
+namespace AgendaConsulta.Factories
 {
     public class EventoFactory
     {

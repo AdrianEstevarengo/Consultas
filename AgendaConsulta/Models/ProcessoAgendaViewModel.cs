@@ -1,10 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using AionRhC_.Models.ViewModels;
-using Domain.Entities;
 using Domain.Enums;
-using Microsoft.AspNetCore.Mvc;
 
-namespace Aion.ViewModels
+namespace AgendaConsulta.Models
 {
     public class ProcessoAgendaViewModel
     {

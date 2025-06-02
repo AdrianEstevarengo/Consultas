@@ -1,11 +1,11 @@
-﻿using Aion.ViewModels;
-using AionRhC_.Models.ViewModels;
+﻿using AgendaConsulta.Models;
+using AgendaConsulta.ViewModels;
 using Domain.DTOs;
 using Domain.Entities;
 using Domain.Enums;
 using Infra.CrossCutting.Helpers;
 
-namespace Aion.Factories
+namespace AgendaConsulta.Factories
 {
     public static class AtividadeFactory
     {

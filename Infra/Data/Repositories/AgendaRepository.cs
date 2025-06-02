@@ -15,6 +15,16 @@ namespace Infra.Data.Repositories
             _agendaContext = context;
         }
 
+        public async Task<ProcessoAgenda> GetByNumeroProcessoAsync(string numeroProcesso, string ug)
+        {
+            var atividade = await _agendaContext
+                .ProcessosAgenda.AsNoTracking()
+                .Include(a => a.UnidadeGestoraId)
+                .Where(a => a.UnidadeGestoraId!.ToString() == ug) // ou .Nome == ug dependendo da propriedade
+                .FirstOrDefaultAsync(a => a.NumeroProcesso == numeroProcesso);
+
+            return atividade!;
+        }
         public async Task<IEnumerable<ProcessoAgenda>> GetAtividadeByUGAsync(string ug)
         {
             IQueryable<ProcessoAgenda> query = _agendaContext.ProcessosAgenda.AsNoTracking();

@@ -1,5 +1,5 @@
+using AgendaConsulta.Factories;
 using AgendaConsulta.Models;
-using Aion.Factories;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

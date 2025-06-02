@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Domain.Enums
+﻿namespace Domain.Enums
 {
     public enum SetorialEnum
     {

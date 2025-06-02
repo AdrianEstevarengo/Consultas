@@ -1,4 +1,4 @@
-﻿@using Aion.ViewModels
+﻿@using AgendaConsulta.ViewModels
 @using Domain.Enums
 @model List<ProcessoAgendaViewModel>
 
@@ -393,7 +393,7 @@
                 </div>
                 <div class="filter-options">
                     <div class="filter-checkbox">
-                        <input type="checkbox" id="Andamento" name="Andamento" onchange="updateFilterCount()">
+                        <input type="checkbox" id="Andamento" name="Andamento">
                         <label for="Andamento">
                             <i class="fas fa-clock"></i>
                             <span>Em andamento</span>
@@ -401,7 +401,7 @@
                     </div>
 
                     <div class="filter-checkbox">
-                        <input type="checkbox" id="Exito" name="Exito" onchange="updateFilterCount()">
+                        <input type="checkbox" id="Exito" name="Exito">
                         <label for="Exito">
                             <i class="fas fa-check-circle"></i>
                             <span>Concluídos</span>
@@ -409,7 +409,7 @@
                     </div>
 
                     <div class="filter-checkbox">
-                        <input type="checkbox" id="Deserto" name="Deserto" onchange="updateFilterCount()">
+                        <input type="checkbox" id="Deserto" name="Deserto">
                         <label for="Deserto">
                             <i class="fas fa-exclamation-triangle"></i>
                             <span>Deserto</span>
@@ -417,7 +417,7 @@
                     </div>
 
                     <div class="filter-checkbox">
-                        <input type="checkbox" id="Revogado" name="Revogado" onchange="updateFilterCount()">
+                        <input type="checkbox" id="Revogado" name="Revogado">
                         <label for="Revogado">
                             <i class="fas fa-pause-circle"></i>
                             <span>Revogado</span>
@@ -486,6 +486,65 @@
                 }
             };
 
+            // Função para mostrar/ocultar loading
+            function toggleLoading(show) {
+                if (show) {
+                    $('#loading').addClass('show');
+                    $('#conteudo-dinamico > :not(#loading)').hide();
+                } else {
+                    $('#loading').removeClass('show');
+                    $('#conteudo-dinamico > :not(#loading)').show();
+                }
+            }
+
+            // Event listeners para os campos de filtro com debounce
+            $('#searchInput, #dataInicial, #dataFinal, #SubObjeto, #Andamento, #Exito, #Deserto, #Revogado, #Atrasados, #UnidadeGestoraId')
+                .on('input change', function() {
+                    // Debounce para evitar muitas requisições
+                    clearTimeout(window.searchTimeout);
+                    window.searchTimeout = setTimeout(buscarProcessos, 500);
+                });
+
+            // Aplica a máscara de entrada no campo de processo
+            $('#NumeroProcesso').inputmask({
+                mask: "9999.999999/9999-99[[-C9]]"
+            });
+
+            // Aguarda um pouco para garantir que tudo está carregado
+            setTimeout(function() {
+                if (typeof window.inicializarGraficos === 'function') {
+                    window.inicializarGraficos(atividades);
+                }
+            }, 500);
+
+            let filtersExpanded = false;
+
+            window.toggleFilters = function() {
+                const content = document.getElementById('filtersContent');
+                const arrow = document.getElementById('collapseArrow');
+
+                filtersExpanded = !filtersExpanded;
+
+                if (filtersExpanded) {
+                    content.classList.add('expanded');
+                    arrow.classList.add('rotated');
+                } else {
+                    content.classList.remove('expanded');
+                    arrow.classList.remove('rotated');
+                }
+            }
+
+
+            // Inicializa o contador de filtros ativos
+            document.addEventListener('DOMContentLoaded', function() {
+                    setTimeout(function() {
+                    document.querySelectorAll('.fade-in').forEach(function(element) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    });
+                }, 100);
+            });
+
 
            // Função principal de busca
             function buscarProcessos() {
@@ -506,8 +565,7 @@
                     atrasados: document.getElementById('Atrasados').checked,
                     unidadeGestoraId: document.getElementById('UnidadeGestoraId').value || null
                 };
-                console.log('Filtro sendo enviado:', filtro);
-                console.log('Unidade Gestora selecionada:', document.getElementById('UnidadeGestoraId').value);
+
                 // Requisição AJAX para buscar dados
                 $.post('@Url.Action("BuscarProcessos", "Atividade")', filtro)
                     .done(function (response) {
@@ -882,7 +940,7 @@
                         const dataObj = new Date(data);
                         const mes = ('0' + (dataObj.getMonth() + 1)).slice(-2);
                         const ano = dataObj.getFullYear();
-                        const chave = mes + '/' + ano; 
+                        const chave = mes + '/' + ano;
                         dados[chave] = (dados[chave] || 0) + 1;
                     }
                 });
@@ -909,7 +967,7 @@
             }
 
 
-           function formatarNomeMesAbrev(mesAno) {
+            function formatarNomeMesAbrev(mesAno) {
                 if (typeof mesAno !== 'string' || !mesAno.includes('/')) return 'Inválido';
                 const [mes, ano] = mesAno.split('/');
                 const nomesMeses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
@@ -917,81 +975,6 @@
                 if (isNaN(mesIndex) || mesIndex < 1 || mesIndex > 12) return 'Inválido';
                 return nomesMeses[mesIndex - 1] + '/' + ano;
             }
-
-
-            // Função para mostrar/ocultar loading
-            function toggleLoading(show) {
-                if (show) {
-                    $('#loading').addClass('show');
-                    $('#conteudo-dinamico > :not(#loading)').hide();
-                } else {
-                    $('#loading').removeClass('show');
-                    $('#conteudo-dinamico > :not(#loading)').show();
-                }
-            }
-
-            // Event listeners para os campos de filtro com debounce
-            $('#searchInput, #dataInicial, #dataFinal, #SubObjeto, #Andamento, #Exito, #Deserto, #Revogado, #Atrasados, #UnidadeGestoraId')
-                .on('input change', function() {
-                    // Debounce para evitar muitas requisições
-                    clearTimeout(window.searchTimeout);
-                    window.searchTimeout = setTimeout(buscarProcessos, 500);
-                });
-
-            // Aplica a máscara de entrada no campo de processo
-            $('#NumeroProcesso').inputmask({
-                mask: "9999.999999/9999-99[[-C9]]"
-            });
-
-            // Aguarda um pouco para garantir que tudo está carregado
-            setTimeout(function() {
-                if (typeof window.inicializarGraficos === 'function') {
-                    window.inicializarGraficos(atividades);
-                }
-            }, 500);
-        });
-
-         let filtersExpanded = false;
-
-        function toggleFilters() {
-            const content = document.getElementById('filtersContent');
-            const arrow = document.getElementById('collapseArrow');
-
-            filtersExpanded = !filtersExpanded;
-
-            if (filtersExpanded) {
-                content.classList.add('expanded');
-                arrow.classList.add('rotated');
-            } else {
-                content.classList.remove('expanded');
-                arrow.classList.remove('rotated');
-            }
-        }
-
-        function updateFilterCount() {
-            const checkboxes = document.querySelectorAll('.filter-checkbox input[type="checkbox"]:checked');
-            const count = checkboxes.length;
-            const countElement = document.getElementById('activeFiltersCount');
-
-            if (count > 0) {
-                countElement.textContent = count;
-                countElement.style.display = 'flex';
-            } else {
-                countElement.style.display = 'none';
-            }
-        }
-
-        // Inicializa o contador de filtros ativos
-        document.addEventListener('DOMContentLoaded', function() {
-            updateFilterCount();
-
-            // Adiciona animação de entrada aos elementos
-            setTimeout(function() {
-                document.querySelectorAll('.fade-in').forEach(function(element) {
-                    element.style.opacity = '1';
-                    element.style.transform = 'translateY(0)';
-                });
-            }, 100);
         });
 
     </script>

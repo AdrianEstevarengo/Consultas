@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel;
-using Aion.ViewModels;
+using AgendaConsulta.ViewModels;
 using Domain.Enums;
 
-namespace AionRhC_.Models.ViewModels
+namespace AgendaConsulta.Models
 {
     public class EventoViewModel
     {

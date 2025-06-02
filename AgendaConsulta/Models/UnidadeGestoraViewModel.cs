@@ -1,4 +1,4 @@
-﻿namespace Aion.ViewModels
+﻿namespace AgendaConsulta.Models
 {
     public class UnidadeGestoraViewModel
     {

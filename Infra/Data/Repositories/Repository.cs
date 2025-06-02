@@ -1,5 +1,4 @@
-﻿using Infra.Data.Context;
-using Infra.Data.Repositories.Interfaces;
+﻿using Infra.Data.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infra.Data.Repositories
