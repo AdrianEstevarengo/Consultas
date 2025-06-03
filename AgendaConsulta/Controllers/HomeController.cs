@@ -31,12 +31,13 @@ public class HomeController : Controller
     }
 
     public async Task<IActionResult> IndexAsync()
-    {
+     {
         var orgao = User.FindFirst("Orgao")?.Value;
 
         var atividades = await _atividadeRepository.GetAtividadeByUGAsync(orgao);
+        var atividadesViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
 
-        var procesos = await _agendaRepository.GetAtividadeByUGAsync(orgao);
+        var procesos = await _agendaRepository.GetProcessoByUGAsync(orgao);
         var procesosViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(procesos);
 
 
@@ -47,10 +48,16 @@ public class HomeController : Controller
             ReferenceLoopHandling = ReferenceLoopHandling.Ignore
         };
 
+        var viewModel = new HomeViewModel
+        {
+            Processos = procesosViewModel,
+            Atividades = atividadesViewModel
+        };
+
         ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
         ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
 
-        return View(procesosViewModel);
+        return View(viewModel);
     }
 
     public IActionResult Privacy()

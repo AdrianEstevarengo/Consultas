@@ -34,5 +34,7 @@ namespace AgendaConsulta.Models
         [Display(Name = "Objeto")]
         public string Objeto { get; set; }
         public SubObjetoAtividadeEnum? Temas { get; set; }
+        public ICollection<EventoViewModel>? Eventos { get; set; }
+
     }
 }

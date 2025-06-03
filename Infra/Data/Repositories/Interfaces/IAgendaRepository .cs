@@ -6,6 +6,6 @@ namespace Infra.Data.Repositories.Interfaces
     public interface IAgendaRepository : IRepository<ProcessoAgenda>
     {
         Task<IEnumerable<ProcessoAgenda>> BuscarProcessosPorTermo(ConsultaDto consulta, string ug);
-        Task<IEnumerable<ProcessoAgenda>> GetAtividadeByUGAsync(string ug);
+        Task<IEnumerable<ProcessoAgenda>> GetProcessoByUGAsync(string ug);
     }
 }

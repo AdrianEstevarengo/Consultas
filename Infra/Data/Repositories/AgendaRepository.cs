@@ -25,7 +25,8 @@ namespace Infra.Data.Repositories
 
             return atividade!;
         }
-        public async Task<IEnumerable<ProcessoAgenda>> GetAtividadeByUGAsync(string ug)
+
+        public async Task<IEnumerable<ProcessoAgenda>> GetProcessoByUGAsync(string ug)
         {
             IQueryable<ProcessoAgenda> query = _agendaContext.ProcessosAgenda.AsNoTracking();
 

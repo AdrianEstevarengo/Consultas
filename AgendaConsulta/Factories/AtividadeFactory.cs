@@ -131,7 +131,8 @@ namespace AgendaConsulta.Factories
                 MotivoPrioridade = entity.MotivoPrioridade?.ToEnumValue<MotivoPrioridadeEnum>(),
                 DataPrevisao = entity.DataPrevisao,
                 DataConclusaoExterna = entity.DataConclusaoExterna,
-                DataConclusaoInterna = entity.DataConclusaoInterna
+                DataConclusaoInterna = entity.DataConclusaoInterna,
+                Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>()
             };
         }
 

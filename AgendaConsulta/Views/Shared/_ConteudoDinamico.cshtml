@@ -1,5 +1,5 @@
 @using AgendaConsulta.ViewModels
-@model List<ProcessoAgendaViewModel>
+@model HomeViewModel
 
 <div class="charts-container">
     <div class="chart-box">
@@ -16,7 +16,7 @@
 </div>
 
 <div class="alerts-section">
-@*     <div class="tab-pane fade show active" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+    <div class="tab-pane fade show active" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
         <div class="row justify-content-center my-5">
             <div class="col-12">
                 <div class="quadro-atividades-urgentes">
@@ -24,12 +24,12 @@
                         <span class="alert-icon">⚠️</span>
                         QUADRO DE AVISOS
                     </h4>
-                    @if (Model != null && Model.Any(m => m.Eventos != null && m.Eventos.Any()))
+                    @if (Model != null && Model.Atividades != null && Model.Atividades.Any())
                     {
                         <div class="row">
-                            @foreach (var processo in Model.Where(m => m.Eventos != null && m.Eventos.Any()))
+                            @foreach (var atividade in Model.Atividades)
                             {
-                                @await Html.PartialAsync("_CardAtividadePrioridade", processo)
+                                @await Html.PartialAsync("_CardAtividadePrioridade", atividade)
                             }
                         </div>
                     }
@@ -40,7 +40,7 @@
                 </div>
             </div>
         </div>
-    </div> *@
+    </div>
 
     <div class="table-container">
         <table>
@@ -56,9 +56,9 @@
                 </tr>
             </thead>
             <tbody>
-                @if (Model != null && Model.Any())
+                @if (Model != null && Model.Processos != null && Model.Processos.Any())
                 {
-                    @foreach (var atividade in Model)
+                    @foreach (var atividade in Model.Processos)
                     {
                         string statusClass = atividade.Situacao switch
                         {
@@ -75,24 +75,15 @@
                         <tr class="table-row @statusClass">
                             <td class="process-number">@atividade.NumeroProcesso</td>
                             <td>@atividade.Objeto</td>
+                            <td>@(atividade.DataConclusaoInterna?.ToString("dd/MM/yyyy") ?? "")</td>
+                            <td>@(atividade.DataConclusaoExterna?.ToString("dd/MM/yyyy") ?? "")</td>
+                            <td>@(atividade.DataPrevisao?.ToString("dd/MM/yyyy") ?? "")</td>
+                            <td>70%</td>
                             <td>
-                                @(atividade.DataConclusaoInterna.HasValue ?
-                                                        atividade.DataConclusaoInterna.Value.ToString("dd/MM/yyyy") : "")
-                                                                                                                    </td>
-                                                                                                                    <td>
-                                @(atividade.DataConclusaoExterna.HasValue ?
-                                                        atividade.DataConclusaoExterna.Value.ToString("dd/MM/yyyy") : "")
-                                                                                                                       </td>
-                                                                                                                       <td>
-                                @(atividade.DataPrevisao.HasValue ?
-                                                        atividade.DataPrevisao.Value.ToString("dd/MM/yyyy") : "")
-                    </td>
-                    <td>70%</td>
-                    <td>
-                        <div class="status-badge @statusClass">@atividade.Situacao</div>
-                    </td>
-                </tr>
-                                }
+                                <div class="status-badge @statusClass">@atividade.Situacao</div>
+                            </td>
+                        </tr>
+                    }
                 }
                 else
                 {

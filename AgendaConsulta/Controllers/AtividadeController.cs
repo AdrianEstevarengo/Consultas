@@ -89,9 +89,9 @@ public class AtividadeController : Controller
     public async Task<IActionResult> IndexAsync()
     {
         var orgao = User.FindFirst("Orgao")?.Value;
-        var atividades = await _atividadeRepository.GetAtividadeByUGAsync("SUPEL");
+        var atividades = await _agendaRepository.GetProcessoByUGAsync("SUPEL");
 
-        var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
+        var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(atividades);
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
         var settings = new JsonSerializerSettings

@@ -1,6 +1,6 @@
 ﻿@using AgendaConsulta.ViewModels
 @using Domain.Enums
-@model List<ProcessoAgendaViewModel>
+@model HomeViewModel
 
 @{
     var atividadesJson = ViewBag.AtividadesJson;
@@ -460,7 +460,42 @@
 
 @section Scripts {
     <script>
+          function toggleCard(collapseId, button) {
+             const collapse = document.getElementById(collapseId);
+             const card = button.closest('.card-atividade');
+
+             if (collapse.style.display === 'none' || collapse.style.display === '') {
+                 collapse.style.display = 'block';
+                 card.classList.add('card-expanded');
+                 button.style.transform = 'rotate(180deg)';
+             } else {
+                 collapse.style.display = 'none';
+                 card.classList.remove('card-expanded');
+                 button.style.transform = 'rotate(0deg)';
+             }
+         }
+
         $(document).ready(function () {
+
+           // Animação de entrada dos cards
+             document.addEventListener('DOMContentLoaded', function() {
+                const cards = document.querySelectorAll('.card-atividade');
+                cards.forEach((card, index) => {
+                    card.style.animationDelay = `${index * 0.1}s`;
+                });
+             });
+
+            // Adicionar efeito de hover suave
+            document.querySelectorAll('.card-atividade').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
             // Variáveis globais
             var atividades = @Html.Raw(atividadesJson);
             var isLoading = false;
