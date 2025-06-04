@@ -31,10 +31,12 @@ namespace AgendaConsulta.Models
         public DateTime DataCriacao { get; set; }
         [Display(Name = "Situação")]
         public SituacaoAtividadeEnum Situacao { get; set; }
+
         [Display(Name = "Objeto")]
         public string Objeto { get; set; }
         public SubObjetoAtividadeEnum? Temas { get; set; }
         public ICollection<EventoViewModel>? Eventos { get; set; }
+        public EventoViewModel? UltimoEvento { get; set; }
 
     }
 }

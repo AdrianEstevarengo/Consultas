@@ -9,5 +9,6 @@ namespace Infra.Data.Repositories.Interfaces
         Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug);
 
         Task<Atividade> GetByNumeroProcessoAsync(string numeroProcesso, string ug);
+        Task<List<Atividade>> GetByNumerosProcessosAsync(List<string> numerosProcessos, string ug);
     }
 }

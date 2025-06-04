@@ -1,5 +1,5 @@
 @using AgendaConsulta.ViewModels
-@model HomeViewModel
+@model List<ProcessoAgendaViewModel>
 
 <div class="charts-container">
     <div class="chart-box">
@@ -24,10 +24,10 @@
                         <span class="alert-icon">⚠️</span>
                         QUADRO DE AVISOS
                     </h4>
-                    @if (Model != null && Model.Atividades != null && Model.Atividades.Any())
+                    @if (Model != null && Model!= null && Model != null)
                     {
                         <div class="row">
-                            @foreach (var atividade in Model.Atividades)
+                            @foreach (var atividade in Model)
                             {
                                 @await Html.PartialAsync("_CardAtividadePrioridade", atividade)
                             }
@@ -56,9 +56,9 @@
                 </tr>
             </thead>
             <tbody>
-                @if (Model != null && Model.Processos != null && Model.Processos.Any())
+                @if (Model != null && Model != null && Model != null)
                 {
-                    @foreach (var atividade in Model.Processos)
+                    @foreach (var atividade in Model)
                     {
                         string statusClass = atividade.Situacao switch
                         {

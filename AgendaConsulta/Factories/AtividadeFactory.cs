@@ -181,5 +181,22 @@ namespace AgendaConsulta.Factories
 
             return viewModels;
         }
+
+        public static ProcessoAgendaViewModel MontarViewModelComAion(ProcessoAgenda agenda, Atividade? atividade)
+        {
+            var viewModel = new ProcessoAgendaViewModel
+            {
+                Id = agenda.Id,
+                NumeroProcesso = agenda.NumeroProcesso,
+                UnidadeGestoraId = agenda.UnidadeGestoraId,
+                // Info do Aion
+                Objeto = atividade?.Objeto,
+                Situacao = atividade.Situacao.ToEnumValue<SituacaoAtividadeEnum>(),
+                Eventos = atividade.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos) : new List<EventoViewModel>()
+            };
+
+            return viewModel;
+        }
+
     }
 }

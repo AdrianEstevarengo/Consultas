@@ -1,5 +1,6 @@
 using AgendaConsulta.Factories;
 using AgendaConsulta.Models;
+using Domain.Entities;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -31,34 +32,35 @@ public class HomeController : Controller
     }
 
     public async Task<IActionResult> IndexAsync()
-     {
+    {
         var orgao = User.FindFirst("Orgao")?.Value;
 
-        var atividades = await _atividadeRepository.GetAtividadeByUGAsync(orgao);
-        var atividadesViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
+        var processosAgenda = await _agendaRepository.GetProcessoByUGAsync(orgao);
 
-        var procesos = await _agendaRepository.GetProcessoByUGAsync(orgao);
-        var procesosViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(procesos);
+        var numerosProcessos = processosAgenda.Select(p => p.NumeroProcesso).ToList();
 
+        var atividadesAion = await _atividadeRepository.GetByNumerosProcessosAsync(numerosProcessos, orgao);
+
+        var viewModels = processosAgenda.Select(pa =>
+        {
+
+            var atividade = atividadesAion.FirstOrDefault(a => a.NumeroProcesso == pa.NumeroProcesso);
+            if (atividade != null)
+            {
+
+                return AtividadeFactory.MontarViewModelComAion(pa, atividade);
+            }
+            return AtividadeFactory.EntityParaProcessoAgendaViewModel(pa);
+        }).ToList();
 
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
-        var settings = new JsonSerializerSettings
-        {
-            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
-        };
-
-        var viewModel = new HomeViewModel
-        {
-            Processos = procesosViewModel,
-            Atividades = atividadesViewModel
-        };
-
         ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
-        ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
+        ViewBag.AtividadesJson = JsonConvert.SerializeObject(viewModels);
 
-        return View(viewModel);
+        return View(viewModels);
     }
+
 
     public IActionResult Privacy()
     {

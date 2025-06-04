@@ -1,6 +1,6 @@
 ﻿@using AgendaConsulta.ViewModels
 @using Domain.Enums
-@model HomeViewModel
+@model List<ProcessoAgendaViewModel>
 
 @{
     var atividadesJson = ViewBag.AtividadesJson;
@@ -446,8 +446,8 @@
             <p class="mt-2">Carregando dados...</p>
         </div>
 
-        <!-- O conteúdo será carregado aqui via AJAX -->
-        @await Html.PartialAsync("_ConteudoDinamico", Model)
+        <!-- O conteúdo será carregado aqui via AJAX -->    
+            @await Html.PartialAsync("_ConteudoDinamico", Model)       
     </div>
 </div>
 
