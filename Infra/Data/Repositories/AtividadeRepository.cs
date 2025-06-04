@@ -127,5 +127,43 @@ namespace Infra.Data.Repositories
 
             return atividade!;
         }
+
+        public async Task<List<Atividade>> GetByNumerosProcessosAsync(List<string> numerosProcessos, string ug)
+        {
+            if (numerosProcessos == null || !numerosProcessos.Any())
+            {
+                return new List<Atividade>();
+            }
+
+            // Monta a lista de parâmetros para o IN
+            var parametros = string.Join(", ", numerosProcessos.Select((n, i) => $"@p{i}"));
+            var sql = $@"
+                SELECT a.*
+                FROM Aion.Atividades a
+                INNER JOIN Aion.UnidadesGestoras ug ON a.UnidadeGestoraId = ug.Id
+                WHERE a.NumeroProcesso IN ({parametros})
+                {(ug != "SUPEL" ? "AND ug.Sigla = @ug" : "")}
+            ";
+
+            var sqlParams = numerosProcessos
+                .Select((n, i) => new Microsoft.Data.SqlClient.SqlParameter($"@p{i}", n))
+                .ToList();
+
+            if (ug != "SUPEL")
+            {
+                sqlParams.Add(new Microsoft.Data.SqlClient.SqlParameter("@ug", ug));
+            }
+
+            // Inclui os relacionamentos manualmente após o raw query
+            var atividades = await _aionContext.Atividades
+                .FromSqlRaw(sql, sqlParams.ToArray())
+                .Include(a => a.UnidadeGestora)
+                .Include(a => a.Eventos)
+                .ThenInclude(e => e.TipoEvento)
+                .ToListAsync();
+
+            return atividades;
+        }
+
     }
 }

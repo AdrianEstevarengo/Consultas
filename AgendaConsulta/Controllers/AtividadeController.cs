@@ -1,5 +1,5 @@
-using Aion.Factories;
-using Aion.ViewModels;
+using AgendaConsulta.Factories;
+using AgendaConsulta.Models;
 using Domain.DTOs;
 using Domain.Entities;
 using Infra.Data.Repositories.Interfaces;
@@ -89,10 +89,10 @@ public class AtividadeController : Controller
     public async Task<IActionResult> IndexAsync()
     {
         var orgao = User.FindFirst("Orgao")?.Value;
-        var atividades = await _atividadeRepository.GetAtividadeByUGAsync("SUPEL");
-        var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
-        var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
+        var atividades = await _agendaRepository.GetProcessoByUGAsync("SUPEL");
 
+        var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(atividades);
+        var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
         var settings = new JsonSerializerSettings
         {
@@ -110,8 +110,8 @@ public class AtividadeController : Controller
     {
         try
         {
-            var atividades = JsonConvert.DeserializeObject<List<Atividade>>(atividadesJson ?? "[]");
-            var atividadeViewModel = AtividadeFactory.ListEntityParaListAtividadeViewModel(atividades);
+            var atividades = JsonConvert.DeserializeObject<List<ProcessoAgenda>>(atividadesJson ?? "[]");
+            var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(atividades);
 
             var settings = new JsonSerializerSettings
             {
@@ -119,12 +119,11 @@ public class AtividadeController : Controller
             };
 
             ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
-
             return PartialView("_ConteudoDinamico", atividadeViewModel);
         }
         catch
         {
-            return PartialView("_ConteudoDinamico", new List<AtividadeViewModel>());
+            return PartialView("_ConteudoDinamico", new List<ProcessoAgendaViewModel>());
         }
     }
 }

@@ -1,10 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using AionRhC_.Models.ViewModels;
-using Domain.Entities;
 using Domain.Enums;
-using Microsoft.AspNetCore.Mvc;
 
-namespace Aion.ViewModels
+namespace AgendaConsulta.Models
 {
     public class ProcessoAgendaViewModel
     {
@@ -34,8 +31,12 @@ namespace Aion.ViewModels
         public DateTime DataCriacao { get; set; }
         [Display(Name = "Situação")]
         public SituacaoAtividadeEnum Situacao { get; set; }
+
         [Display(Name = "Objeto")]
         public string Objeto { get; set; }
         public SubObjetoAtividadeEnum? Temas { get; set; }
+        public ICollection<EventoViewModel>? Eventos { get; set; }
+        public EventoViewModel? UltimoEvento { get; set; }
+
     }
 }

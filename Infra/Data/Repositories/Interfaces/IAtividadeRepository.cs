@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Domain.DTOs;
+﻿using Domain.DTOs;
 using Domain.Entities;
-using Infra.Data.Context;
-using Microsoft.EntityFrameworkCore;
 
 namespace Infra.Data.Repositories.Interfaces
 {
@@ -16,5 +9,6 @@ namespace Infra.Data.Repositories.Interfaces
         Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug);
 
         Task<Atividade> GetByNumeroProcessoAsync(string numeroProcesso, string ug);
+        Task<List<Atividade>> GetByNumerosProcessosAsync(List<string> numerosProcessos, string ug);
     }
 }

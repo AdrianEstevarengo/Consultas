@@ -1,5 +1,6 @@
+using AgendaConsulta.Factories;
 using AgendaConsulta.Models;
-using Aion.Factories;
+using Domain.Entities;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -34,24 +35,32 @@ public class HomeController : Controller
     {
         var orgao = User.FindFirst("Orgao")?.Value;
 
-        var atividades = await _atividadeRepository.GetAtividadeByUGAsync(orgao);
+        var processosAgenda = await _agendaRepository.GetProcessoByUGAsync(orgao);
 
-        var procesos = await _agendaRepository.GetAtividadeByUGAsync(orgao);
-        var procesosViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(procesos);
+        var numerosProcessos = processosAgenda.Select(p => p.NumeroProcesso).ToList();
 
+        var atividadesAion = await _atividadeRepository.GetByNumerosProcessosAsync(numerosProcessos, orgao);
+
+        var viewModels = processosAgenda.Select(pa =>
+        {
+
+            var atividade = atividadesAion.FirstOrDefault(a => a.NumeroProcesso == pa.NumeroProcesso);
+            if (atividade != null)
+            {
+
+                return AtividadeFactory.MontarViewModelComAion(pa, atividade);
+            }
+            return AtividadeFactory.EntityParaProcessoAgendaViewModel(pa);
+        }).ToList();
 
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
-        var settings = new JsonSerializerSettings
-        {
-            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
-        };
-
         ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
-        ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
+        ViewBag.AtividadesJson = JsonConvert.SerializeObject(viewModels);
 
-        return View(procesosViewModel);
+        return View(viewModels);
     }
+
 
     public IActionResult Privacy()
     {

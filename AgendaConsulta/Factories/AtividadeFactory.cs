@@ -1,11 +1,11 @@
-﻿using Aion.ViewModels;
-using AionRhC_.Models.ViewModels;
+﻿using AgendaConsulta.Models;
+using AgendaConsulta.ViewModels;
 using Domain.DTOs;
 using Domain.Entities;
 using Domain.Enums;
 using Infra.CrossCutting.Helpers;
 
-namespace Aion.Factories
+namespace AgendaConsulta.Factories
 {
     public static class AtividadeFactory
     {
@@ -131,7 +131,8 @@ namespace Aion.Factories
                 MotivoPrioridade = entity.MotivoPrioridade?.ToEnumValue<MotivoPrioridadeEnum>(),
                 DataPrevisao = entity.DataPrevisao,
                 DataConclusaoExterna = entity.DataConclusaoExterna,
-                DataConclusaoInterna = entity.DataConclusaoInterna
+                DataConclusaoInterna = entity.DataConclusaoInterna,
+                Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>()
             };
         }
 
@@ -180,5 +181,22 @@ namespace Aion.Factories
 
             return viewModels;
         }
+
+        public static ProcessoAgendaViewModel MontarViewModelComAion(ProcessoAgenda agenda, Atividade? atividade)
+        {
+            var viewModel = new ProcessoAgendaViewModel
+            {
+                Id = agenda.Id,
+                NumeroProcesso = agenda.NumeroProcesso,
+                UnidadeGestoraId = agenda.UnidadeGestoraId,
+                // Info do Aion
+                Objeto = atividade?.Objeto,
+                Situacao = atividade.Situacao.ToEnumValue<SituacaoAtividadeEnum>(),
+                Eventos = atividade.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos) : new List<EventoViewModel>()
+            };
+
+            return viewModel;
+        }
+
     }
 }

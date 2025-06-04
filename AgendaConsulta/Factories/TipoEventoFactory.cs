@@ -1,7 +1,7 @@
-﻿using Aion.ViewModels;
+﻿using AgendaConsulta.Models;
 using Domain.Entities;
 
-namespace Aion.Factories
+namespace AgendaConsulta.Factories
 {
     public static class TipoEventoFactory
     {

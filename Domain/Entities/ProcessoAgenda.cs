@@ -18,5 +18,6 @@ namespace Domain.Entities
         public string Situacao { get; set; }
         public string Objeto { get; set; }
         public SubObjetoAtividadeEnum? Temas { get; set; }
+        public virtual ICollection<Evento> Eventos { get; set; } = new List<Evento>();
     }
 }
