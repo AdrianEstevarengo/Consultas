@@ -1,6 +1,8 @@
 @using AgendaConsulta.ViewModels
 @model List<ProcessoAgendaViewModel>
 
+<link rel="stylesheet" href="~/css/tabela-processos.css" />
+
 <div class="charts-container">
     <div class="chart-box">
         <div class="period-chart">
@@ -42,8 +44,8 @@
         </div>
     </div>
 
-    <div class="table-container">
-        <table>
+    <div class="table-container table-wrapper">
+        <table class="process-table">
             <thead>
                 <tr>
                     <th>Processo</th>
@@ -56,7 +58,7 @@
                 </tr>
             </thead>
             <tbody>
-                @if (Model != null)
+                @if (Model != null && Model.Any())
                 {
                     @foreach (var atividade in Model)
                     {
@@ -73,12 +75,25 @@
                         };
 
                         <tr class="table-row @statusClass">
-                            <td class="process-number">@atividade.NumeroProcesso</td>
-                            <td>@atividade.Objeto</td>
-                            <td>@(atividade.DataConclusaoInterna?.ToString("dd/MM/yyyy") ?? "-")</td>
-                            <td>@(atividade.DataConclusaoExterna?.ToString("dd/MM/yyyy") ?? "-")</td>
-                            <td>@(atividade.DataPrevisao?.ToString("dd/MM/yyyy") ?? "Sem data de previsão")</td>
-                            <td>70%</td>
+                            <td>
+                                <div class="process-item">@atividade.NumeroProcesso</div>
+                            </td>
+                            <td class="object-description">@atividade.Objeto</td>
+                            <td class="date-cell @(atividade.DataConclusaoInterna == null ? "empty" : "")">
+                                @(atividade.DataConclusaoInterna?.ToString("dd/MM/yyyy") ?? "-")
+                            </td>
+                            <td class="date-cell @(atividade.DataConclusaoExterna == null ? "empty" : "")">
+                                @(atividade.DataConclusaoExterna?.ToString("dd/MM/yyyy") ?? "-")
+                            </td>
+                            <td class="date-cell @(atividade.DataPrevisao == null ? "empty" : "")">
+                                @(atividade.DataPrevisao?.ToString("dd/MM/yyyy") ?? "Sem previsão")
+                            </td>
+                            <td class="progress-container">
+                                <div class="progress-circle"
+                                    style="background: conic-gradient(#4caf50 0deg, #4caf50 @(90 * 3.6)deg, #e0e0e0 @(90 * 3.6)deg);">
+                                    <span class="progress-text">@(90)%</span>
+                                </div>
+                            </td>
                             <td>
                                 <div class="status-badge @statusClass">@atividade.Situacao</div>
                             </td>
@@ -88,7 +103,7 @@
                 else
                 {
                     <tr>
-                        <td colspan="7" style="text-align: center; padding: 2rem; color: #ff0000;">
+                        <td colspan="7" class="no-data-message">
                             Nenhum processo encontrado
                         </td>
                     </tr>
