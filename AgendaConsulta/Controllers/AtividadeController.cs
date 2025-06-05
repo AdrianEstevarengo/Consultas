@@ -2,6 +2,7 @@ using AgendaConsulta.Factories;
 using AgendaConsulta.Models;
 using Domain.DTOs;
 using Domain.Entities;
+using Domain.Enums;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -43,6 +44,12 @@ public class AtividadeController : Controller
         {
             // Obter o valor do órgão do usuário logado
             var orgao = User.FindFirst("Orgao")?.Value;
+
+            if (string.IsNullOrEmpty(viewModel.Situacao))
+            {
+                viewModel.Situacao = SituacaoAtividadeEnum.Andamento.ToString();
+            }
+
             // Verificar se o NumeroProcesso já existe
             var existeAtividade = await _atividadeRepository.GetByNumeroProcessoAsync(viewModel.NumeroProcesso!, orgao!);
 
@@ -66,17 +73,17 @@ public class AtividadeController : Controller
     }
 
     [HttpPost]
-    public async Task<List<Atividade>> BuscarProcessos(ConsultaDto consulta)
+    public async Task<List<ProcessoAgenda>> BuscarProcessos(ConsultaDto consulta)
     {
         try
         {
             if (!consulta.ValidarDatas())
             {
-                return new List<Atividade>();
+                return new List<ProcessoAgenda>();
             }
 
             var orgao = User.FindFirst("Orgao")?.Value;
-            var atividades = await _atividadeRepository.BuscarAtividadesPorTermo(consulta, orgao!);
+            var atividades = await _agendaRepository.BuscarProcessosPorTermo(consulta, orgao!);
 
             return atividades.ToList();
         }

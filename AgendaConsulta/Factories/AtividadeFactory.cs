@@ -124,7 +124,7 @@ namespace AgendaConsulta.Factories
                 Id = entity.Id,
                 NumeroProcesso = entity.NumeroProcesso,
                 Objeto = entity.Objeto,
-                Situacao = entity.Situacao.ToEnumValue<SituacaoAtividadeEnum>(),
+                Situacao = entity.Situacao,
                 UnidadeGestoraId = entity.UnidadeGestoraId,
                 Prioridade = entity.Prioridade,
                 IdPrioridade = entity.IdPrioridade,
@@ -184,15 +184,26 @@ namespace AgendaConsulta.Factories
 
         public static ProcessoAgendaViewModel MontarViewModelComAion(ProcessoAgenda agenda, Atividade? atividade)
         {
+            var ultimoEvento = atividade
+                            .Eventos?.OrderByDescending(e => e.DataInicial)
+                            .FirstOrDefault();
+
             var viewModel = new ProcessoAgendaViewModel
             {
                 Id = agenda.Id,
                 NumeroProcesso = agenda.NumeroProcesso,
                 UnidadeGestoraId = agenda.UnidadeGestoraId,
-                // Info do Aion
                 Objeto = atividade?.Objeto,
-                Situacao = atividade.Situacao.ToEnumValue<SituacaoAtividadeEnum>(),
-                Eventos = atividade.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos) : new List<EventoViewModel>()
+                Prioridade = atividade?.Prioridade,
+                IdPrioridade = atividade?.IdPrioridade,
+                MotivoPrioridade = atividade?.MotivoPrioridade?.ToEnumValue<MotivoPrioridadeEnum>(),
+                DataEntrada = atividade.DataEntrada,
+                DataCriacao = atividade.DataCriacao,
+                DataPrevisao = atividade?.DataPrevisao,
+                Temas = atividade?.SubObjeto?.ToEnumValue<SubObjetoAtividadeEnum>(),
+                Situacao = atividade?.Situacao,
+                Eventos = atividade.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos) : new List<EventoViewModel>(),
+                UltimoEvento = ultimoEvento != null ? EventoFactory.EntityParaEventoViewModel(ultimoEvento) : null
             };
 
             return viewModel;
