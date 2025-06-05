@@ -18,7 +18,7 @@ namespace AgendaConsulta.Models
         [Display(Name = "Unidade Gestora")]
         public int UnidadeGestoraId { get; set; }
         [Display(Name = "Prioridade")]
-        public bool Prioridade { get; set; }
+        public bool? Prioridade { get; set; }
         public string? IdPrioridade { get; set; }
         public MotivoPrioridadeEnum? MotivoPrioridade { get; set; }
         [Display(Name = "Data De Conclusão Interna")]
@@ -29,8 +29,11 @@ namespace AgendaConsulta.Models
         public DateTime? DataPrevisao { get; set; }
         [Display(Name = "Data De Criação")]
         public DateTime DataCriacao { get; set; }
+        [Display(Name = "Data De Entrada")]
+        public DateTime DataEntrada { get; set; }
+
         [Display(Name = "Situação")]
-        public SituacaoAtividadeEnum Situacao { get; set; }
+        public string? Situacao { get; set; }
 
         [Display(Name = "Objeto")]
         public string Objeto { get; set; }

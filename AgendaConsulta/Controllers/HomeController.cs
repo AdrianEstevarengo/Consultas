@@ -37,22 +37,21 @@ public class HomeController : Controller
 
         var processosAgenda = await _agendaRepository.GetProcessoByUGAsync(orgao);
 
-        var numerosProcessos = processosAgenda.Select(p => p.NumeroProcesso).ToList();
+        var numerosProcessos = processosAgenda.Select(p => p.NumeroProcesso).Distinct().ToList();
 
         var atividadesAion = await _atividadeRepository.GetByNumerosProcessosAsync(numerosProcessos, orgao);
 
         var viewModels = processosAgenda.Select(pa =>
         {
-
             var atividade = atividadesAion.FirstOrDefault(a => a.NumeroProcesso == pa.NumeroProcesso);
             if (atividade != null)
             {
-
                 return AtividadeFactory.MontarViewModelComAion(pa, atividade);
             }
             return AtividadeFactory.EntityParaProcessoAgendaViewModel(pa);
         }).ToList();
 
+        viewModels = viewModels.GroupBy(vm => vm.NumeroProcesso).Select(g => g.First()).ToList();
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
         ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");

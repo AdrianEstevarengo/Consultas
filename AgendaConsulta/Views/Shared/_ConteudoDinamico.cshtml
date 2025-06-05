@@ -24,7 +24,7 @@
                         <span class="alert-icon">⚠️</span>
                         QUADRO DE AVISOS
                     </h4>
-                    @if (Model != null && Model!= null && Model != null)
+                    @if (Model != null && Model != null && Model != null)
                     {
                         <div class="row">
                             @foreach (var atividade in Model)
@@ -56,28 +56,28 @@
                 </tr>
             </thead>
             <tbody>
-                @if (Model != null && Model != null && Model != null)
+                @if (Model != null)
                 {
                     @foreach (var atividade in Model)
                     {
                         string statusClass = atividade.Situacao switch
                         {
-                            Domain.Enums.SituacaoAtividadeEnum.Fracassado => "status-fracassado",
-                            Domain.Enums.SituacaoAtividadeEnum.Andamento => "status-andamento",
-                            Domain.Enums.SituacaoAtividadeEnum.Exito => "status-exito",
-                            Domain.Enums.SituacaoAtividadeEnum.Deserto => "status-deserto",
-                            Domain.Enums.SituacaoAtividadeEnum.Revogado => "status-revogado",
-                            Domain.Enums.SituacaoAtividadeEnum.Suspenso => "status-suspenso",
-                            Domain.Enums.SituacaoAtividadeEnum.Finalizado_parcial => "status-finalizado_parcial",
+                            "Fracassado" => "status-fracassado",
+                            "Andamento" => "status-andamento",
+                            "Exito" => "status-exito",
+                            "Deserto" => "status-deserto",
+                            "Revogado" => "status-revogado",
+                            "Suspenso" => "status-suspenso",
+                            "Finalizado_parcial" => "status-finalizado_parcial",
                             _ => "status-default"
                         };
 
                         <tr class="table-row @statusClass">
                             <td class="process-number">@atividade.NumeroProcesso</td>
                             <td>@atividade.Objeto</td>
-                            <td>@(atividade.DataConclusaoInterna?.ToString("dd/MM/yyyy") ?? "")</td>
-                            <td>@(atividade.DataConclusaoExterna?.ToString("dd/MM/yyyy") ?? "")</td>
-                            <td>@(atividade.DataPrevisao?.ToString("dd/MM/yyyy") ?? "")</td>
+                            <td>@(atividade.DataConclusaoInterna?.ToString("dd/MM/yyyy") ?? "-")</td>
+                            <td>@(atividade.DataConclusaoExterna?.ToString("dd/MM/yyyy") ?? "-")</td>
+                            <td>@(atividade.DataPrevisao?.ToString("dd/MM/yyyy") ?? "Sem data de previsão")</td>
                             <td>70%</td>
                             <td>
                                 <div class="status-badge @statusClass">@atividade.Situacao</div>
@@ -88,7 +88,7 @@
                 else
                 {
                     <tr>
-                        <td colspan="7" style="text-align: center; padding: 2rem; color: #6c757d;">
+                        <td colspan="7" style="text-align: center; padding: 2rem; color: #ff0000;">
                             Nenhum processo encontrado
                         </td>
                     </tr>
