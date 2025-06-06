@@ -128,7 +128,7 @@ namespace AgendaConsulta.Factories
                 Id = entity.Id,
                 NumeroProcesso = entity.NumeroProcesso,
                 Objeto = entity.Objeto,
-                Situacao = entity.Situacao,
+                Situacao = SituacaoAtividadeEnum.Andamento.GetDisplayName(),
                 UnidadeGestoraId = entity.UnidadeGestoraId,
                 Prioridade = entity.Prioridade,
                 IdPrioridade = entity.IdPrioridade,

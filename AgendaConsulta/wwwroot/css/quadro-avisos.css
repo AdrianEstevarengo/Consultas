@@ -253,6 +253,7 @@
 }
 
 .card-corpo {
+    height: 300px;
     padding: 1.5rem;
     position: relative;
 }
