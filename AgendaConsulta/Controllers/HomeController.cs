@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using AgendaConsulta.Factories;
 using AgendaConsulta.Models;
 using Domain.Entities;
@@ -6,7 +7,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Newtonsoft.Json;
-using System.Diagnostics;
 
 namespace AgendaConsulta.Controllers;
 
@@ -39,17 +39,24 @@ public class HomeController : Controller
 
         var numerosProcessos = processosAgenda.Select(p => p.NumeroProcesso).Distinct().ToList();
 
-        var atividadesAion = await _atividadeRepository.GetByNumerosProcessosAsync(numerosProcessos, orgao);
+        var atividadesAion = await _atividadeRepository.GetByNumerosProcessosAsync(
+            numerosProcessos,
+            orgao
+        );
 
-        var viewModels = processosAgenda.Select(pa =>
-        {
-            var atividade = atividadesAion.FirstOrDefault(a => a.NumeroProcesso == pa.NumeroProcesso);
-            if (atividade != null)
+        var viewModels = processosAgenda
+            .Select(pa =>
             {
-                return AtividadeFactory.MontarViewModelComAion(pa, atividade);
-            }
-            return AtividadeFactory.EntityParaProcessoAgendaViewModel(pa);
-        }).ToList();
+                var atividade = atividadesAion.FirstOrDefault(a =>
+                    a.NumeroProcesso == pa.NumeroProcesso
+                );
+                if (atividade != null)
+                {
+                    return AtividadeFactory.MontarViewModelComAion(pa, atividade);
+                }
+                return AtividadeFactory.EntityParaProcessoAgendaViewModel(pa);
+            })
+            .ToList();
 
         viewModels = viewModels.GroupBy(vm => vm.NumeroProcesso).Select(g => g.First()).ToList();
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
@@ -59,7 +66,6 @@ public class HomeController : Controller
 
         return View(viewModels);
     }
-
 
     public IActionResult Privacy()
     {

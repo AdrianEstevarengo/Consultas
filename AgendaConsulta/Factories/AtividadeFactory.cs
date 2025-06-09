@@ -72,7 +72,10 @@ namespace AgendaConsulta.Factories
                             entity.UnidadeGestora
                         )
                         : new UnidadeGestoraViewModel(),
-                Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>(),
+                Eventos =
+                    entity.Eventos != null
+                        ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos)
+                        : new List<EventoViewModel>(),
                 UnidadesExternas = new List<UnidadeGestoraViewModel>(),
                 UltimoEvento =
                     ultimoEvento != null
@@ -116,15 +119,16 @@ namespace AgendaConsulta.Factories
             };
         }
 
-        public static ProcessoAgendaViewModel EntityParaProcessoAgendaViewModel(ProcessoAgenda entity)
+        public static ProcessoAgendaViewModel EntityParaProcessoAgendaViewModel(
+            ProcessoAgenda entity
+        )
         {
-
             return new ProcessoAgendaViewModel
             {
                 Id = entity.Id,
                 NumeroProcesso = entity.NumeroProcesso,
                 Objeto = entity.Objeto,
-                Situacao = entity.Situacao,
+                Situacao = SituacaoAtividadeEnum.Andamento.GetDisplayName(),
                 UnidadeGestoraId = entity.UnidadeGestoraId,
                 Prioridade = entity.Prioridade,
                 IdPrioridade = entity.IdPrioridade,
@@ -132,14 +136,16 @@ namespace AgendaConsulta.Factories
                 DataPrevisao = entity.DataPrevisao,
                 DataConclusaoExterna = entity.DataConclusaoExterna,
                 DataConclusaoInterna = entity.DataConclusaoInterna,
-                Eventos = entity.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos) : new List<EventoViewModel>()
+                Eventos =
+                    entity.Eventos != null
+                        ? EventoFactory.ListEntityParaListEventoViewModel(entity.Eventos)
+                        : new List<EventoViewModel>()
             };
         }
 
-
-        public static List<ProcessoAgendaViewModel> ListEntityParaListProcessoAgendaViewModel(IEnumerable<ProcessoAgenda> entities)
-
-
+        public static List<ProcessoAgendaViewModel> ListEntityParaListProcessoAgendaViewModel(
+            IEnumerable<ProcessoAgenda> entities
+        )
         {
             var viewModels = new List<ProcessoAgendaViewModel>();
 
@@ -182,11 +188,14 @@ namespace AgendaConsulta.Factories
             return viewModels;
         }
 
-        public static ProcessoAgendaViewModel MontarViewModelComAion(ProcessoAgenda agenda, Atividade? atividade)
+        public static ProcessoAgendaViewModel MontarViewModelComAion(
+            ProcessoAgenda agenda,
+            Atividade? atividade
+        )
         {
             var ultimoEvento = atividade
-                            .Eventos?.OrderByDescending(e => e.DataInicial)
-                            .FirstOrDefault();
+                .Eventos?.OrderByDescending(e => e.DataInicial)
+                .FirstOrDefault();
 
             var viewModel = new ProcessoAgendaViewModel
             {
@@ -201,13 +210,20 @@ namespace AgendaConsulta.Factories
                 DataCriacao = atividade.DataCriacao,
                 DataPrevisao = atividade?.DataPrevisao,
                 Temas = atividade?.SubObjeto?.ToEnumValue<SubObjetoAtividadeEnum>(),
-                Situacao = atividade?.Situacao,
-                Eventos = atividade.Eventos != null ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos) : new List<EventoViewModel>(),
-                UltimoEvento = ultimoEvento != null ? EventoFactory.EntityParaEventoViewModel(ultimoEvento) : null
+                Situacao = atividade
+                    ?.Situacao?.ToEnumValue<SituacaoAtividadeEnum>()
+                    .GetDisplayName(),
+                Eventos =
+                    atividade.Eventos != null
+                        ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos)
+                        : new List<EventoViewModel>(),
+                UltimoEvento =
+                    ultimoEvento != null
+                        ? EventoFactory.EntityParaEventoViewModel(ultimoEvento)
+                        : null
             };
 
             return viewModel;
         }
-
     }
 }
