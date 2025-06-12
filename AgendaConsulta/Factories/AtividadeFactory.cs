@@ -252,5 +252,57 @@ namespace AgendaConsulta.Factories
 
             return viewModel;
         }
+
+        public static ProcessoAgendaViewModel AtividadeToProcessoAgendaViewModel(
+            Atividade atividade
+        )
+        {
+            var ultimoEvento = atividade
+                .Eventos?.OrderByDescending(e => e.DataInicial)
+                .FirstOrDefault();
+
+            return new ProcessoAgendaViewModel
+            {
+                Id = atividade.Id,
+                UnidadeGestoraId = atividade.UnidadeGestoraId,
+                Objeto = atividade.Objeto,
+                Prioridade = atividade.Prioridade,
+                IdPrioridade = atividade?.IdPrioridade,
+                MotivoPrioridade = atividade
+                    ?.MotivoPrioridade?.ToEnumValue<MotivoPrioridadeEnum>()
+                    .ToString(),
+                DataEntrada = atividade?.DataEntrada ?? DateTime.Now,
+                DataCriacao = atividade?.DataCriacao ?? DateTime.Now,
+                DataPrevisao = atividade?.DataPrevisao,
+                Temas = atividade?.SubObjeto?.ToEnumValue<SubObjetoAtividadeEnum>(),
+                Situacao = atividade?.Situacao,
+                NumeroProcesso = atividade.NumeroProcesso,
+                DataConclusaoExterna = atividade.DataConclusaoExterna,
+                DataConclusaoInterna = atividade.DataConclusaoInterna,
+                Eventos =
+                    atividade.Eventos != null
+                        ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos)
+                        : new List<EventoViewModel>(),
+                UltimoEvento =
+                    ultimoEvento != null
+                        ? EventoFactory.EntityParaEventoViewModel(ultimoEvento)
+                        : null
+            };
+        }
+
+        public static List<ProcessoAgendaViewModel> ListEntityParaListProcessoAgendaViewModel(
+            IEnumerable<Atividade> entities
+        )
+        {
+            var viewModels = new List<ProcessoAgendaViewModel>();
+
+            foreach (var entity in entities)
+            {
+                var viewModel = AtividadeToProcessoAgendaViewModel(entity);
+                viewModels.Add(viewModel);
+            }
+
+            return viewModels;
+        }
     }
 }

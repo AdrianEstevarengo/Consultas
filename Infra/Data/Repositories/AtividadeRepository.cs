@@ -11,18 +11,20 @@ namespace Infra.Data.Repositories
     {
         private readonly AionDbContext _aionContext;
 
-        public AtividadeRepository(AionDbContext context) : base(context)
+        public AtividadeRepository(AionDbContext context)
+            : base(context)
         {
-            _aionContext = context; 
+            _aionContext = context;
         }
 
         public async Task<IEnumerable<Atividade>> BuscarAtividadesPorTermo(
-      ConsultaDto consulta,
-      string ug
-  )
+            ConsultaDto consulta,
+            string ug
+        )
         {
             IQueryable<Atividade> query = _aionContext
-                .Atividades.AsNoTracking();
+                .Atividades.AsNoTracking()
+                .Where(a => a.EhPreCadastro);
 
             // Filtro por Unidade Gestora (UG)
             if (ug != "SUPEL")
@@ -47,14 +49,10 @@ namespace Infra.Data.Repositories
                 )
                 // Filtro por SubObjeto
                 .Where(a =>
-                    consulta.SubObjeto == null
-                    || a.SubObjeto == consulta.SubObjeto.ToString()
+                    consulta.SubObjeto == null || a.SubObjeto == consulta.SubObjeto.ToString()
                 )
                 // Filtro por EOrgao
-                .Where(a =>
-                    consulta.EOrgao == null
-                    || a.SubObjeto == consulta.EOrgao.ToString()
-                )
+                .Where(a => consulta.EOrgao == null || a.SubObjeto == consulta.EOrgao.ToString())
                 .Where(a => !consulta.DataInicial.HasValue || a.DataEntrada >= consulta.DataInicial)
                 .Where(a => !consulta.DataFinal.HasValue || a.DataEntrada <= consulta.DataFinal);
 
@@ -99,7 +97,9 @@ namespace Infra.Data.Repositories
 
         public async Task<IEnumerable<Atividade>> GetAtividadeByUGAsync(string ug)
         {
-            IQueryable<Atividade> query = _aionContext.Atividades.AsNoTracking();
+            IQueryable<Atividade> query = _aionContext
+                .Atividades.AsNoTracking()
+                .Where(a => a.EhPreCadastro);
 
             if (ug != "SUPEL")
             {
@@ -121,6 +121,7 @@ namespace Infra.Data.Repositories
         {
             var atividade = await _aionContext
                 .Atividades.AsNoTracking()
+                .Where(a => a.EhPreCadastro)
                 .Include(a => a.UnidadeGestora)
                 .Where(a => a.UnidadeGestora!.Sigla == ug) // ou .Nome == ug dependendo da propriedade
                 .FirstOrDefaultAsync(a => a.NumeroProcesso == numeroProcesso);
@@ -128,7 +129,10 @@ namespace Infra.Data.Repositories
             return atividade!;
         }
 
-        public async Task<List<Atividade>> GetByNumerosProcessosAsync(List<string> numerosProcessos, string ug)
+        public async Task<List<Atividade>> GetByNumerosProcessosAsync(
+            List<string> numerosProcessos,
+            string ug
+        )
         {
             if (numerosProcessos == null || !numerosProcessos.Any())
             {
@@ -137,7 +141,8 @@ namespace Infra.Data.Repositories
 
             // Monta a lista de parâmetros para o IN
             var parametros = string.Join(", ", numerosProcessos.Select((n, i) => $"@p{i}"));
-            var sql = $@"
+            var sql =
+                $@"
                 SELECT a.*
                 FROM Aion.Atividades a
                 INNER JOIN Aion.UnidadesGestoras ug ON a.UnidadeGestoraId = ug.Id
@@ -155,8 +160,9 @@ namespace Infra.Data.Repositories
             }
 
             // Inclui os relacionamentos manualmente após o raw query
-            var atividades = await _aionContext.Atividades
-                .FromSqlRaw(sql, sqlParams.ToArray())
+            var atividades = await _aionContext
+                .Atividades.FromSqlRaw(sql, sqlParams.ToArray())
+                .Where(a => a.EhPreCadastro)
                 .Include(a => a.UnidadeGestora)
                 .Include(a => a.Eventos)
                 .ThenInclude(e => e.TipoEvento)
@@ -164,6 +170,5 @@ namespace Infra.Data.Repositories
 
             return atividades;
         }
-
     }
 }
