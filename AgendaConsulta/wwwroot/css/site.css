@@ -103,16 +103,210 @@ h1 {
     font-weight: 600;
 }
 
-.search-section {
+/* ============== FILTROS COLAPSÁVEIS ============== */
+.filters-section {
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    border: 3px solid rgba(30, 60, 114, 0.1);
+    overflow: hidden;
+}
+
+.filters-header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+    color: white;
+    padding: 0.5rem 2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+    .filters-header:hover {
+        background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+        transform: translateY(-1px);
+    }
+
+.filters-cabecalho {
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    color: white;
+    padding: 0.5rem 2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+    .filters-cabecalho:hover {
+        background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+        transform: translateY(-1px);
+    }
+
+.filters-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+    .filters-title i {
+        font-size: 1.3rem;
+        color: #ffffff;
+    }
+
+.collapse-arrow {
+    font-size: 1.2rem;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #ffffff;
+}
+
+    .collapse-arrow.rotated {
+        transform: rotate(180deg);
+    }
+
+.filters-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0 2rem;
+}
+
+    .filters-content.expanded {
+        max-height: 500px;
+        padding: 2rem;
+    }
+
+.filter-options {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    margin-bottom: 30px;
-    align-items: flex-end;
-    background-color: #f9f9f9;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    gap: 1.5rem;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+}
+
+.filters-content.expanded .filter-options {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.filter-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+    .filter-checkbox::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        transition: left 0.5s;
+    }
+
+    .filter-checkbox:hover {
+        background: linear-gradient(135deg, var(--light-blue) 0%, #cce7ff 100%);
+        transform: translateY(-3px) scale(1.02);
+        border-color: var(--secondary-blue);
+        box-shadow: 0 8px 25px rgba(42, 82, 152, 0.15);
+    }
+
+        .filter-checkbox:hover::before {
+            left: 100%;
+        }
+
+    .filter-checkbox input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--secondary-blue);
+        cursor: pointer;
+        position: relative;
+    }
+
+    .filter-checkbox label {
+        margin: 0;
+        font-weight: 500;
+        color: var(--primary-blue);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex: 1;
+    }
+
+
+        .filter-checkbox label i {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+    /* Estados dos checkboxes */
+    .filter-checkbox input[type="checkbox"]:checked + label {
+        color: var(--success-green);
+        font-weight: 600;
+    }
+
+        .filter-checkbox input[type="checkbox"]:checked + label i {
+            color: var(--success-green);
+            opacity: 1;
+        }
+
+/* Indicador de quantos filtros estão ativos */
+.active-filters-count {
+    background: var(--success-green);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-left: 0.5rem;
+    animation: pulse 2s infinite;
+}
+
+/* Animações de entrada */
+.fade-in {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Conteúdo dinâmico placeholder */
+.content-placeholder {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    color: var(--primary-blue);
+}
+
+/*Header de filtros*/
+.search-section {
+    background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    border: 4px solid #ffd700;
 }
 
 .search-group {
@@ -123,7 +317,7 @@ h1 {
 
     .search-group label {
         font-size: 14px;
-        color: var(--text-dark);
+        color: white;
         margin-bottom: 5px;
     }
 
@@ -255,15 +449,6 @@ h1 {
     padding: 15px;
     margin-bottom: 30px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.alerts-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
-    color: #ff6347;
-    font-weight: 600;
 }
 
 .alert-icon {
@@ -709,7 +894,7 @@ body {
 
 /* Título Principal */
 .page-title {
-    background: #1e3c72;
+    background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
     color: white;
     padding: 2.5rem 2rem;
     border-radius: 20px;
@@ -718,6 +903,7 @@ body {
     position: relative;
     overflow: hidden;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    border: 4px solid #ffd700;
 }
 
     .page-title::before {
@@ -750,16 +936,6 @@ body {
         font-size: 3rem;
         opacity: 0.2;
     }
-
-/* Seção de Busca */
-.search-section {
-    background: white;
-    padding: 2.5rem;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    margin-bottom: 2rem;
-    border: 1px solid rgba(30, 60, 114, 0.1);
-}
 
 .search-group {
     margin-bottom: 1.5rem;

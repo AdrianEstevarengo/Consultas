@@ -73,17 +73,17 @@ public class AtividadeController : Controller
     }
 
     [HttpPost]
-    public async Task<List<ProcessoAgenda>> BuscarProcessos(ConsultaDto consulta)
+    public async Task<List<Atividade>> BuscarProcessos(ConsultaDto consulta)
     {
         try
         {
             if (!consulta.ValidarDatas())
             {
-                return new List<ProcessoAgenda>();
+                return new List<Atividade>();
             }
 
             var orgao = User.FindFirst("Orgao")?.Value;
-            var atividades = await _agendaRepository.BuscarProcessosPorTermo(consulta, orgao!);
+            var atividades = await _atividadeRepository.BuscarAtividadesPorTermo(consulta, orgao!);
 
             return atividades.ToList();
         }
