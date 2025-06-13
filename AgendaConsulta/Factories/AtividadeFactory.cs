@@ -153,7 +153,7 @@ namespace AgendaConsulta.Factories
                 Id = entity.Id,
                 NumeroProcesso = entity.NumeroProcesso,
                 Objeto = entity.Objeto,
-                Situacao = SituacaoAtividadeEnum.Andamento.GetDisplayName(),
+                Situacao = entity.Situacao.ToEnumValue<SituacaoAtividadeEnum>().GetDisplayName(),
                 UnidadeGestoraId = entity.UnidadeGestoraId,
                 Prioridade = entity.Prioridade,
                 IdPrioridade = entity.IdPrioridade,
@@ -224,6 +224,8 @@ namespace AgendaConsulta.Factories
                 .Eventos?.OrderByDescending(e => e.DataInicial)
                 .FirstOrDefault();
 
+            var Situacao = atividade.Situacao.ToEnumValue<SituacaoAtividadeEnum>();
+
             var viewModel = new ProcessoAgendaViewModel
             {
                 Id = agenda.Id,
@@ -239,7 +241,7 @@ namespace AgendaConsulta.Factories
                 DataCriacao = atividade?.DataCriacao ?? DateTime.Now,
                 DataPrevisao = atividade?.DataPrevisao,
                 Temas = atividade?.SubObjeto?.ToEnumValue<SubObjetoAtividadeEnum>(),
-                Situacao = atividade?.Situacao,
+                Situacao = atividade.Situacao.ToEnumValue<SituacaoAtividadeEnum>().GetDisplayName(),
                 Eventos =
                     atividade.Eventos != null
                         ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos)
@@ -275,7 +277,7 @@ namespace AgendaConsulta.Factories
                 DataCriacao = atividade?.DataCriacao ?? DateTime.Now,
                 DataPrevisao = atividade?.DataPrevisao,
                 Temas = atividade?.SubObjeto?.ToEnumValue<SubObjetoAtividadeEnum>(),
-                Situacao = atividade?.Situacao,
+                Situacao = atividade.Situacao.ToEnumValue<SituacaoAtividadeEnum>().GetDisplayName(),
                 NumeroProcesso = atividade.NumeroProcesso,
                 DataConclusaoExterna = atividade.DataConclusaoExterna,
                 DataConclusaoInterna = atividade.DataConclusaoInterna,
