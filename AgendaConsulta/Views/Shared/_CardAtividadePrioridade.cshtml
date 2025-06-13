@@ -50,11 +50,12 @@
                     </div>
                 }
             </div>
-
-            <div class="process-number">@atividade.NumeroProcesso</div>
+            <div onclick="toggleCard('collapse-@safeProcessNumber', this)">
+                <div class="process-number">@atividade.NumeroProcesso</div>
+            </div>
 
             <p class="mb-2">
-                @(isAtrasado ? $"Processo com data de previsão ultrapassada há {diasAtraso} dias. " : "")
+                @(isAtrasado ? $"Data de previsão ultrapassada há {diasAtraso} dias. " : "")
                 @(semEvento ? "Processo está sem evento. " : "")
                 @(semMovimentacao ? $"Sem movimentação há {diasSemMovimentacao} dias. " : "")
                 @(faseExterna ? "Processo atrasado em fase externa." : "")
@@ -78,10 +79,6 @@
                         <span class="detail-value">@Model.UltimoEvento?.TipoEvento.Titulo</span>
                     </div>
                 </div>
-            </div>
-
-            <div class="collapse-indicator" onclick="toggleCard('collapse-@safeProcessNumber', this)">
-                <i class="fas fa-chevron-down"></i>
             </div>
         </div>
     </div>

@@ -54,6 +54,9 @@
     position: relative;
     overflow: hidden;
     background: white;
+    min-height: 280px; /* Altura mínima para manter consistência básica */
+    display: flex;
+    flex-direction: column;
 }
 
     .card-atividade::before {
@@ -185,10 +188,6 @@
         transform: scale(1.1);
     }
 
-.card-expanded .collapse-indicator {
-    transform: rotate(180deg);
-}
-
 .empty-state {
     text-align: center;
     padding: 4rem 2rem;
@@ -239,6 +238,10 @@
         padding: 1.5rem;
         font-size: 1.2rem;
     }
+
+    .card-atividade {
+        min-height: 250px; /* Altura mínima menor para mobile */
+    }
 }
 
 /* Melhorias específicas para os tipos de alerta */
@@ -253,9 +256,10 @@
 }
 
 .card-corpo {
-    height: 300px;
-    padding: 1.5rem;
+    padding: 0.5rem;
     position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 .collapse {
