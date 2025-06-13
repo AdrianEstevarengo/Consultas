@@ -29,6 +29,7 @@
     .container {
         max-width: 1400px;
     }
+
     /* Título Principal */
     .page-title {
         background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
@@ -42,16 +43,16 @@
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
     }
 
-        .page-title h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            color: white;
-            margin: 0;
-            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            letter-spacing: -1px;
-            position: relative;
-            z-index: 1;
-        }
+    .page-title h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: white;
+        margin: 0;
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        letter-spacing: -1px;
+        position: relative;
+        z-index: 1;
+    }
 
     .search-group {
         margin-bottom: 1.5rem;
@@ -72,11 +73,11 @@
         font-size: 0.95rem;
     }
 
-        .form-control:focus {
-            border-color: var(--secondary-blue);
-            box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.15);
-            transform: translateY(-1px);
-        }
+    .form-control:focus {
+        border-color: var(--secondary-blue);
+        box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.15);
+        transform: translateY(-1px);
+    }
 
     .input-group-text {
         background: var(--light-blue);
@@ -111,7 +112,7 @@
                             <span class="bi bi-search"></span>
                         </span>
                         <input type="text" id="searchInput" class="form-control border-0 barra-pesquisa"
-                               placeholder="Buscar por palavra chave...">
+                            placeholder="Buscar por palavra chave...">
                     </div>
                 </div>
                 <div class="row">
@@ -158,7 +159,7 @@
                             <div id="UnidadeGestora" class="form-group">
                                 <label for="UnidadeGestoraId" class="control-label">Unidade Gestora</label>
                                 <select id="UnidadeGestoraId" class="form-control" asp-items="ViewBag.UnidadesGestoras"
-                                        name="UnidadeGestoraId">
+                                    name="UnidadeGestoraId">
                                     <option value="">Selecione...</option>
                                 </select>
 
@@ -759,7 +760,10 @@
             function processarDadosPorMes(atividades, campoData) {
                 const dados = {};
                 atividades.forEach(atividade => {
-                    const data = atividade[campoData];
+                    const dataMaiuscula = atividade[campoData];
+                    const dataMinuscula = atividade['dataEntrada'];
+
+                    const data = dataMaiuscula || dataMinuscula;
                     if (data && data !== "0001-01-01T00:00:00") {
                         const dataObj = new Date(data);
                         const mes = ('0' + (dataObj.getMonth() + 1)).slice(-2);

@@ -29,20 +29,19 @@ public class AtividadeController : Controller
 
     public async Task<ActionResult> CreateAsync()
     {
-
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
         ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
         return View();
     }
 
     [HttpPost]
-    public async Task<ActionResult> CreateAsync(ProcessoAgenda viewModel)
+    public async Task<ActionResult> CreateAsync(ProcessoAgendaViewModel viewModel)
     {
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
         if (ModelState.IsValid)
         {
-            // Obter o valor do órgão do usuário logado
+            // Obter o valor do ï¿½rgï¿½o do usuï¿½rio logado
             var orgao = User.FindFirst("Orgao")?.Value;
 
             if (string.IsNullOrEmpty(viewModel.Situacao))
@@ -50,21 +49,60 @@ public class AtividadeController : Controller
                 viewModel.Situacao = SituacaoAtividadeEnum.Andamento.ToString();
             }
 
-            // Verificar se o NumeroProcesso já existe
-            var existeAtividade = await _atividadeRepository.GetByNumeroProcessoAsync(viewModel.NumeroProcesso!, orgao!);
+            // Verificar se o NumeroProcesso jï¿½ existe
+            var existeAtividade = await _atividadeRepository.GetByNumeroProcessoAsync(
+                viewModel.NumeroProcesso!,
+                orgao!
+            );
+
+            bool deveAtualizar = false;
 
             if (existeAtividade != null)
             {
-                ModelState.AddModelError(
-                    "NumeroProcesso",
-                    "Número do Processo já existe. tente como um complementar ex.:\"C1\"."
-                );
-                ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
-                return View(viewModel);
+                // Valida se Ã© prÃ©-cadastro (prioridade maior)
+                if (existeAtividade.EhPreCadastro)
+                {
+                    ModelState.AddModelError("NumeroProcesso", "NÃºmero de Processo jÃ¡ cadastrado");
+                    ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
+                    return View(viewModel);
+                }
+
+                // Valida se pertence Ã  mesma unidade gestora
+                if (existeAtividade.UnidadeGestoraId != viewModel.UnidadeGestoraId)
+                {
+                    ModelState.AddModelError(
+                        "NumeroProcesso",
+                        "NÃºmero de Processo jÃ¡ cadastrado para outra unidade gestora."
+                    );
+                    ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
+                    return View(viewModel);
+                }
+
+                // Se chegou atÃ© aqui, deve atualizar o registro existente
+                deveAtualizar = true;
             }
 
-            await _agendaRepository.InsertAsync(viewModel);
-            await _agendaRepository.SaveAsync();
+            // Continua o processamento normal...
+            if (deveAtualizar)
+            {
+                existeAtividade!.Objeto = viewModel.Objeto;
+                existeAtividade!.ClasseObjeto = viewModel.ClasseObjeto.ToString()!;
+                existeAtividade!.DataPrevisao = viewModel.DataPrevisao;
+                existeAtividade!.DataConclusaoExterna = viewModel.DataConclusaoExterna;
+                existeAtividade!.DataConclusaoInterna = viewModel.DataConclusaoInterna;
+                existeAtividade!.SubObjeto = viewModel.Temas.ToString();
+                existeAtividade!.EhPreCadastro = true;
+
+                await _atividadeRepository.UpdateAsync(existeAtividade);
+                await _atividadeRepository.SaveAsync();
+            }
+            else
+            {
+                Atividade consultaAtividade = AtividadeFactory.ProcessoAgendaToAtividade(viewModel);
+
+                await _atividadeRepository.InsertAsync(consultaAtividade);
+                await _atividadeRepository.SaveAsync();
+            }
 
             ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
             return RedirectToAction("Create", "Atividade");
@@ -98,7 +136,9 @@ public class AtividadeController : Controller
         var orgao = User.FindFirst("Orgao")?.Value;
         var atividades = await _agendaRepository.GetProcessoByUGAsync("SUPEL");
 
-        var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(atividades);
+        var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(
+            atividades
+        );
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
         var settings = new JsonSerializerSettings
@@ -117,8 +157,12 @@ public class AtividadeController : Controller
     {
         try
         {
-            var atividades = JsonConvert.DeserializeObject<List<ProcessoAgenda>>(atividadesJson ?? "[]");
-            var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(atividades);
+            var atividades = JsonConvert.DeserializeObject<List<ProcessoAgenda>>(
+                atividadesJson ?? "[]"
+            );
+            var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(
+                atividades
+            );
 
             var settings = new JsonSerializerSettings
             {
