@@ -55,20 +55,54 @@ public class AtividadeController : Controller
                 orgao!
             );
 
+            bool deveAtualizar = false;
+
             if (existeAtividade != null)
             {
-                ModelState.AddModelError(
-                    "NumeroProcesso",
-                    "N�mero do Processo j� existe. tente como um complementar ex.:\"C1\"."
-                );
-                ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
-                return View(viewModel);
+                // Valida se é pré-cadastro (prioridade maior)
+                if (existeAtividade.EhPreCadastro)
+                {
+                    ModelState.AddModelError("NumeroProcesso", "Número de Processo já cadastrado");
+                    ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
+                    return View(viewModel);
+                }
+
+                // Valida se pertence à mesma unidade gestora
+                if (existeAtividade.UnidadeGestoraId != viewModel.UnidadeGestoraId)
+                {
+                    ModelState.AddModelError(
+                        "NumeroProcesso",
+                        "Número de Processo já cadastrado para outra unidade gestora."
+                    );
+                    ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
+                    return View(viewModel);
+                }
+
+                // Se chegou até aqui, deve atualizar o registro existente
+                deveAtualizar = true;
             }
 
-            Atividade consultaAtividade = AtividadeFactory.ProcessoAgendaToAtividade(viewModel);
+            // Continua o processamento normal...
+            if (deveAtualizar)
+            {
+                existeAtividade!.Objeto = viewModel.Objeto;
+                existeAtividade!.ClasseObjeto = viewModel.ClasseObjeto.ToString()!;
+                existeAtividade!.DataPrevisao = viewModel.DataPrevisao;
+                existeAtividade!.DataConclusaoExterna = viewModel.DataConclusaoExterna;
+                existeAtividade!.DataConclusaoInterna = viewModel.DataConclusaoInterna;
+                existeAtividade!.SubObjeto = viewModel.Temas.ToString();
+                existeAtividade!.EhPreCadastro = true;
 
-            await _atividadeRepository.InsertAsync(consultaAtividade);
-            await _atividadeRepository.SaveAsync();
+                await _atividadeRepository.UpdateAsync(existeAtividade);
+                await _atividadeRepository.SaveAsync();
+            }
+            else
+            {
+                Atividade consultaAtividade = AtividadeFactory.ProcessoAgendaToAtividade(viewModel);
+
+                await _atividadeRepository.InsertAsync(consultaAtividade);
+                await _atividadeRepository.SaveAsync();
+            }
 
             ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
             return RedirectToAction("Create", "Atividade");

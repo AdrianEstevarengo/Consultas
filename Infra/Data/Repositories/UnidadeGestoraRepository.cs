@@ -11,7 +11,7 @@ namespace Infra.Data.Repositories
 
         public UnidadeGestoraRepository(AionDbContext context) : base(context)
         {
-            _aionContext = context; 
+            _aionContext = context;
         }
 
         public async Task<IEnumerable<UnidadeGestora>> GetAllUnidadeGestorasAsync()

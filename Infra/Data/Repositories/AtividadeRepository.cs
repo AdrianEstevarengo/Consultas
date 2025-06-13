@@ -121,9 +121,7 @@ namespace Infra.Data.Repositories
         {
             var atividade = await _aionContext
                 .Atividades.AsNoTracking()
-                .Where(a => a.EhPreCadastro)
                 .Include(a => a.UnidadeGestora)
-                .Where(a => a.UnidadeGestora!.Sigla == ug) // ou .Nome == ug dependendo da propriedade
                 .FirstOrDefaultAsync(a => a.NumeroProcesso == numeroProcesso);
 
             return atividade!;
