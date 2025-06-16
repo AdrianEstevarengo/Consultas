@@ -43,16 +43,16 @@
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
     }
 
-    .page-title h1 {
-        font-size: 3rem;
-        font-weight: 800;
-        color: white;
-        margin: 0;
-        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-        letter-spacing: -1px;
-        position: relative;
-        z-index: 1;
-    }
+        .page-title h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            margin: 0;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
+            position: relative;
+            z-index: 1;
+        }
 
     .search-group {
         margin-bottom: 1.5rem;
@@ -73,11 +73,11 @@
         font-size: 0.95rem;
     }
 
-    .form-control:focus {
-        border-color: var(--secondary-blue);
-        box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.15);
-        transform: translateY(-1px);
-    }
+        .form-control:focus {
+            border-color: var(--secondary-blue);
+            box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.15);
+            transform: translateY(-1px);
+        }
 
     .input-group-text {
         background: var(--light-blue);
@@ -112,7 +112,7 @@
                             <span class="bi bi-search"></span>
                         </span>
                         <input type="text" id="searchInput" class="form-control border-0 barra-pesquisa"
-                            placeholder="Buscar por palavra chave...">
+                               placeholder="Buscar por palavra chave...">
                     </div>
                 </div>
                 <div class="row">
@@ -159,7 +159,7 @@
                             <div id="UnidadeGestora" class="form-group">
                                 <label for="UnidadeGestoraId" class="control-label">Unidade Gestora</label>
                                 <select id="UnidadeGestoraId" class="form-control" asp-items="ViewBag.UnidadesGestoras"
-                                    name="UnidadeGestoraId">
+                                        name="UnidadeGestoraId">
                                     <option value="">Selecione...</option>
                                 </select>
 
@@ -256,6 +256,19 @@
             const collapse = document.getElementById(collapseId);
             const card = button.closest('.card-atividade');
 
+            // Fecha todos os outros cards e colapsa todos os conteúdos
+            document.querySelectorAll('.collapse').forEach(c => {
+                if (c !== collapse) {
+                    c.style.display = 'none';
+                }
+            });
+            document.querySelectorAll('.card-atividade').forEach(c => {
+                if (c !== card) {
+                    c.classList.remove('card-expanded');
+                }
+            });
+
+            // Alterna o card clicado
             if (collapse.style.display === 'none' || collapse.style.display === '') {
                 collapse.style.display = 'block';
                 card.classList.add('card-expanded');
