@@ -14,7 +14,7 @@ namespace AgendaConsulta.Controllers
         private string GenerateResponse(string message)
         {
             if (string.IsNullOrWhiteSpace(message))
-                return BotMessage("Diga algo para mim! 🐾");
+                return BotMessage("Diga algo para mim!🐾");
 
             message = message.ToLower();
 
