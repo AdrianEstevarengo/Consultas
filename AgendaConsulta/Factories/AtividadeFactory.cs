@@ -281,6 +281,8 @@ namespace AgendaConsulta.Factories
                 NumeroProcesso = atividade.NumeroProcesso,
                 DataConclusaoExterna = atividade.DataConclusaoExterna,
                 DataConclusaoInterna = atividade.DataConclusaoInterna,
+                Mesa = atividade.Mesa,
+                NumeroCertame = atividade.NumeroCertame,
                 Eventos =
                     atividade.Eventos != null
                         ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos)
