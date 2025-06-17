@@ -285,10 +285,11 @@ namespace AgendaConsulta.Factories
                     atividade.Eventos != null
                         ? EventoFactory.ListEntityParaListEventoViewModel(atividade.Eventos)
                         : new List<EventoViewModel>(),
-                UltimoEvento =
-                    ultimoEvento != null
+                UltimoEvento = ultimoEvento != null
                         ? EventoFactory.EntityParaEventoViewModel(ultimoEvento)
-                        : null
+                        : null,
+
+
             };
         }
 
@@ -301,6 +302,8 @@ namespace AgendaConsulta.Factories
             foreach (var entity in entities)
             {
                 var viewModel = AtividadeToProcessoAgendaViewModel(entity);
+                viewModel.Progresso = ProgressoCalculoHelper.ProgressoCalculo(viewModel.UltimoEvento?.TipoEvento.Titulo).ToString();
+
                 viewModels.Add(viewModel);
             }
 
