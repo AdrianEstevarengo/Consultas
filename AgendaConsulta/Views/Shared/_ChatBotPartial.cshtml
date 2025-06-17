@@ -22,33 +22,46 @@
 <script src="~/js/chatbot.js"></script>
 
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const chatContainer = document.getElementById('chatbot-container');
-    const chatToggle = document.getElementById('chatbot-toggle');
-    const chatHeader = document.getElementById('chat-header');
+        function sendBotMessage(message) {
+            fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                .then(response => response.text())
+                .then(html => {
+                    const chat = document.getElementById('chat-messages');
+                    chat.innerHTML += html;
+                    chat.scrollTop = chat.scrollHeight;
+                })
+                .catch(error => {
+                    console.error("Erro ao enviar mensagem ao bot:", error);
+                });
+        }
 
-    // Abre o chat e esconde o toggle (ícone do cachorro)
-    function abrirChat() {
-        chatContainer.style.display = 'block';
-        chatToggle.style.display = 'none';
-    }
+    document.addEventListener('DOMContentLoaded', function () {
+        const chatContainer = document.getElementById('chatbot-container');
+        const chatToggle = document.getElementById('chatbot-toggle');
+        const chatHeader = document.getElementById('chat-header');
 
-    // Fecha o chat e mostra o toggle
-    function fecharChat() {
+        // Abre o chat e esconde o toggle (ícone do cachorro)
+        function abrirChat() {
+            chatContainer.style.display = 'block';
+            chatToggle.style.display = 'none';
+        }
+
+        // Fecha o chat e mostra o toggle
+        function fecharChat() {
+            chatContainer.style.display = 'none';
+            chatToggle.style.display = 'block';
+        }
+
+        // Evento para abrir chat ao clicar no ícone
+        chatToggle.addEventListener('click', abrirChat);
+
+        // Evento para fechar chat ao clicar no header
+        chatHeader.addEventListener('click', fecharChat);
+
+        // Inicialmente, chat fechado e toggle visível (se quiser reforçar)
         chatContainer.style.display = 'none';
         chatToggle.style.display = 'block';
-    }
-
-    // Evento para abrir chat ao clicar no ícone
-    chatToggle.addEventListener('click', abrirChat);
-
-    // Evento para fechar chat ao clicar no header
-    chatHeader.addEventListener('click', fecharChat);
-
-    // Inicialmente, chat fechado e toggle visível (se quiser reforçar)
-    chatContainer.style.display = 'none';
-    chatToggle.style.display = 'block';
-});
+    });
 </script>
 
 
@@ -88,70 +101,69 @@ document.addEventListener('DOMContentLoaded', function () {
         animation: pulse 1.5s infinite;
     }
 
-   /* Mensagem container */
-.chat-message {
-    display: flex;
-    margin-bottom: 10px;
-    padding: 0 10px;
-    
-}
+    /* Mensagem container */
+    .chat-message {
+        display: flex;
+        margin-bottom: 10px;
+        padding: 0 10px;
+    }
 
-/* Mensagem do usuário (direita) */
-.user-message {
-    justify-content: flex-end;
-}
+    /* Mensagem do usuário (direita) */
+    .user-message {
+        justify-content: flex-end;
+    }
 
-.user-message .message-content {
-    background-color: #dcf8c6;
-    color: #000;
-    padding: 10px 15px;
-    border-radius: 20px 20px 0 20px;
-    max-width: 70%;
-    position: relative;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    text-align: right;
-}
+        .user-message .message-content {
+            background-color: #dcf8c6;
+            color: #000;
+            padding: 10px 15px;
+            border-radius: 20px 20px 0 20px;
+            max-width: 70%;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            text-align: right;
+        }
 
-.user-message .message-content::after {
-    content: "";
-    position: absolute;
-    right: -10px;
-    top: 10px;
-    width: 0;
-    height: 0;
-    border-top: 10px solid transparent;
-    border-left: 10px solid #dcf8c6;
-    border-bottom: 10px solid transparent;
-}
+            .user-message .message-content::after {
+                content: "";
+                position: absolute;
+                right: -10px;
+                top: 10px;
+                width: 0;
+                height: 0;
+                border-top: 10px solid transparent;
+                border-left: 10px solid #dcf8c6;
+                border-bottom: 10px solid transparent;
+            }
 
-/* Mensagem do bot (esquerda) */
-/* Mensagem do bot (esquerda) */
-.bot-message {
-    justify-content: flex-start;
-}
+    /* Mensagem do bot (esquerda) */
+    /* Mensagem do bot (esquerda) */
+    .bot-message {
+        justify-content: flex-start;
+    }
 
-.bot-message .message-content {
-    background-color: #7a9ccf;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 20px 20px 20px 0;
-    max-width: 70%;
-    position: relative;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    text-align: left;
-}
+        .bot-message .message-content {
+            background-color: #7a9ccf;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px 20px 20px 0;
+            max-width: 70%;
+            position: relative;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            text-align: left;
+        }
 
-.bot-message .message-content::after {
-    content: "";
-    position: absolute;
-    left: -10px;
-    top: 10px;
-    width: 0;
-    height: 0;
-    border-top: 10px solid transparent;
-    border-right: 10px solid #7a9ccf;
-    border-bottom: 10px solid transparent;
-}
+            .bot-message .message-content::after {
+                content: "";
+                position: absolute;
+                left: -10px;
+                top: 10px;
+                width: 0;
+                height: 0;
+                border-top: 10px solid transparent;
+                border-right: 10px solid #7a9ccf;
+                border-bottom: 10px solid transparent;
+            }
 
     /* Estilo geral */
     #chatbot-container {
@@ -187,19 +199,19 @@ document.addEventListener('DOMContentLoaded', function () {
         flex-direction: column;
     }
 
-#chat-header {
-    background-color: #3399ff; /* azul mais claro */
-    color: white;
-    font-weight: bold;
-    text-align: center;
-    padding: 12px 15px;
-    border-radius: 15px 15px 0 0; /* só arredonda as bordas de cima */
-    margin-bottom: 10px;
-    font-size: 18px;
-    box-shadow: 0 3px 6px rgba(51, 153, 255, 0.5); /* sombra azul clara embaixo */
-    width: 100%;
-    box-sizing: border-box;
-}
+    #chat-header {
+        background-color: #3399ff; /* azul mais claro */
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        padding: 12px 15px;
+        border-radius: 15px 15px 0 0; /* só arredonda as bordas de cima */
+        margin-bottom: 10px;
+        font-size: 18px;
+        box-shadow: 0 3px 6px rgba(51, 153, 255, 0.5); /* sombra azul clara embaixo */
+        width: 100%;
+        box-sizing: border-box;
+    }
 
     /* Mensagens */
     #chat-messages {
@@ -211,13 +223,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     /* Área de entrada */
-   #chat-input-area {
-    display: flex;
-    align-items: center;
-    padding: 10px 15px; /* espaçamento interno para input e botão */
-    border-top: 1px solid #ddd; /* opcional: linha sutil para separar a área de mensagens do input */
-    background-color: #fafafa; /* opcional: leve fundo para destacar */
-}
+    #chat-input-area {
+        display: flex;
+        align-items: center;
+        padding: 10px 15px; /* espaçamento interno para input e botão */
+        border-top: 1px solid #ddd; /* opcional: linha sutil para separar a área de mensagens do input */
+        background-color: #fafafa; /* opcional: leve fundo para destacar */
+    }
 
 
     #chat-input {
@@ -241,9 +253,9 @@ document.addEventListener('DOMContentLoaded', function () {
         transition: background 0.3s ease;
     }
 
-    #send-button:hover {
-        background: #0056b3;
-    }
+        #send-button:hover {
+            background: #0056b3;
+        }
 
     /* Scroll bonito */
     #chat-messages::-webkit-scrollbar {
