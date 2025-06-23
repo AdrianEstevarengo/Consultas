@@ -28,7 +28,7 @@ namespace AgendaConsulta.Controllers
         private async Task<string> GenerateResponse(string message, string ug)
         {
             if (string.IsNullOrWhiteSpace(message))
-                return BotMessage("Diga algo para mim! 🐾");
+                return BotMessage("Diga algo para mim!🐾");
 
             message = message.ToLower();
 
@@ -106,11 +106,14 @@ namespace AgendaConsulta.Controllers
                         _ultimaIntencao = "";
                         return BotMessage($@"
                         <div class='balaodedetalhes'>
-                             Informações do andamento do processo solicitado! <br/>
-                            <strong>Último Evento:</strong> {atividadeViewModel.UltimoEvento?.TipoEvento.Titulo}<br/>
-                            <strong>Data de Início:</strong> {atividadeViewModel.UltimoEvento?.DataInicial:dd/MM/yyyy}<br/>
-                            <strong>Data de Fim:</strong> {atividadeViewModel.UltimoEvento?.DataFinal:dd/MM/yyyy}
+                        Informações do andamento do processo solicitado! <br/> 
+                        O processo solicitado está atualmente no evento 
+                        <strong>{atividadeViewModel.UltimoEvento?.TipoEvento.Titulo}</strong>, 
+                        que começou em <strong>{atividadeViewModel.UltimoEvento?.DataInicial:dd/MM/yyyy}</strong> 
+                        e foi concluído em <strong>{atividadeViewModel.UltimoEvento?.DataFinal:dd/MM/yyyy}</strong>.
                         </div>");
+                         
+                        
 
                     }
                     else // padrão ou intenção "detalhe"
