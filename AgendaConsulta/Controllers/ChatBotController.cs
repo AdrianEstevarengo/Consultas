@@ -42,95 +42,6 @@ namespace AgendaConsulta.Controllers
                         <button onclick='sendBotMessage(""andamento de processo"")'>Andamento de Processo</button>
                         <button onclick='sendBotMessage(""outra"")'>Outra</button>
                     </div>";
-
-            function sendBotMessage(message) {
-                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
-                    .then(response => response.text())
-                    .then(html => {
-                        const chat = document.getElementById('chat-messages');
-                        chat.innerHTML += html;
-                        chat.scrollTop = chat.scrollHeight;
-                    });
-            }
-        </script>
-    ";
-            function sendBotMessage(message) {
-                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
-                    .then(response => response.text())
-                    .then(html => {
-                        const chat = document.getElementById('chat-messages');
-                        chat.innerHTML += html;
-                        chat.scrollTop = chat.scrollHeight;
-                    });
-            }
-        </script>
-    ";
-            function sendBotMessage(message) {
-                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
-                    .then(response => response.text())
-                    .then(html => {
-                        const chat = document.getElementById('chat-messages');
-                        chat.innerHTML += html;
-                        chat.scrollTop = chat.scrollHeight;
-                    });
-            }
-        </script>
-    ";
-            function sendBotMessage(message) {
-                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
-                    .then(response => response.text())
-                    .then(html => {
-                        const chat = document.getElementById('chat-messages');
-                        chat.innerHTML += html;
-                        chat.scrollTop = chat.scrollHeight;
-                    });
-            }
-        </script>
-    ";
-            function sendBotMessage(message) {
-                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
-                    .then(response => response.text())
-                    .then(html => {
-                        const chat = document.getElementById('chat-messages');
-                        chat.innerHTML += html;
-                        chat.scrollTop = chat.scrollHeight;
-                    });
-            }
-        </script>
-    ";
-            function sendBotMessage(message) {
-                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
-                    .then(response => response.text())
-                    .then(html => {
-                        const chat = document.getElementById('chat-messages');
-                        chat.innerHTML += html;
-                        chat.scrollTop = chat.scrollHeight;
-                    });
-            }
-        </script>
-    ";
-            function sendBotMessage(message) {
-                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
-                    .then(response => response.text())
-                    .then(html => {
-                        const chat = document.getElementById('chat-messages');
-                        chat.innerHTML += html;
-                        chat.scrollTop = chat.scrollHeight;
-                    });
-            }
-        </script>
-    ";
-            function sendBotMessage(message) {
-                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
-                    .then(response => response.text())
-                    .then(html => {
-                        const chat = document.getElementById('chat-messages');
-                        chat.innerHTML += html;
-                        chat.scrollTop = chat.scrollHeight;
-                    });
-            }
-        </script>
-    ";
                 return messageHtml + buttonsHtml;
             }
 
@@ -195,11 +106,14 @@ namespace AgendaConsulta.Controllers
                         _ultimaIntencao = "";
                         return BotMessage($@"
                         <div class='balaodedetalhes'>
-                             Informações do andamento do processo solicitado! <br/>
-                            <strong>Último Evento:</strong> {atividadeViewModel.UltimoEvento?.TipoEvento.Titulo}<br/>
-                            <strong>Data de Início:</strong> {atividadeViewModel.UltimoEvento?.DataInicial:dd/MM/yyyy}<br/>
-                            <strong>Data de Fim:</strong> {atividadeViewModel.UltimoEvento?.DataFinal:dd/MM/yyyy}
+                        Informações do andamento do processo solicitado! <br/> 
+                        O processo solicitado está atualmente no evento 
+                        <strong>{atividadeViewModel.UltimoEvento?.TipoEvento.Titulo}</strong>, 
+                        que começou em <strong>{atividadeViewModel.UltimoEvento?.DataInicial:dd/MM/yyyy}</strong> 
+                        e foi concluído em <strong>{atividadeViewModel.UltimoEvento?.DataFinal:dd/MM/yyyy}</strong>.
                         </div>");
+                         
+                        
 
                     }
                     else // padrão ou intenção "detalhe"
