@@ -19,8 +19,9 @@
     bool faseExterna = ultimoEvento?.TipoEvento.Titulo == "Externo" && isAtrasado;
 }
 
+
 <div class="col-lg-3 mb-4">
-    <div class="card card-atividade fade-in @((isAtrasado || faseExterna) ? "card-prioritario" : "")">
+    <div class="card card-atividade fade-in @((isAtrasado || faseExterna) ? "card-prioritario" : "")" onclick="toggleCard('collapse-@safeProcessNumber', this)">
         <div class="card-corpo">
             <div class="d-flex flex-wrap gap-2 mb-2">
                 @if (isAtrasado)
@@ -50,9 +51,8 @@
                     </div>
                 }
             </div>
-            <div onclick="toggleCard('collapse-@safeProcessNumber', this)">
-                <div class="process-number">@atividade.NumeroProcesso</div>
-            </div>
+
+            <div class="process-number">@atividade.NumeroProcesso</div>
 
             <p class="mb-2">
                 @(isAtrasado ? $"Data de previsão ultrapassada há {diasAtraso} dias. " : "")
