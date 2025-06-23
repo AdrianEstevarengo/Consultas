@@ -6,9 +6,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const sendButton = document.getElementById('send-button');
     const chatInput = document.getElementById('chat-input');
     const chatMessages = document.getElementById('chat-messages');
-
-
-
     // Função para mostrar/ocultar chat ao clicar no ícone
     document.addEventListener('DOMContentLoaded', () => {
         const toggleBtn = document.getElementById('chatbot-toggle');

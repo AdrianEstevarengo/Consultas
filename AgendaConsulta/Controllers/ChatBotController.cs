@@ -28,7 +28,7 @@ namespace AgendaConsulta.Controllers
         private async Task<string> GenerateResponse(string message, string ug)
         {
             if (string.IsNullOrWhiteSpace(message))
-                return BotMessage("Diga algo para mim! 🐾");
+                return BotMessage("Diga algo para mim!🐾");
 
             message = message.ToLower();
 
@@ -42,6 +42,95 @@ namespace AgendaConsulta.Controllers
                         <button onclick='sendBotMessage(""andamento de processo"")'>Andamento de Processo</button>
                         <button onclick='sendBotMessage(""outra"")'>Outra</button>
                     </div>";
+
+            function sendBotMessage(message) {
+                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        const chat = document.getElementById('chat-messages');
+                        chat.innerHTML += html;
+                        chat.scrollTop = chat.scrollHeight;
+                    });
+            }
+        </script>
+    ";
+            function sendBotMessage(message) {
+                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        const chat = document.getElementById('chat-messages');
+                        chat.innerHTML += html;
+                        chat.scrollTop = chat.scrollHeight;
+                    });
+            }
+        </script>
+    ";
+            function sendBotMessage(message) {
+                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        const chat = document.getElementById('chat-messages');
+                        chat.innerHTML += html;
+                        chat.scrollTop = chat.scrollHeight;
+                    });
+            }
+        </script>
+    ";
+            function sendBotMessage(message) {
+                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        const chat = document.getElementById('chat-messages');
+                        chat.innerHTML += html;
+                        chat.scrollTop = chat.scrollHeight;
+                    });
+            }
+        </script>
+    ";
+            function sendBotMessage(message) {
+                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        const chat = document.getElementById('chat-messages');
+                        chat.innerHTML += html;
+                        chat.scrollTop = chat.scrollHeight;
+                    });
+            }
+        </script>
+    ";
+            function sendBotMessage(message) {
+                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        const chat = document.getElementById('chat-messages');
+                        chat.innerHTML += html;
+                        chat.scrollTop = chat.scrollHeight;
+                    });
+            }
+        </script>
+    ";
+            function sendBotMessage(message) {
+                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        const chat = document.getElementById('chat-messages');
+                        chat.innerHTML += html;
+                        chat.scrollTop = chat.scrollHeight;
+                    });
+            }
+        </script>
+    ";
+            function sendBotMessage(message) {
+                fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        const chat = document.getElementById('chat-messages');
+                        chat.innerHTML += html;
+                        chat.scrollTop = chat.scrollHeight;
+                    });
+            }
+        </script>
+    ";
                 return messageHtml + buttonsHtml;
             }
 
