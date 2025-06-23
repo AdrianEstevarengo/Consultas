@@ -121,6 +121,8 @@ namespace Infra.Data.Repositories
         {
             var atividade = await _aionContext
                 .Atividades.AsNoTracking()
+                 .Include(a => a.Eventos)
+                .ThenInclude(e => e.TipoEvento)
                 .Include(a => a.UnidadeGestora)
                 .FirstOrDefaultAsync(a => a.NumeroProcesso == numeroProcesso);
 

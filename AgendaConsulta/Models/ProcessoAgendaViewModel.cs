@@ -51,5 +51,7 @@ namespace AgendaConsulta.Models
         public ICollection<EventoViewModel>? Eventos { get; set; }
         public EventoViewModel? UltimoEvento { get; set; }
         public string? Progresso { get; set; }
+        public object NumeroCertame { get; internal set; }
+        public object Mesa { get; internal set; }
     }
 }
