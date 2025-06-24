@@ -6,13 +6,13 @@
 <div class="charts-container">
     <div class="chart-box">
         <div class="period-chart">
-            <div id="unidadeGestoraChart" style="height: 44vh; min-height: 300px;"></div>
+            <div id="unidadeGestoraChart"></div>
         </div>
     </div>
 
     <div class="chart-box">
         <div class="status-chart">
-            <div id="situacaoChart" style="height: 44vh; min-height: 300px;"></div>
+            <div id="situacaoChart"></div>
         </div>
     </div>
 </div>
@@ -43,7 +43,16 @@
             </div>
         </div>
     </div>
-
+</div>
+<div class="alerts-section">
+    <div class="col-12">
+        <div class="quadro-atividades-urgentes">
+            <h4 class="alerts-header mb-3" style="border-radius: 16px;">
+                <span class="alert-icon">🔍</span>
+                Veja seus processos
+            </h4>
+        </div>
+    </div>
     <div class="table-container table-wrapper">
         <table class="process-table">
             <thead>
@@ -53,7 +62,7 @@
                     <th>Data Conclusão Fase Interna</th>
                     <th>Data Conclusão Fase Externa</th>
                     <th>Data Prevista para Conclusão do Processo</th>
-                    <th>Andamento %</th>
+                    <th>Conclusão do Processo</th>
                     <th>Situação do processo</th>
                 </tr>
             </thead>
@@ -73,7 +82,6 @@
                             "Finalizado parcial" => "status-finalizado_parcial",
                             _ => "status-default"
                         };
-
                         <tr class="table-row @statusClass">
                             <td>
                                 <div class="process-item">@atividade.NumeroProcesso</div>
@@ -122,4 +130,5 @@
             </tbody>
         </table>
     </div>
+</div>
 </div>

@@ -4,7 +4,7 @@ namespace AgendaConsulta.Models
 {
     public class ConsultaViewModel
     {
-        [Display(Name = "Palavra-chave")]
+        [Display(Name = "Busque seu Processo")]
         public string PalavraChave { get; set; }
 
         [Display(Name = "Número do Processo")]
