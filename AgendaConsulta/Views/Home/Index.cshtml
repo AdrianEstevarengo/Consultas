@@ -42,16 +42,16 @@
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
     }
 
-        .page-title h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            color: white;
-            margin: 0;
-            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-            letter-spacing: -1px;
-            position: relative;
-            z-index: 1;
-        }
+    .page-title h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: white;
+        margin: 0;
+        text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        letter-spacing: -1px;
+        position: relative;
+        z-index: 1;
+    }
 
     .search-group {
         margin-bottom: 1.5rem;
@@ -72,11 +72,11 @@
         font-size: 0.95rem;
     }
 
-        .form-control:focus {
-            border-color: var(--secondary-blue);
-            box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.15);
-            transform: translateY(-1px);
-        }
+    .form-control:focus {
+        border-color: var(--secondary-blue);
+        box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.15);
+        transform: translateY(-1px);
+    }
 
     .input-group-text {
         background: var(--light-blue);
@@ -163,14 +163,14 @@
             <div class="col">
                 <div class="search-group">
                     <label class="form-label fw-bold">
-                        <i class="fas fa-search me-2"></i>Palavra-chave
+                        <i class="fas fa-search me-2"></i>Busque seu Processo
                     </label>
                     <div class="input-group rounded-box">
                         <span class="input-group-text barra-pesquisa border-0">
                             <span class="bi bi-search"></span>
                         </span>
                         <input type="text" id="searchInput" class="form-control border-0 barra-pesquisa"
-                               placeholder="Buscar por palavra chave...">
+                            placeholder="Busque pelo Objeto. ex.: Água Mineral...">
                     </div>
                 </div>
                 <div class="row">
@@ -200,7 +200,7 @@
                     <div id="subObjetoGroup" class="form-group">
                         <label for="SubObjeto" class="form-label fw-bold">Temas</label>
                         <select class="form-control" id="SubObjeto" name="SubObjeto">
-                            <option value="">Selecione...</option>
+                            <option value="">Busque por Temas ex.:JOER....</option>
                             @foreach (var item in Html.GetEnumSelectList<SubObjetoAtividadeEnum>())
                             {
                                 <option value="@item.Value">@item.Text</option>
@@ -217,8 +217,8 @@
                             <div id="UnidadeGestora" class="form-group">
                                 <label for="UnidadeGestoraId" class="control-label">Unidade Gestora</label>
                                 <select id="UnidadeGestoraId" class="form-control" asp-items="ViewBag.UnidadesGestoras"
-                                        name="UnidadeGestoraId">
-                                    <option value="">Selecione...</option>
+                                    name="UnidadeGestoraId">
+                                    <option value="">Busque por U.G. ex.:SUPEL...</option>
                                 </select>
 
                             </div>
@@ -230,7 +230,7 @@
             <div class="filters-section fade-in">
                 <div class="filters-cabecalho" onclick="toggleFilters()">
                     <div class="filters-title">
-                        <span>Filtros por Situação de Processos</span>
+                        <span>Busque a Situação do seu processo</span>
                     </div>
                     <i class="fas fa-chevron-down collapse-arrow" id="collapseArrow"></i>
                 </div>
@@ -567,6 +567,7 @@
                     subtitle: {
                         text: 'Distribuição temporal dos processos iniciados',
                         style: {
+                            marginBottom: '20px',
                             fontSize: '14px',
                             color: '#7f8c8d'
                         }

@@ -259,9 +259,7 @@ namespace AgendaConsulta.Factories
             Atividade atividade
         )
         {
-            var ultimoEvento = atividade
-                .Eventos?.OrderByDescending(e => e.DataInicial)
-                .FirstOrDefault();
+            var ultimoEvento = atividade.Eventos?.OrderBy(e => e.DataInicial).FirstOrDefault();
 
             return new ProcessoAgendaViewModel
             {
