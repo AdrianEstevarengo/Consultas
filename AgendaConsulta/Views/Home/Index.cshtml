@@ -5,7 +5,7 @@
 @{
     var atividadesJson = ViewBag.AtividadesJson;
     var hoje = DateTime.Now;
-    var processosAtrasados = Model.Count(p => p.DataPrevisao < hoje);
+    var processosAtrasados = Model.Count(p => p.DataPrevisao < hoje && p.Situacao != "Êxito");
 }
 
 <style>
