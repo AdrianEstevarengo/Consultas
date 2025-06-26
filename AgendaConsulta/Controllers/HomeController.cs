@@ -16,19 +16,16 @@ public class HomeController : Controller
     private readonly ILogger<HomeController> _logger;
     private readonly IAtividadeRepository _atividadeRepository;
     private readonly IUnidadeGestoraRepository _unidadeGestoraRepository;
-    private readonly IAgendaRepository _agendaRepository;
 
     public HomeController(
         ILogger<HomeController> logger,
         IAtividadeRepository atividadeRepository,
-        IUnidadeGestoraRepository unidadeGestoraRepository,
-        IAgendaRepository agendaRepository
+        IUnidadeGestoraRepository unidadeGestoraRepository
     )
     {
         _logger = logger;
         _atividadeRepository = atividadeRepository;
         _unidadeGestoraRepository = unidadeGestoraRepository;
-        _agendaRepository = agendaRepository;
     }
 
     public async Task<IActionResult> IndexAsync()
@@ -37,9 +34,9 @@ public class HomeController : Controller
 
         var processosAgenda = await _atividadeRepository.GetAtividadeByUGAsync(orgao!);
 
-        var viewModels = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(processosAgenda);
-
-
+        var viewModels = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(
+            processosAgenda
+        );
 
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 

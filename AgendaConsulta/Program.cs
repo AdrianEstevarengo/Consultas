@@ -37,7 +37,6 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<LDAPService>();
 builder.Services.AddScoped<IAtividadeRepository, AtividadeRepository>();
 builder.Services.AddScoped<IUnidadeGestoraRepository, UnidadeGestoraRepository>();
-builder.Services.AddScoped<IAgendaRepository, AgendaRepository>();
 
 var app = builder.Build();
 
