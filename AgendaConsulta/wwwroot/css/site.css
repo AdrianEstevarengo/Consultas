@@ -1531,3 +1531,12 @@ body {
   font-style: italic;
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
 }
+.mensagem-final {
+  background-color: #f1f1f1;
+  border-radius: 10px;
+  border-radius: 10px;
+  padding: 10px;
+  color: #333;
+  margin-top: 10px;
+  font-style: italic;
+}

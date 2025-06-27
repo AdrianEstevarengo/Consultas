@@ -42,6 +42,7 @@ namespace AgendaConsulta.Controllers
                         <button onclick='sendBotMessage(""andamento de processo"")'>Andamento de Processo</button>
                         <button onclick='sendBotMessage(""outra"")'>Outra</button>
                     </div>";
+                
                 return messageHtml + buttonsHtml;
             }
 
@@ -57,6 +58,15 @@ namespace AgendaConsulta.Controllers
             {
                 _ultimaIntencao = "andamento";
                 return BotMessage("Claro! Me informe o número do processo para exibir o andamento.");
+            }
+
+            if (message == "sim")
+            {
+                return GetMenuInicial();
+            }
+            if (message == "não" || message == "nao"|| message == "n")
+            {
+                return BotMessage("Tudo bem! Obrigado por conversar comigo. Estarei por aqui se precisar de mais alguma coisa.");
             }
 
             // Diversas respostas prontas
@@ -93,6 +103,8 @@ namespace AgendaConsulta.Controllers
             if (message.Contains("ajuda") || message.Contains("como funciona") || message.Contains("o que faz") || message.Contains("informações"))
                 return BotMessage("Posso ajudar você a acompanhar processos, tirar dúvidas sobre licitações, horários, documentos e muito mais.");
 
+
+
             // Se a mensagem for um número de processo
             if (Regex.IsMatch(message, @"^\d{4}\.\d{6}/\d{4}-\d{2}$"))
             {
@@ -104,22 +116,22 @@ namespace AgendaConsulta.Controllers
                     if (_ultimaIntencao == "andamento")
                     {
                         _ultimaIntencao = "";
-                        return BotMessage($@"
+                        var andamentoHtml = $@"
                         <div class='balaodedetalhes'>
                         Informações do andamento do processo solicitado! <br/> 
-                        O processo solicitado está atualmente no evento 
+                        O processo está atualmente no evento 
                         <strong>{atividadeViewModel.UltimoEvento?.TipoEvento.Titulo}</strong>, 
                         que começou em <strong>{atividadeViewModel.UltimoEvento?.DataInicial:dd/MM/yyyy}</strong> 
                         e foi concluído em <strong>{atividadeViewModel.UltimoEvento?.DataFinal:dd/MM/yyyy}</strong>.
-                        </div>");
-                         
-                        
+                        </div>";
 
+                        
+                        return BotMessage(andamentoHtml) + BotMessage("Deseja saber algo mais? Responda com <strong>sim</strong> para continuar.");
                     }
                     else // padrão ou intenção "detalhe"
                     {
                         _ultimaIntencao = "";
-                        return BotMessage($@"
+                        var detalhesHtml = $@"
                             <div class='balaodedetalhes'>
                                 Encontrei o processo solicitado! 🎯<br/>
                                 <strong>Número do Processo:</strong> {atividadeViewModel.NumeroProcesso}<br/>
@@ -128,7 +140,9 @@ namespace AgendaConsulta.Controllers
                                 <strong>Objeto:</strong> {atividadeViewModel.Objeto}<br/>
                                 <strong>Data de Entrada:</strong> {atividadeViewModel.DataEntrada:dd/MM/yyyy}<br/>
                                 <strong>Mesa:</strong> {atividadeViewModel.Mesa}<br/>
-                            </div>");
+                            </div>";
+
+                        return BotMessage(detalhesHtml) + BotMessage("Deseja saber algo mais? Responda com <strong>sim</strong> para continuar.");
                     }
                 }
                 else
@@ -140,17 +154,30 @@ namespace AgendaConsulta.Controllers
             // Retorno padrão
             return BotMessage("Desculpe, não entendi sua mensagem. Poderia reformular?");
         }
-
         private string BotMessage(string text)
         {
             return $@"
-                <div class='chat-message bot-message'>
-                    <strong>
-                        <img src='/images/Dog.png'
-                             style='width:30px; height:30px; padding-bottom:5px; border-radius:4px; object-fit:contain;' />
-                    </strong>
-                    <p>{text}</p>
-                </div>";
+        <div class='chat-message bot-message'>
+            <strong>
+                <img src='/images/Dog.png'
+                     style='width:30px; height:30px; padding-bottom:5px; border-radius:4px; object-fit:contain;' />
+            </strong>
+            <p>{text}</p>
+        </div>";
         }
+
+        private string GetMenuInicial()
+        {
+            var messageHtml = BotMessage("Olá! Eu sou o Supel Dog, assistente virtual da Superintendência de Compras e Licitações de Rondônia. Em que posso ajudar?");
+            var buttonsHtml = @"
+        <div class='chat-options'>
+            <button onclick='sendBotMessage(""detalhe de processo"")'>Detalhe de Processo</button>
+            <button onclick='sendBotMessage(""andamento de processo"")'>Andamento de Processo</button>
+            <button onclick='sendBotMessage(""outra"")'>Outra</button>
+        </div>";
+            return messageHtml + buttonsHtml;
+        }
+
     }
 }
+
