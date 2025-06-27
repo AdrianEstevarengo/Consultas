@@ -84,8 +84,8 @@
 }
 
 .progress-circle {
-  width: 60px;
-  height: 60px;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
   background: conic-gradient(#4caf50 0deg, #4caf50 252deg, #e0e0e0 252deg);
   display: flex;
@@ -97,8 +97,8 @@
 
 .progress-circle::before {
   content: "";
-  width: 45px;
-  height: 45px;
+  width: 65px;
+  height: 65px;
   background: white;
   border-radius: 50%;
   position: absolute;
