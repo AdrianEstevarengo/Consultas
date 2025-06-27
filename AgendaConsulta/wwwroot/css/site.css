@@ -1282,12 +1282,261 @@ body {
   font-family: "Segoe UI", sans-serif;
   color: #333;
 }
+
+/* Estilos para a tabela de processos */
+.table-container {
+  max-width: 1400px;
+  margin: 20px auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  overflow: scroll;
+}
+
+.table-wrapper {
+  overflow-x: scroll;
+  max-height: 80vh;
+}
+
+.process-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.process-table thead {
+  border-left: 5px solid #f0f0f0;
+  position: sticky;
+  z-index: 10;
+}
+
+.process-table th {
+  padding: 18px 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 3px solid #2196f3;
+}
+
+.process-table tr {
+  transition: all 0.3s ease;
+}
+
+.process-table tbody tr:hover {
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.15);
+}
+
+.process-table td {
+  padding: 20px 15px;
+  border-bottom: 1px solid #e8eaf6;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.process-item {
+  font-weight: bold;
+  padding: 8px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: white;
+  display: inline-block;
+}
+
+.object-description {
+  max-width: 500px;
+  line-height: 1.6;
+  color: #37474f;
+  text-align: justify;
+}
+
+.date-cell {
+  text-align: center;
+  color: #333;
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.date-cell.empty {
+  color: #bbb;
+  font-style: italic;
+}
+
+.progress-container {
+  text-align: center;
+  min-width: 100px;
+}
+
+.progress-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: solid 1px white;
+  background: conic-gradient(#4caf50 0deg, #4caf50 252deg, #e0e0e0 252deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  position: relative;
+}
+
+.progress-circle::before {
+  content: "";
+  width: 65px;
+  height: 65px;
+  background: white;
+  border: solid 1px #e0e0e0;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.progress-text {
+  position: relative;
+  z-index: 1;
+  font-weight: bold;
+  color: #4caf50;
+  font-size: 14px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 100px;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Status Específicos */
+.status-andamento {
+  background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.status-fracassado {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+.status-exito {
+  background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.status-deserto {
+  background: linear-gradient(135deg, #9e9e9e 0%, #616161 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(158, 158, 158, 0.3);
+}
+
+.status-revogado {
+  background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+}
+
+.status-suspenso {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
+}
+
+.status-finalizado_parcial {
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+}
+
+.status-default {
+  background: linear-gradient(135deg, #607d8b 0%, #455a64 100%);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(96, 125, 139, 0.3);
+}
+
+/* Hover effects para linhas com diferentes status */
+.table-row.status-andamento:hover {
+  background: linear-gradient(90deg, #fff3cd 0%, #ffeaa7 100%);
+}
+
+.table-row.status-fracassado:hover {
+  background: linear-gradient(90deg, #ffebee 0%, #ffcdd2 100%);
+}
+
+.table-row.status-exito:hover {
+  background: linear-gradient(90deg, #e8f5e8 0%, #c8e6c9 100%);
+}
+
+.table-row.status-deserto:hover {
+  background: linear-gradient(90deg, #fafafa 0%, #eeeeee 100%);
+}
+
+.table-row.status-revogado:hover {
+  background: linear-gradient(90deg, #fce4ec 0%, #f8bbd9 100%);
+}
+
+.table-row.status-suspenso:hover {
+  background: linear-gradient(90deg, #fff3e0 0%, #ffe0b2 100%);
+}
+
+.table-row.status-finalizado_parcial:hover {
+  background: linear-gradient(90deg, #e3f2fd 0%, #bbdefb 100%);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .process-table {
+    font-size: 12px;
+  }
+
+  .process-table th,
+  .process-table td {
+    padding: 12px 8px;
+  }
+
+  .object-description {
+    max-width: 300px;
+  }
+
+  .progress-circle {
+    width: 50px;
+    height: 50px;
+  }
+
+  .progress-circle::before {
+    width: 38px;
+    height: 38px;
+  }
+
+  .status-badge {
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+}
+
+/* Estilo para mensagem "Nenhum processo encontrado" */
+.no-data-message {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+  font-style: italic;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
 .mensagem-final {
-    background-color: #f1f1f1;
-    border-radius: 10px;
-    border-radius: 10px;
-    padding: 10px;
-    color: #333;
-    margin-top: 10px;
-    font-style: italic;
+  background-color: #f1f1f1;
+  border-radius: 10px;
+  border-radius: 10px;
+  padding: 10px;
+  color: #333;
+  margin-top: 10px;
+  font-style: italic;
 }
