@@ -1,7 +1,7 @@
 @using AgendaConsulta.ViewModels
 @model List<ProcessoAgendaViewModel>
 
-<link rel="stylesheet" href="~/css/tabela-processos.css" />
+@* <link rel="stylesheet" href="~/css/tabela-processos.css" /> *@
 
 <div class="charts-container">
     <div class="chart-box">
@@ -102,12 +102,12 @@
                                     var graus = progresso * 3.6; // 100% = 360deg
                                 }
                                 <div class="progress-circle"
-                                     style="background: conic-gradient(#4caf50 0deg, #4caf50 @(graus)deg, #e0e0e0 @(graus)deg);">
+                                    style="background: conic-gradient(#4caf50 0deg, #4caf50 @(graus)deg, #e0e0e0 @(graus)deg);">
                                     <span class="progress-text">@($"{progresso}%")</span>
                                 </div>
                             </td>
 
-                          @*   <td class="progress-container">
+                            @*   <td class="progress-container">
                                 <div class="progress-circle"
                                     style="background: conic-gradient(#4caf50 0deg, #4caf50 @(90 * 3.6)deg, #e0e0e0 @(90 * 3.6)deg);">
                                     <span class="progress-text">@(90)%</span>
