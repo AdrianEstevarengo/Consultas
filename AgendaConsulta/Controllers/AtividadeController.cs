@@ -14,17 +14,14 @@ public class AtividadeController : Controller
 {
     private readonly IAtividadeRepository _atividadeRepository;
     private readonly IUnidadeGestoraRepository _unidadeGestoraRepository;
-    private readonly IAgendaRepository _agendaRepository;
 
     public AtividadeController(
         IAtividadeRepository atividadeRepository,
-        IUnidadeGestoraRepository unidadeGestoraRepository,
-        IAgendaRepository agendaRepository
+        IUnidadeGestoraRepository unidadeGestoraRepository
     )
     {
         _atividadeRepository = atividadeRepository;
         _unidadeGestoraRepository = unidadeGestoraRepository;
-        _agendaRepository = agendaRepository;
     }
 
     public async Task<ActionResult> CreateAsync()
@@ -134,7 +131,7 @@ public class AtividadeController : Controller
     public async Task<IActionResult> IndexAsync()
     {
         var orgao = User.FindFirst("Orgao")?.Value;
-        var atividades = await _agendaRepository.GetProcessoByUGAsync("SUPEL");
+        var atividades = await _atividadeRepository.GetAtividadeByUGAsync(orgao!);
 
         var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(
             atividades

@@ -17,6 +17,10 @@ namespace AgendaConsulta.Controllers
         {
             _atividadeRepository = atividadeRepository;
         }
+        public IActionResult PainelAtendimento()
+        {
+            return View();
+        }
 
         [HttpGet]
         public async Task<IActionResult> GetResponse(string message, string ug)
