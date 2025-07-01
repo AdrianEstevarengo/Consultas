@@ -514,7 +514,8 @@
                     var statusClass = item.Status.ToString().ToLower();
 
                     <div class="conversation-item @((item.Status == StatusFila.Aguardando) ? "unread" : "")"
-                         data-id="@item.Id">
+                         data-id="@item.Id"
+                         ondblclick="selectConversation('@item.Id')">
                         <div class="conversation-header">
                             <div class="conversation-user">@item.UsuarioNome</div>
                             <div class="conversation-time">@item.DataSolicitacao.ToString("dd/MM/yyyy HH:mm")</div>
@@ -523,10 +524,13 @@
                         <span class="conversation-status status-@statusClass">@item.Status</span>
                         @if (item.Status == StatusFila.Aguardando)
                         {
-                            <form asp-action="AceitarAtendimento" asp-controller="Atendimento" method="post">
+                            @*   <form asp-action="AceitarAtendimento" asp-controller="Atendimento" method="post">
                                 <input type="hidden" name="filaId" value="@item.Id" />
                                 <button type="submit" class="btn btn-sm btn-primary mt-2">Aceitar</button>
-                            </form>
+                            </form> *@
+                            <button type="button" class="btn btn-sm btn-primary mt-2" data-fila-id="@item.Id" onclick="aceitarAtendimento(event)">
+                                Aceitar
+                            </button>
                         }
                     </div>
                 }
@@ -590,12 +594,6 @@
         let conversations = {};
         let isConnected = false;
 
-        document.addEventListener('DOMContentLoaded', function () {
-            initializeSignalR();
-            loadConversations();
-            setInterval(loadConversations, 30000);
-        });
-
         async function initializeSignalR() {
             connection = new signalR.HubConnectionBuilder()
                 .withUrl("/atendimentoHub")
@@ -611,6 +609,7 @@
 
             connection.on("AtendimentoIniciado", function (atendenteId) {
                 console.log("Atendimento iniciado por:", atendenteId);
+                showNotification("Seu atendimento foi aceito por: " + atendenteId);
                 loadConversations();
             });
 
@@ -670,19 +669,42 @@
             }
         }
 
-        // async function loadConversations() {
-        //     try {
-        //         const response = await fetch('/Atendimento/ObterFilaAtendimento');
-        //         if (!response.ok) throw new Error('Erro ao carregar conversas');
+        function updateNotificationCount() {
+            const badge = document.getElementById('notificationBadge');
+            const items = document.querySelectorAll('.conversation-item');
 
-        //         const filaItens = await response.json();
-        //         renderConversations(filaItens);
-        //         updateNotificationCount();
-        //     } catch (error) {
-        //         console.error('Erro ao carregar conversas:', error);
-        //         showError('Erro ao carregar conversas. Tente novamente.');
-        //     }
-        // }
+            let unreadCount = 0;
+
+            items.forEach(item => {
+                const status = item.querySelector('.conversation-status');
+                if (status && status.textContent.trim().toLowerCase() === 'aguardando') {
+                    unreadCount++;
+                }
+            });
+
+            if (unreadCount > 0) {
+                badge.innerText = unreadCount;
+                badge.style.display = 'inline-block';
+            } else {
+                badge.innerText = '0';
+                badge.style.display = 'none';
+            }
+        }
+
+        async function loadConversations() {
+            debugger
+            try {
+                const response = await fetch('/Atendimento/ObterFilaAtendimento');
+                if (!response.ok) throw new Error('Erro ao carregar conversas');
+
+                const filaItens = await response.json();
+                renderConversations(filaItens);
+                updateNotificationCount();
+            } catch (error) {
+                console.error('Erro ao carregar conversas:', error);
+                showError('Erro ao carregar conversas. Tente novamente.');
+            }
+        }
 
         function renderConversations(filaItens) {
             const listContainer = document.getElementById('conversationsList');
@@ -701,9 +723,13 @@
 
             filaItens.forEach(item => {
                 const conversationEl = createConversationElement(item);
+                // duplo-clique abre também:
+                conversationEl.ondblclick = () => selectConversation(item.id);
+
                 listContainer.appendChild(conversationEl);
                 conversations[item.id] = item;
             });
+
         }
 
         function createConversationElement(item) {
@@ -711,6 +737,7 @@
             div.className = `conversation-item ${item.status === 'Aguardando' ? 'unread' : ''}`;
             div.setAttribute('data-id', item.id);
             div.onclick = () => selectConversation(item.id);
+            div.ondblclick = () => selectConversation(item.id);
 
             const lastMessage = item.sessaoChat?.mensagens?.slice(-1)[0];
             const preview = lastMessage ? lastMessage.conteudo : item.motivoSolicitacao;
@@ -729,13 +756,18 @@
             return div;
         }
 
-        async function aceitarAtendimento(filaId) {
+        async function aceitarAtendimento(event) {
+            const filaId = event.target.getAttribute('data-fila-id');
+            if (!filaId) return console.error('filaId não encontrado');
+
             try {
-                const response = await fetch('/Atendimento/AceitarAtendimento', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ filaId })
-                });
+                const formData = new URLSearchParams();
+                formData.append('filaId', filaId);
+                   const response = await fetch('/Atendimento/AceitarAtendimento', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: formData.toString()
+                    });
 
                 if (!response.ok) throw new Error('Erro ao aceitar atendimento');
 
@@ -749,6 +781,7 @@
         }
 
         async function selectConversation(filaId) {
+            console.log('Selecionando conversa:', filaId);
             const conversation = conversations[filaId];
             if (!conversation) return;
 

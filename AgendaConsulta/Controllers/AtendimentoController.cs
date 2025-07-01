@@ -21,7 +21,6 @@ namespace AgendaConsulta.Controllers
         public async Task<IActionResult> Index()
         {
             var filaItens = await _context.FilaAtendimento
-               //.Where(f => f.Status == StatusFila.Aguardando) // Removido filtro de status
                .OrderBy(f => f.DataSolicitacao)
                .Include(f => f.SessaoChat)
                .ThenInclude(s => s.Mensagens)
@@ -34,17 +33,16 @@ namespace AgendaConsulta.Controllers
         public async Task<IActionResult> ObterFilaAtendimento()
         {
             var filaItens = await _context.FilaAtendimento
-                .Where(f => f.Status == StatusFila.Aguardando)
                 .OrderBy(f => f.DataSolicitacao)
                 .Include(f => f.SessaoChat)
                 .ThenInclude(s => s.Mensagens)
                 .ToListAsync();
 
-            return Json(filaItens);
+            return View(filaItens);
         }
 
         [HttpPost]
-        public async Task<IActionResult> AceitarAtendimento(Guid filaId)
+        public async Task<IActionResult> AceitarAtendimento([FromForm] Guid filaId)
         {
             var atendenteId = User.Identity.Name;
 
