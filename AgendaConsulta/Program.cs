@@ -27,7 +27,7 @@ builder
     });
 
 builder.Services.AddAuthorization();
-
+builder.Services.AddSignalR();
 // Adicionando Configuração Singleton
 builder.Services.AddSingleton(builder.Configuration);
 
@@ -40,6 +40,7 @@ builder.Services.AddScoped<IUnidadeGestoraRepository, UnidadeGestoraRepository>(
 
 var app = builder.Build();
 
+app.MapHub<AtendimentoHub>("/atendimentoHub");
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -57,5 +58,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+
 
 app.Run();

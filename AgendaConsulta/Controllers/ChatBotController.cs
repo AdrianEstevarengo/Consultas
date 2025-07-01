@@ -1,7 +1,12 @@
 using AgendaConsulta.Factories;
+using AgendaConsulta.Services;
 using Domain.Entities;
+using Domain.Enums;
+using Infra.Data.Context;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
+using System.Security.Claims;
 using System.Text.RegularExpressions;
 
 namespace AgendaConsulta.Controllers
@@ -9,13 +14,18 @@ namespace AgendaConsulta.Controllers
     public class ChatBotController : Controller
     {
         private readonly IAtividadeRepository _atividadeRepository;
+        private readonly AgendaDbContext _AgendaRepository;
+        private readonly IHubContext<AtendimentoHub> _hubContext;
+
 
         // Variável estática para lembrar a última intenção do usuário
         private static string _ultimaIntencao = "";
 
-        public ChatBotController(IAtividadeRepository atividadeRepository)
+        public ChatBotController(IAtividadeRepository atividadeRepository, IHubContext<AtendimentoHub> hubContext, AgendaDbContext AgendaRepository)
         {
             _atividadeRepository = atividadeRepository;
+            _hubContext = hubContext;
+            _AgendaRepository = AgendaRepository;
         }
 
         [HttpGet]
@@ -25,12 +35,58 @@ namespace AgendaConsulta.Controllers
             return Content(response);
         }
 
+        [HttpGet]
+        private async Task<Guid> CriarSessaoAtendimento(string ug, string motivo)
+        {
+            var sessaoChat = new SessaoChat
+            {
+                Id = Guid.NewGuid(),
+                UsuarioId = User.Identity.Name, // ou CPF do usuário
+                Status = StatusSessao.Fila,
+                DataCriacao = DateTime.Now,
+                MotivoSolicitacao = motivo
+            };
+
+            var filaItem = new FilaAtendimento
+            {
+                Id = Guid.NewGuid(),
+                SessaoChatId = sessaoChat.Id,
+                UsuarioNome = User.FindFirst(ClaimTypes.GivenName)?.Value,
+                MotivoSolicitacao = motivo,
+                DataSolicitacao = DateTime.Now,
+                Status = StatusFila.Aguardando
+            };
+
+            // Salvar no banco
+            await _AgendaRepository.SessoesChat.AddAsync(sessaoChat);
+            await _AgendaRepository.FilaAtendimento.AddAsync(filaItem);
+            await _AgendaRepository.SaveChangesAsync();
+
+            // Notificar atendentes via SignalR
+            await _hubContext.Clients.Group("Atendentes")
+                .SendAsync("NovasolicitacaoAtendimento", filaItem);
+
+            return sessaoChat.Id;
+        }
+
         private async Task<string> GenerateResponse(string message, string ug)
         {
             if (string.IsNullOrWhiteSpace(message))
                 return BotMessage("Diga algo para mim!🐾");
 
             message = message.ToLower();
+
+            if (message.Contains("falar com atendente"))
+            {
+                // Criar sessão de atendimento
+                var sessaoId = await CriarSessaoAtendimento(ug, message);
+
+                return BotMessage("Entendi que você precisa falar com um atendente. " +
+                                 "Você foi colocado na fila de atendimento. " +
+                                 "Em breve um atendente entrará em contato.") +
+                       $"<div class='chat-waiting' data-sessao='{sessaoId}'>" +
+                       "<div class='waiting-animation'>Aguardando atendente...</div></div>";
+            }
 
             // Saudações
             if (message.Contains("olá") || message.Contains("oi") || message.Contains("bom dia") || message.Contains("boa tarde") || message.Contains("boa noite"))
