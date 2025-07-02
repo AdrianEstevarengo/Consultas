@@ -21,5 +21,14 @@ namespace AgendaConsulta.Services
             // Lógica para aceitar atendimento
             await Clients.Group("Atendentes").SendAsync("AtendimentoAceito", filaId, atendenteId);
         }
+        public async Task JoinUserSession(string sessaoId)
+        {
+            await Groups.AddToGroupAsync(Context.ConnectionId, $"Sessao_{sessaoId}");
+        }
+
+        public async Task LeaveUserSession(string sessaoId)
+        {
+            await Groups.RemoveFromGroupAsync(Context.ConnectionId, $"Sessao_{sessaoId}");
+        }
     }
 }

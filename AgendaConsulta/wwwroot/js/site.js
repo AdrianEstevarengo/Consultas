@@ -18,26 +18,4 @@ $(document).ready(function () {
     }).catch(function (err) {
         console.error(err.toString());
     });
-
-    // Escutar novas solicitações
-    connection.on("NovasolicitacaoAtendimento", function (filaItem) {
-        adicionarItemFila(filaItem);
-        mostrarNotificacao("Nova solicitação de atendimento");
-    });
-
-
-    function aceitarAtendimento(filaId) {
-        fetch('/Atendimento/AceitarAtendimento', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ filaId: filaId })
-        })
-            .then(response => response.json())
-            .then(data => {
-                // Carregar conversa
-                carregarConversa(filaId);
-            });
-    }
 });

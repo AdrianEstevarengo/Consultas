@@ -11,6 +11,7 @@ public class AgendaDbContext : DbContext
     public DbSet<Atendente> Atendentes { get; set; } = null!;
     public DbSet<SessaoChat> SessoesChat { get; set; } = null!;
     public DbSet<FilaAtendimento> FilaAtendimento { get; set; } = null!;
+    public DbSet<MensagemChat> MenssagensChat { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

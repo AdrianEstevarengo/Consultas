@@ -100,7 +100,7 @@ namespace Infra.Migrations
 
                     b.HasIndex("SessaoChatId");
 
-                    b.ToTable("MensagemChat", "AgendaConsulta");
+                    b.ToTable("MenssagensChat", "AgendaConsulta");
                 });
 
             modelBuilder.Entity("Domain.Entities.SessaoChat", b =>
