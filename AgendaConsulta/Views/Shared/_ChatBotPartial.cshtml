@@ -22,45 +22,6 @@
 <script src="~/js/chatbot.js"></script>
 
 <script>
-    let connection = null;
-
-    document.addEventListener('DOMContentLoaded', async function () {
-        await iniciarSignalRUsuario();
-    });
-
-    async function iniciarSignalRUsuario() {
-        connection = new signalR.HubConnectionBuilder()
-            .withUrl("/atendimentoHub")
-            .withAutomaticReconnect()
-            .build();
-
-        // Recebe notificação quando atendimento for aceito
-        connection.on("AtendimentoIniciado", function (atendenteId) {
-            console.log("✅ Atendimento aceito por:", atendenteId);
-            alert("Seu atendimento foi aceito pelo atendente: " + atendenteId);
-        });
-
-        // Recebe broadcast para teste (opcional)
-        connection.on("AtendimentoIniciadoGlobal", function (data) {
-            console.log("📢 Broadcast recebido:", data);
-            alert("Atendimento aceito por: " + data.AtendenteId);
-        });
-
-        try {
-            await connection.start();
-            await connection.invoke("JoinAtendentesGroup");
-            console.log("✅ Conectado ao SignalR como usuário.");
-        } catch (err) {
-            console.error("Erro ao conectar SignalR do usuário:", err);
-        }
-    }
-
-      connection.on("AtendimentoIniciadoGlobal", function (data) {
-           console.log("NOTIFICAÇÃO GLOBAL RECEBIDA:", data);
-           if (data.UsuarioId === getCurrentUserId()) {
-               alert("Seu atendimento foi aceito!");
-           }
-       });
 
     function sendBotMessage(message) {
         fetch(`/ChatBot/GetResponse?message=${encodeURIComponent(message)}`)
