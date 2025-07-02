@@ -42,6 +42,18 @@ namespace AgendaConsulta.Services
 
             Console.WriteLine($"Usuário conectado: {userId}, Perfil: {perfil}, ConnectionId: {Context.ConnectionId}");
 
+            // Automaticamente adicionar aos grupos baseado no perfil
+            if (perfil == "Atendente")
+            {
+                await Groups.AddToGroupAsync(Context.ConnectionId, "Atendentes");
+                Console.WriteLine($"Atendente {userId} automaticamente adicionado ao grupo");
+            }
+            else if (perfil == "Usuario")
+            {
+                await Groups.AddToGroupAsync(Context.ConnectionId, $"User_{userId}");
+                Console.WriteLine($"Usuário {userId} automaticamente adicionado ao grupo User_{userId}");
+            }
+
             await base.OnConnectedAsync();
         }
 
