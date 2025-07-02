@@ -612,6 +612,13 @@
                  showNotification("Seu atendimento foi aceito por: " + atendenteId);
                  loadConversations();
              });
+                     // Para teste global (temporário)
+            connection.on("AtendimentoIniciadoGlobal", function (data) {
+                console.log("NOTIFICAÇÃO GLOBAL RECEBIDA:", data);
+                if (data.UsuarioId === getCurrentUserId()) {
+                    alert("Seu atendimento foi aceito!");
+                }
+            });
 
              connection.on("MensagemRecebida", function (mensagem) {
                  console.log("Nova mensagem:", mensagem);
@@ -782,7 +789,7 @@
 
          // Função para selecionar conversa
          async function selectConversation(filaId) {
-          debugger
+
              const conversation = conversations[filaId];
              if (!conversation) return;
 
