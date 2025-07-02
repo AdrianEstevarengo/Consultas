@@ -12,6 +12,6 @@ namespace Domain.Entities
         public DateTime? DataInicioAtendimento { get; set; }
         public DateTime? DataEncerramento { get; set; }
         public string? MotivoSolicitacao { get; set; }
-        public virtual ICollection<MensagemChat> Mensagens { get; set; }
+        public virtual ICollection<MensagemChat>? Mensagens { get; set; }
     }
 }

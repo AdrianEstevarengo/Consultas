@@ -6,6 +6,8 @@ using Infra.Data.Context;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace AgendaConsulta.Controllers
 {
@@ -40,8 +42,16 @@ namespace AgendaConsulta.Controllers
                 .ThenInclude(s => s.Mensagens)
                 .ToListAsync();
 
-            return View(filaItens);
+
+            var options = new JsonSerializerOptions
+            {
+                ReferenceHandler = ReferenceHandler.IgnoreCycles, // ou Preserve
+                WriteIndented = true
+            };
+
+            return Json(filaItens, options);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> AceitarAtendimento([FromForm] Guid filaId)

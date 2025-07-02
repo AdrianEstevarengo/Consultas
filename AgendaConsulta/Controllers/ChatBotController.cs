@@ -66,6 +66,24 @@ namespace AgendaConsulta.Controllers
             await _hubContext.Clients.Group("Atendentes")
                 .SendAsync("NovasolicitacaoAtendimento", filaItem);
 
+
+            // 1. Notificar pelo User ID (método original)
+            await _hubContext.Clients.User(filaItem.SessaoChat.UsuarioId)
+                .SendAsync("AtendimentoIniciado", filaItem);
+
+            // 2. Notificar pelo grupo do usuário
+            await _hubContext.Clients.Group($"User_{filaItem.SessaoChat.UsuarioId}")
+                .SendAsync("AtendimentoIniciado", filaItem);
+
+            // 3. Notificar pela sessão específica
+            await _hubContext.Clients.Group($"Sessao_{filaItem.SessaoChat.Id}")
+                .SendAsync("AtendimentoIniciado", filaItem);
+
+            // Adicionar o usuário ao grupo de atendentes
+            await _hubContext.Groups.AddToGroupAsync(User.Identity.Name, "Atendentes");
+
+
+
             return sessaoChat.Id;
         }
 
@@ -98,7 +116,7 @@ namespace AgendaConsulta.Controllers
                         <button onclick='sendBotMessage(""andamento de processo"")'>Andamento de Processo</button>
                         <button onclick='sendBotMessage(""outra"")'>Outra</button>
                     </div>";
-                
+
                 return messageHtml + buttonsHtml;
             }
 
@@ -120,7 +138,7 @@ namespace AgendaConsulta.Controllers
             {
                 return GetMenuInicial();
             }
-            if (message == "não" || message == "nao"|| message == "n")
+            if (message == "não" || message == "nao" || message == "n")
             {
                 return BotMessage("Tudo bem! Obrigado por conversar comigo. Estarei por aqui se precisar de mais alguma coisa.");
             }
@@ -181,7 +199,7 @@ namespace AgendaConsulta.Controllers
                         e foi concluído em <strong>{atividadeViewModel.UltimoEvento?.DataFinal:dd/MM/yyyy}</strong>.
                         </div>";
 
-                        
+
                         return BotMessage(andamentoHtml) + BotMessage("Deseja saber algo mais? Responda com <strong>sim</strong> para continuar.");
                     }
                     else // padrão ou intenção "detalhe"
