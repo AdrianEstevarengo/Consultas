@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', () => {
     const toggleBtn = document.getElementById('chatbot-toggle');
     const chatContainer = document.getElementById('chatbot-container');
@@ -6,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sendButton = document.getElementById('send-button');
     const chatInput = document.getElementById('chat-input');
     const chatMessages = document.getElementById('chat-messages');
+
     // Função para mostrar/ocultar chat ao clicar no ícone
     document.addEventListener('DOMContentLoaded', () => {
         const toggleBtn = document.getElementById('chatbot-toggle');
@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
     document.addEventListener('DOMContentLoaded', function () {
         const chatContainer = document.getElementById('chatbot-container');
         const chatHeader = document.getElementById('chat-header');
@@ -32,7 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
             chatContainer.style.display = 'none';
         });
     });
-
 
     // Enviar mensagem ao clicar no botão
     sendButton.addEventListener('click', sendMessage);
@@ -83,44 +83,38 @@ document.addEventListener('DOMContentLoaded', () => {
             notification.style.display = 'flex';
         }
     }, 3000);
-    let connection = null;
-
-    document.addEventListener('DOMContentLoaded', async function () {
-        await iniciarSignalRUsuario();
-    });
-
-    async function iniciarSignalRUsuario() {
-        connection = new signalR.HubConnectionBuilder()
-            .withUrl("/atendimentoHub")
-            .withAutomaticReconnect()
-            .build();
-
-        // Recebe notificação quando atendimento for aceito
-        connection.on("AtendimentoIniciado", function (atendenteId) {
-            console.log("✅ Atendimento aceito por:", atendenteId);
-            alert("Seu atendimento foi aceito pelo atendente: " + atendenteId);
-        });
-
-        // Recebe broadcast para teste (opcional)
-        connection.on("AtendimentoIniciadoGlobal", function (data) {
-            console.log("📢 Broadcast recebido:", data);
-            alert("Atendimento aceito por: " + data.AtendenteId);
-        });
-
-        try {
-            await connection.start();
-            await connection.invoke("JoinAtendentesGroup");
-            console.log("✅ Conectado ao SignalR como usuário.");
-        } catch (err) {
-            console.error("Erro ao conectar SignalR do usuário:", err);
-        }
-    }
-
-    connection.on("AtendimentoIniciadoGlobal", function (data) {
-        console.log("NOTIFICAÇÃO GLOBAL RECEBIDA:", data);
-        if (data.UsuarioId === getCurrentUserId()) {
-            alert("Seu atendimento foi aceito!");
-        }
-    });
-
 });
+
+let connection = null;
+
+document.addEventListener('DOMContentLoaded', async function () {
+    await iniciarSignalRUsuario();
+});
+
+async function iniciarSignalRUsuario() {
+    connection = new signalR.HubConnectionBuilder()
+        .withUrl("/atendimentoHub")
+        .withAutomaticReconnect()
+        .build();
+
+    // ✅ LISTENER ATIVO: escuta quando o atendimento for aceito
+    connection.on("AtendimentoIniciado", function (atendenteId) {
+        alert("✅ Seu atendimento foi aceito por: " + atendenteId);
+    });
+
+    // 🔍 Opcional: escuta broadcasts para teste
+    connection.on("AtendimentoIniciadoGlobal", function (data) {
+        console.log("📢 Broadcast recebido:", data);
+    });
+
+    try {
+        await connection.start();
+
+        // ✅ ENTRA NO GRUPO "User_<id>" automaticamente com base no perfil
+        await connection.invoke("JoinAtendentesGroup");
+
+        console.log("🔗 Conectado ao SignalR como usuário.");
+    } catch (err) {
+        console.error("Erro ao conectar ao SignalR:", err);
+    }
+}
