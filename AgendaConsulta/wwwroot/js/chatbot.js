@@ -102,6 +102,7 @@ async function iniciarSignalRUsuario() {
 
     // 🎯 LISTENER PRINCIPAL: Escuta quando o atendimento for aceito
     connection.on("AtendimentoIniciado", function (data) {
+        debugger;
         console.log('✅ Atendimento iniciado recebido:', data);
 
         // Mostrar notificação visual
@@ -113,6 +114,7 @@ async function iniciarSignalRUsuario() {
 
     // 📢 LISTENER DE TESTE: Escuta broadcasts globais
     connection.on("AtendimentoIniciadoGlobal", function (data) {
+        debugger;
         console.log('📢 Broadcast global recebido:', data);
 
         // Verificar se é para este usuário
@@ -229,6 +231,7 @@ function exibirMensagemNoChat(mensagem) {
 }
 
 function getCurrentUserId() {
+    debugger
     // Função para obter o ID do usuário atual
     // Você pode implementar isso baseado em como identifica o usuário
     // Por exemplo, se estiver em um campo oculto ou cookie
