@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
 async function iniciarSignalRUsuario() {
     console.log('🔧 Iniciando conexão SignalR...');
-
+    debugger;
     connection = new signalR.HubConnectionBuilder()
         .withUrl("/atendimentoHub")
         .withAutomaticReconnect()

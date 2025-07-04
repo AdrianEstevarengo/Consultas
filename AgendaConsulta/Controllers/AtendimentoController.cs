@@ -86,15 +86,27 @@ namespace AgendaConsulta.Controllers
 
                 // 🎯 MÉTODO PRINCIPAL: Notificar pelo User ID específico
                 await _hubContext.Clients.User(filaItem.SessaoChat.UsuarioId)
-                    .SendAsync("AtendimentoIniciado", notificationData);
+                       .SendAsync("AtendimentoIniciado", new
+                       {
+                           atendenteId = atendenteId,
+                           mensagem = "Seu atendimento foi aceito!"
+                       });
 
                 // 🔄 MÉTODO ALTERNATIVO: Notificar pelo grupo do usuário
                 await _hubContext.Clients.Group($"User_{filaItem.SessaoChat.UsuarioId}")
-                    .SendAsync("AtendimentoIniciado", notificationData);
+                      .SendAsync("AtendimentoIniciado", new
+                      {
+                          atendenteId = atendenteId,
+                          mensagem = "Seu atendimento foi aceito!"
+                      });
 
                 // 📡 MÉTODO DE BACKUP: Notificar pela sessão específica
-                await _hubContext.Clients.Group($"Sessao_{filaItem.SessaoChat.Id}")
-                    .SendAsync("AtendimentoIniciado", notificationData);
+               await _hubContext.Clients.Group($"Sessao_{filaItem.SessaoChat.Id}")
+                        .SendAsync("AtendimentoIniciado", new {
+                            atendenteId = atendenteId,
+                            mensagem = "Seu atendimento foi aceito!"
+                        });
+
 
                 // 🚨 MÉTODO DE TESTE: Broadcast para todos (remover em produção)
                 await _hubContext.Clients.All
