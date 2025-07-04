@@ -1,4 +1,4 @@
-using AgendaConsulta.Factories;
+﻿using AgendaConsulta.Factories;
 using AgendaConsulta.Services;
 using Domain.DTOs;
 using Domain.Entities;
@@ -48,7 +48,6 @@ namespace AgendaConsulta.Controllers
         }
 
 
-
         [HttpPost]
         public async Task<IActionResult> AceitarAtendimento([FromForm] Guid filaId)
         {
@@ -61,8 +60,9 @@ namespace AgendaConsulta.Controllers
             if (filaItem == null) return NotFound();
 
             // Log para debug
-            Console.WriteLine($"Atendimento aceito por: {atendenteId}");
-            Console.WriteLine($"Usu�rio a ser notificado: {filaItem.SessaoChat.UsuarioId}");
+            Console.WriteLine($"🔥 Atendimento aceito por: {atendenteId}");
+            Console.WriteLine($"🎯 Usuário a ser notificado: {filaItem.SessaoChat.UsuarioId}");
+            Console.WriteLine($"📋 Sessão ID: {filaItem.SessaoChat.Id}");
 
             // Atualizar status
             filaItem.Status = StatusFila.EmAtendimento;
@@ -74,37 +74,56 @@ namespace AgendaConsulta.Controllers
 
             try
             {
-                // Tentar m�ltiplas formas de notifica��o
+                // Dados da notificação
+                var notificationData = new
+                {
+                    atendenteId = atendenteId,
+                    sessaoId = filaItem.SessaoChat.Id,
+                    filaId = filaId,
+                    mensagem = $"Seu atendimento foi aceito pelo atendente {atendenteId}",
+                    timestamp = DateTime.Now
+                };
 
-                // 1. Notificar pelo User ID (m�todo original)
+                // 🎯 MÉTODO PRINCIPAL: Notificar pelo User ID específico
                 await _hubContext.Clients.User(filaItem.SessaoChat.UsuarioId)
-                    .SendAsync("AtendimentoIniciado", atendenteId);
+                    .SendAsync("AtendimentoIniciado", notificationData);
 
-                // 2. Notificar pelo grupo do usu�rio
+                // 🔄 MÉTODO ALTERNATIVO: Notificar pelo grupo do usuário
                 await _hubContext.Clients.Group($"User_{filaItem.SessaoChat.UsuarioId}")
-                    .SendAsync("AtendimentoIniciado", atendenteId);
+                    .SendAsync("AtendimentoIniciado", notificationData);
 
-                // 3. Notificar pela sess�o espec�fica
+                // 📡 MÉTODO DE BACKUP: Notificar pela sessão específica
                 await _hubContext.Clients.Group($"Sessao_{filaItem.SessaoChat.Id}")
-                    .SendAsync("AtendimentoIniciado", atendenteId);
+                    .SendAsync("AtendimentoIniciado", notificationData);
 
-                // 4. Broadcast para todos (apenas para teste - remover em produ��o)
+                // 🚨 MÉTODO DE TESTE: Broadcast para todos (remover em produção)
                 await _hubContext.Clients.All
                     .SendAsync("AtendimentoIniciadoGlobal", new
                     {
                         UsuarioId = filaItem.SessaoChat.UsuarioId,
                         AtendenteId = atendenteId,
-                        FilaId = filaId
+                        FilaId = filaId,
+                        Mensagem = "Broadcast de teste - Atendimento aceito"
                     });
 
-                Console.WriteLine("Notifica��es enviadas com sucesso");
+                // 📢 MÉTODO ADICIONAL: Notificar grupo de atendentes sobre mudança
+                await _hubContext.Clients.Group("Atendentes")
+                    .SendAsync("AtendimentoAceito", new
+                    {
+                        filaId = filaId,
+                        atendenteId = atendenteId,
+                        status = "EmAtendimento"
+                    });
+
+                Console.WriteLine("✅ Todas as notificações enviadas com sucesso");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Erro ao enviar notifica��o: {ex.Message}");
+                Console.WriteLine($"❌ Erro ao enviar notificação: {ex.Message}");
+                Console.WriteLine($"🔍 Stack trace: {ex.StackTrace}");
             }
 
-            return Ok();
+            return Ok(new { success = true, message = "Atendimento aceito com sucesso" });
         }
 
         //[HttpPost]
@@ -126,7 +145,7 @@ namespace AgendaConsulta.Controllers
 
         //    await _context.SaveChangesAsync();
 
-        //    // Notificar o usu�rio
+        //    // Notificar o usuário
         //    await _hubContext.Clients.User(filaItem.SessaoChat.UsuarioId)
         //        .SendAsync("AtendimentoIniciado", atendenteId);
 
@@ -171,16 +190,36 @@ namespace AgendaConsulta.Controllers
             await _context.MenssagensChat.AddAsync(mensagem);
             await _context.SaveChangesAsync();
 
-            // Enviar via SignalR para o usu�rio
-            await _hubContext.Clients.User(sessao.UsuarioId)
-                .SendAsync("MensagemRecebida", new
-                {
-                    id = mensagem.Id,
-                    conteudo = mensagem.Conteudo,
-                    remetente = mensagem.Remetente,
-                    dataEnvio = mensagem.DataEnvio,
-                    sessaoChatId = mensagem.SessaoChatId
-                });
+            // Dados da mensagem para notificação
+            var mensagemData = new
+            {
+                id = mensagem.Id,
+                conteudo = mensagem.Conteudo,
+                remetente = mensagem.Remetente,
+                dataEnvio = mensagem.DataEnvio,
+                sessaoChatId = mensagem.SessaoChatId
+            };
+
+            try
+            {
+                // 🎯 Enviar para o usuário específico
+                await _hubContext.Clients.User(sessao.UsuarioId)
+                    .SendAsync("MensagemRecebida", mensagemData);
+
+                // 🔄 Enviar para o grupo do usuário
+                await _hubContext.Clients.Group($"User_{sessao.UsuarioId}")
+                    .SendAsync("MensagemRecebida", mensagemData);
+
+                // 📡 Enviar para a sessão específica
+                await _hubContext.Clients.Group($"Sessao_{sessao.Id}")
+                    .SendAsync("MensagemRecebida", mensagemData);
+
+                Console.WriteLine($"✅ Mensagem enviada para usuário: {sessao.UsuarioId}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"❌ Erro ao enviar mensagem via SignalR: {ex.Message}");
+            }
 
             return Ok();
         }
