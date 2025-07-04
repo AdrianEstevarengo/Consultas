@@ -82,7 +82,7 @@ function updateNotificationCount() {
 }
 
 async function loadConversations() {
-
+    debugger
     try {
         const response = await fetch('/Atendimento/ObterFilaAtendimento');
         if (!response.ok) throw new Error('Erro ao carregar conversas');
@@ -142,35 +142,10 @@ function createConversationElement(item) {
                  </div>
                  <div class="conversation-preview">${preview}</div>
                 <span class="conversation-status status-${statusClass}">${getStatusText(item.status)}</span>
-                 ${item.status === 'Aguardando' ? '<button class="btn btn-sm btn-primary mt-2" onclick="event.stopPropagation(); aceitarAtendimento(\'' + item.id + '\')">Aceitar</button>' : ''}
+                 ${item.status === 'Aguardando' ? `<button class="btn btn-sm btn-primary mt-2 btn-aceitar" data-fila-id="${item.id}">Aceitar</button>` : ''}
              `;
 
     return div;
-}
-
-async function aceitarAtendimento(event) {
-
-    const filaId = event.target.getAttribute('data-fila-id');
-    if (!filaId) return console.error('filaId não encontrado');
-
-    try {
-        const formData = new URLSearchParams();
-        formData.append('filaId', filaId);
-        const response = await fetch('/Atendimento/AceitarAtendimento', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: formData.toString()
-        });
-
-        if (!response.ok) throw new Error('Erro ao aceitar atendimento');
-
-        await loadConversations();
-        selectConversation(filaId);
-        showNotification('Atendimento aceito com sucesso!');
-    } catch (error) {
-        console.error('Erro ao aceitar atendimento:', error);
-        showError('Erro ao aceitar atendimento. Tente novamente.');
-    }
 }
 
 // Função para selecionar conversa

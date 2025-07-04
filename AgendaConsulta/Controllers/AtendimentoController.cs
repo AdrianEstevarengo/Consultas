@@ -1,3 +1,4 @@
+using AgendaConsulta.Factories;
 using AgendaConsulta.Services;
 using Domain.DTOs;
 using Domain.Entities;
@@ -42,15 +43,10 @@ namespace AgendaConsulta.Controllers
                 .ThenInclude(s => s.Mensagens)
                 .ToListAsync();
 
-
-            var options = new JsonSerializerOptions
-            {
-                ReferenceHandler = ReferenceHandler.IgnoreCycles, // ou Preserve
-                WriteIndented = true
-            };
-
-            return Json(filaItens, options);
+            var dto = AtendimentoFactory.ListEntityParaDtoList(filaItens);
+            return Json(dto);
         }
+
 
 
         [HttpPost]
