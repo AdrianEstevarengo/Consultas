@@ -123,6 +123,16 @@ async function iniciarSignalRUsuario() {
         }
     });
 
+    connection.on("AtendimentoAceito", function (data) {
+        debugger;
+        console.log('📢 Broadcast global aceito:', data);
+
+        // Verificar se é para este usuário
+        if (data.UsuarioId && data.UsuarioId === getCurrentUserId()) {
+            mostrarNotificacaoAtendimento(data);
+        }
+    });
+
     // 💬 LISTENER: Escuta mensagens recebidas
     connection.on("MensagemRecebida", function (mensagem) {
         console.log('💬 Mensagem recebida:', mensagem);
@@ -212,7 +222,7 @@ function mostrarNotificacaoAtendimento(data) {
     }, 10000);
 
     // Mostrar alerta também
-    alert(`✅ Seu atendimento foi aceito por: ${data.atendenteId}`);
+    alert(`✅ Seu atendimento foi aceito por: ${data.atendenteId}`);                                   
 }
 
 function exibirMensagemNoChat(mensagem) {
