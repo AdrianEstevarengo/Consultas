@@ -20,9 +20,7 @@
     body {
         background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
         min-height: 100vh;
-        font-family: 'Segoe UI', Arial, Verdana, sans-serif;
-        font-size: 1.15rem;
-        letter-spacing: 0.01em;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     .container {
@@ -155,8 +153,7 @@
 
 <div class="container">
     <div class="page-title fade-in">
-        <h1>AGENDA DE COMPRAS DE RONDÔNIA</h1>
-        <div style="font-size:1.5rem; font-weight:500; color:#e3f2fd; margin-top:0.5rem;">Compras Públicas de Rondônia</div>
+        <h1>AGENDA DE COMPRAS PÚBLICAS</h1>
     </div>
 
     <div class="search-section">
@@ -177,21 +174,21 @@
                 <div class="row">
                     <div class="search-group col-md-6">
                         <label class="form-label fw-bold">
-                            <i class="fas fa-calendar-alt me-2"></i>Data Inicial
-                        </label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
-                            <input type="date" id="dataInicial" name="dataInicial" class="form-control">
-                        </div>
-                    </div>
-
-                    <div class="search-group col-md-6">
-                        <label class="form-label fw-bold">
                             <i class="fas fa-calendar-check me-2"></i>Data Final
                         </label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             <input type="date" id="dataFinal" name="dataFinal" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="search-group col-md-6">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-calendar-alt me-2"></i>Data Inicial
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                            <input type="date" id="dataInicial" name="dataInicial" class="form-control">
                         </div>
                     </div>
                 </div>
@@ -457,6 +454,7 @@
                      });
                  }, 100);
              });
+
 
              // Função principal de busca
              function buscarProcessos() {
