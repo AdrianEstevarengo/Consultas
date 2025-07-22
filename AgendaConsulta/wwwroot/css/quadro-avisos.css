@@ -13,10 +13,12 @@
 .alerts-section {
     background: white;
     border-radius: 20px;
-    box-shadow: var(--card-shadow);
+  /*  box-shadow: var(--card-shadow);*/
     margin: 2rem auto;
     max-width: 1400px;
     overflow: hidden;
+    padding: 15px;
+    margin-bottom: 30px;
 }
 
 .alerts-header {
