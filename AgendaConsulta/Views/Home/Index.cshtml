@@ -223,7 +223,7 @@
             <div class="filters-section fade-in">
                 <div class="filters-cabecalho" onclick="toggleFilters()">
                     <div class="filters-title">
-                        <span>Busque a Situação do seu processo</span>
+                        <span>Filtre a Situação do Processo</span>
                     </div>
                     <i class="fas fa-chevron-down collapse-arrow" id="collapseArrow"></i>
                 </div>
@@ -559,9 +559,13 @@
                      subtitle: {
                          text: 'Distribuição temporal dos processos iniciados',
                          style: {
-                             marginBottom: '20px',
-                             fontSize: '14px',
-                             color: '#7f8c8d'
+                             fontSize: '16px',
+                             color: '#34495e',
+                             fontWeight: '600',
+                             fontFamily: 'Segoe UI, Arial, sans-serif',
+                             textAlign: 'center',
+                             marginBottom: '18px',
+                             letterSpacing: '0.5px'
                          }
                      },
                      xAxis: {
@@ -791,8 +795,13 @@
                      subtitle: {
                          text: 'Distribuição por status atual',
                          style: {
-                             fontSize: '14px',
-                             color: '#7f8c8d'
+                             fontSize: '16px',
+                             color: '#34495e',
+                             fontWeight: '600',
+                             fontFamily: 'Segoe UI, Arial, sans-serif',
+                             textAlign: 'center',
+                             marginBottom: '18px',
+                             letterSpacing: '0.5px'
                          }
                      },
                      xAxis: {
@@ -803,7 +812,12 @@
                      },
                      yAxis: {
                          title: {
-                             text: 'Quantidade de Processos'
+                             text: 'Quantidade de Processos',
+                               style: {
+                                 fontSize: '14px',
+                                 fontWeight: 'bold',
+                                 color: '#34495e'
+                             }
                          },
                          min: 0
                      },
@@ -906,8 +920,12 @@
                         text: 'Processos em andamento com data de previsão ultrapassada!',
                         style: {
                             fontSize: '16px',
-                            color: '#7f8c8d',
-                            fontFamily: 'Segoe UI, Arial, sans-serif'
+                            color: '#34495e',
+                            fontWeight: '600',
+                            fontFamily: 'Segoe UI, Arial, sans-serif',
+                            textAlign: 'center',
+                            marginBottom: '18px',
+                            letterSpacing: '0.5px'
                         }
                     },
                     xAxis: {
@@ -1008,6 +1026,9 @@
                             fontWeight: '600',
                             fontFamily: 'Segoe UI, Arial, sans-serif'
                         }
+                    },
+                    legend: {
+                        enabled: false 
                     },
                     series: [{
                         name: 'Processos',
