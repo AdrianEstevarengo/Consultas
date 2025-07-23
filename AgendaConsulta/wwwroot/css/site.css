@@ -492,11 +492,6 @@ tr.status-success {
     background-color: #d4edda;
 }
 
-.process-number {
-    font-weight: 600;
-    color: var(--primary-blue);
-}
-
 .progress-bar-container {
     width: 100%;
     background-color: var(--light-gray);
