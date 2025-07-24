@@ -223,7 +223,7 @@
             <div class="filters-section fade-in">
                 <div class="filters-cabecalho" onclick="toggleFilters()">
                     <div class="filters-title">
-                        <span>Filtre a Situação do Processo</span>
+                        <span>Filtre pela situação do processo</span>
                     </div>
                     <i class="fas fa-chevron-down collapse-arrow" id="collapseArrow"></i>
                 </div>
@@ -471,37 +471,36 @@
                  };
 
                  // Requisição AJAX para buscar dados
-                 $.post('@Url.Action("BuscarProcessos", "Atividade")', filtro)
-                     .done(function (response) {
-                         atividades = response;
+                $.post('@Url.Action("BuscarProcessos", "Atividade")', filtro)
+                    .done(function (response) {
+                        atividades = response;
 
-                         // Requisição para carregar o partial com os novos dados
-                         $.post('@Url.Action("CarregarConteudoDinamico", "Atividade")', {
-                             atividadesJson: JSON.stringify(atividades)
-                         })
-                             .done(function (html) {
-                                 $('#conteudo-dinamico').html(html);
+                        $.post('@Url.Action("CarregarConteudoDinamico", "Atividade")', {
+                            atividadesJson: JSON.stringify(atividades)
+                        })
+                        .done(function (html) {
+                            $('#conteudo-dinamico').html(html);
 
-                                 // Reinitializa os gráficos após carregar novo conteúdo
-                                 setTimeout(function () {
-                                     if (typeof window.inicializarGraficos === 'function') {
-                                         window.inicializarGraficos(atividades);
-                                     }
-                                 }, 100);
-                             })
-                             .fail(function () {
-                                 alert('Erro ao carregar o conteúdo. Tente novamente.');
-                             })
-                             .always(function () {
-                                 isLoading = false;
-                                 toggleLoading(false);
-                             });
-                     })
-                     .fail(function () {
-                         alert('Erro na busca. Tente novamente.');
-                         isLoading = false;
-                         toggleLoading(false);
-                     });
+                            setTimeout(function () {
+                                if (typeof window.inicializarGraficos === 'function') {
+                                    window.inicializarGraficos(atividades);
+                                }
+                            }, 100);
+                        })
+                        .fail(function () {
+                            alert('Erro ao carregar o conteúdo. Tente novamente.');
+                        })
+                        .always(function () {
+                            isLoading = false;
+                            toggleLoading(false);
+                        });
+                    })
+                    .fail(function () {
+                        alert('Erro na busca. Tente novamente.');
+                        isLoading = false;
+                        toggleLoading(false);
+                    });
+
              }
 
              function atualizarGraficos(atividades) {
@@ -1037,7 +1036,7 @@
                         }
                     },
                     legend: {
-                        enabled: false 
+                        enabled: false
                     },
                     series: [{
                         name: 'Processos',

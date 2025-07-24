@@ -171,19 +171,18 @@ namespace AgendaConsulta.Factories
         }
 
         public static List<ProcessoAgendaViewModel> ListEntityParaListProcessoAgendaViewModel(
-            IEnumerable<ProcessoAgenda> entities
-        )
+       IEnumerable<ProcessoAgendaViewModel> viewModels)
         {
-            var viewModels = new List<ProcessoAgendaViewModel>();
-
-            foreach (var entity in entities)
+            foreach (var viewModel in viewModels)
             {
-                var viewModel = EntityParaProcessoAgendaViewModel(entity);
-                viewModels.Add(viewModel);
+                viewModel.Progresso = ProgressoCalculoHelper
+                    .ProgressoCalculo(viewModel.UltimoEvento?.TipoEvento.Titulo)
+                    .ToString();
             }
 
-            return viewModels;
+            return viewModels.ToList();
         }
+
 
         public static List<AtividadeViewModel> ListEntityParaListAtividadeViewModel(
             IEnumerable<Atividade> entities
@@ -292,7 +291,6 @@ namespace AgendaConsulta.Factories
 
             };
         }
-
         public static List<ProcessoAgendaViewModel> ListEntityParaListProcessoAgendaViewModel(
             IEnumerable<Atividade> entities
         )

@@ -108,25 +108,29 @@ public class AtividadeController : Controller
     }
 
     [HttpPost]
-    public async Task<List<Atividade>> BuscarProcessos(ConsultaDto consulta)
+    public async Task<IActionResult> BuscarProcessos(ConsultaDto consulta)
     {
         try
         {
             if (!consulta.ValidarDatas())
             {
-                return new List<Atividade>();
+                return Json(new List<ProcessoAgendaViewModel>());
             }
 
             var orgao = User.FindFirst("Orgao")?.Value;
             var atividades = await _atividadeRepository.BuscarAtividadesPorTermo(consulta, orgao!);
 
-            return atividades.ToList();
+            // Aplica transformação para ViewModel, onde o Progresso é calculado
+            var viewModels = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(atividades);
+
+            return Json(viewModels);
         }
         catch
         {
-            throw;
+            return Json(new List<ProcessoAgendaViewModel>());
         }
     }
+
 
     public async Task<IActionResult> IndexAsync()
     {
@@ -154,9 +158,8 @@ public class AtividadeController : Controller
     {
         try
         {
-            var atividades = JsonConvert.DeserializeObject<List<ProcessoAgenda>>(
-                atividadesJson ?? "[]"
-            );
+            var atividades = JsonConvert.DeserializeObject<List<ProcessoAgendaViewModel>>(atividadesJson ?? "[]");
+
             var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(
                 atividades
             );

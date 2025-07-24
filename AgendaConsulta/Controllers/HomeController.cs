@@ -34,9 +34,7 @@ public class HomeController : Controller
 
         var processosAgenda = await _atividadeRepository.GetAtividadeByUGAsync(orgao!);
 
-        var viewModels = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(
-            processosAgenda
-        );
+        var viewModels = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(processosAgenda);
 
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
