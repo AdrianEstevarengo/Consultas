@@ -4,31 +4,31 @@ namespace Domain.Enums
 {
     public enum SituacaoAtividadeEnum
     {
-        [Display(Name = "Andamento")]
+        [Display(Name = "Em andamento")]
         Andamento,
 
-        [Display(Name = "Deserto")]
+        [Display(Name = "Nenhuma proposta recebida")]
         Deserto,
 
-        [Display(Name = "Êxito")]
+        [Display(Name = "Finalizado com sucesso")]
         Exito,
 
-        [Display(Name = "Finalizado parcial")]
+        [Display(Name = "Parcialmente finalizado")]
         Finalizado_parcial,
 
-        [Display(Name = "Fracassado")]
+        [Display(Name = "Nenhuma proposta válida")]
         Fracassado,
 
-        [Display(Name = "Retorno de fase")]
+        [Display(Name = "Etapa anterior reaberta")]
         Retorno_de_fase,
 
-        [Display(Name = "Revogado")]
+        [Display(Name = "Cancelado oficialmente")]
         Revogado,
 
-        [Display(Name = "Suspenso")]
+        [Display(Name = "Temporariamente suspenso")]
         Suspenso,
 
         [Display(Name = "Termo de Encerramento")]
         Termo_de_Encerramento,
     }
-}
+}                                   
