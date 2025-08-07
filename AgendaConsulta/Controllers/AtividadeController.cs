@@ -17,7 +17,7 @@ public class AtividadeController : Controller
 
     public AtividadeController(
         IAtividadeRepository atividadeRepository,
-        IUnidadeGestoraRepository unidadeGestoraRepository
+        IUnidadeGestoraRepository unidadeGestoraRepository         
     )
     {
         _atividadeRepository = atividadeRepository;
@@ -47,10 +47,7 @@ public class AtividadeController : Controller
             }
 
             // Verificar se o NumeroProcesso j� existe
-            var existeAtividade = await _atividadeRepository.GetByNumeroProcessoAsync(
-                viewModel.NumeroProcesso!,
-                orgao!
-            );
+            var existeAtividade = await _atividadeRepository.GetByNumeroProcessoAsync(viewModel.NumeroProcesso!, orgao!);
 
             bool deveAtualizar = false;
 
@@ -67,10 +64,8 @@ public class AtividadeController : Controller
                 // Valida se pertence à mesma unidade gestora
                 if (existeAtividade.UnidadeGestoraId != viewModel.UnidadeGestoraId)
                 {
-                    ModelState.AddModelError(
-                        "NumeroProcesso",
-                        "Número de Processo já cadastrado para outra unidade gestora."
-                    );
+                    ModelState.AddModelError(    "NumeroProcesso", "Número de Processo já cadastrado para outra unidade gestora.");
+                   
                     ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
                     return View(viewModel);
                 }
@@ -119,7 +114,6 @@ public class AtividadeController : Controller
 
             var orgao = User.FindFirst("Orgao")?.Value;
             var atividades = await _atividadeRepository.BuscarAtividadesPorTermo(consulta, orgao!);
-
             // Aplica transformação para ViewModel, onde o Progresso é calculado
             var viewModels = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(atividades);
 
@@ -131,21 +125,15 @@ public class AtividadeController : Controller
         }
     }
 
-
     public async Task<IActionResult> IndexAsync()
     {
         var orgao = User.FindFirst("Orgao")?.Value;
         var atividades = await _atividadeRepository.GetAtividadeByUGAsync(orgao!);
-
-        var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(
-            atividades
-        );
+        var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel( atividades);  
+        
         var unidadesGestoras = await _unidadeGestoraRepository.GetAllUnidadeGestorasAsync();
 
-        var settings = new JsonSerializerSettings
-        {
-            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
-        };
+        var settings = new JsonSerializerSettings{ReferenceLoopHandling = ReferenceLoopHandling.Ignore};           
 
         ViewBag.UnidadesGestoras = new SelectList(unidadesGestoras, "Id", "Sigla");
         ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
@@ -159,16 +147,10 @@ public class AtividadeController : Controller
         try
         {
             var atividades = JsonConvert.DeserializeObject<List<ProcessoAgendaViewModel>>(atividadesJson ?? "[]");
-
-            var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(
-                atividades
-            );
-
-            var settings = new JsonSerializerSettings
-            {
-                ReferenceLoopHandling = ReferenceLoopHandling.Ignore
-            };
-
+            var atividadeViewModel = AtividadeFactory.ListEntityParaListProcessoAgendaViewModel(atividades);
+           
+            var settings = new JsonSerializerSettings { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
+           
             ViewBag.AtividadesJson = JsonConvert.SerializeObject(atividades, settings);
             return PartialView("_ConteudoDinamico", atividadeViewModel);
         }
