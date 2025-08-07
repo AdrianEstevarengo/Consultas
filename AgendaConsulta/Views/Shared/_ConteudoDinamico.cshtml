@@ -13,7 +13,6 @@
             <div id="graficoAtrasosRosquinha" style="height: 400px;"></div>
         </div>
     </div>
-
     <div class="chart-box">
         <div class="status-chart">
             <div id="situacaoChart"></div>
@@ -63,6 +62,7 @@
                     @foreach (var atividade in Model)
                     {
                         var progresso = int.TryParse(atividade.Progresso, out var p) ? p : 0;
+                        var graus = progresso * 3.6; // 100% = 360deg
                         var status = atividade.Situacao?.ToLower() ?? "";
                         string statusClass = status switch
                         {
@@ -85,10 +85,9 @@
                                         <span style="font-size:0.97rem; font-weight:500; color:white;">Progresso do Processo</span>
                                         <span title="Indica o percentual de conclusão deste processo." style="cursor:help; color:#1976d2; font-size:1.1em;">&#9432;</span>
                                     </div>
-                                    <div class="progress-bar">
-                                        <div class="progress-fill" style="width: @(progresso)%"></div>
+                                    <div class="progress-circle" style="background: conic-gradient(#4caf50 0deg, #4caf50 @(graus)deg, #e0e0e0 @(graus)deg);">
+                                        <span class="progress-text">@($"{progresso}%")</span>
                                     </div>
-                                    <span class="progress-text">@progresso%</span>
                                 </div>
                             </div>
                             <div class="process-content">
