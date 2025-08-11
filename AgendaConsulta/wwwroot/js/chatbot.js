@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         try {
             await connection.start();
             console.log("Conectado ao SignalR");
-
+            debugger
             if (sessaoId) {
                 await connection.invoke("EntrarSessao", sessaoId);
             }
@@ -88,11 +88,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         fetch('/ChatBot/GetResponse?message=' + encodeURIComponent(message))
             .then(res => res.text())
             .then(data => {
-                // A resposta do bot já vem em HTML
+                // Insere a resposta do bot
                 const botMsg = document.createElement('div');
                 botMsg.innerHTML = data;
                 chatMessages.appendChild(botMsg);
                 chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // NOVO: Atualiza o sessaoId se existir no HTML retornado
+                const waitingDiv = botMsg.querySelector('.chat-waiting');
+                if (waitingDiv && waitingDiv.dataset.sessao) {
+                    document.getElementById('sessaoId').value = waitingDiv.dataset.sessao;
+                    sessaoId = waitingDiv.dataset.sessao;
+                    // Se já estiver conectado ao SignalR, entre no grupo da sessão
+                    if (connection && connection.state === 'Connected') {
+                        connection.invoke('EntrarSessao', sessaoId);
+                    }
+                }
             })
             .catch(err => {
                 exibirMensagem('Bot', 'Erro ao conectar com o servidor.');

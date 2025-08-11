@@ -92,11 +92,8 @@ namespace AgendaConsulta.Controllers
                 // Criar sessão de atendimento
                 var sessaoId = await CriarSessaoAtendimento(ug, message);
 
-                return BotMessage("Entendi que você precisa falar com um atendente. " +
-                                 "Você foi colocado na fila de atendimento. " +
-                                 "Em breve um atendente entrará em contato.") +
-                       $"<div class='chat-waiting' data-sessao='{sessaoId}'>" +
-                       "<div class='waiting-animation'>Aguardando atendente...</div></div>";
+                return BotMessage("Entendi que você precisa falar com um atendente...") +
+                       $"<div class='chat-waiting' data-sessao='{sessaoId}'>...</div>";
             }
 
             // Saudações
@@ -247,4 +244,5 @@ namespace AgendaConsulta.Controllers
 
     }
 }
+
 
