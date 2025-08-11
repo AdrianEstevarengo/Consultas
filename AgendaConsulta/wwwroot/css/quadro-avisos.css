@@ -13,10 +13,12 @@
 .alerts-section {
     background: white;
     border-radius: 20px;
-    box-shadow: var(--card-shadow);
+  /*  box-shadow: var(--card-shadow);*/
     margin: 2rem auto;
     max-width: 1400px;
     overflow: hidden;
+    padding: 15px;
+    margin-bottom: 30px;
 }
 
 .alerts-header {
@@ -127,10 +129,18 @@
     border: 1px solid #f44336;
 }
 
+.process-number-card {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: black;
+    margin-bottom: 0.5rem;
+    word-break: break-all;
+}
+
 .process-number {
     font-size: 1.1rem;
     font-weight: 700;
-    color: var(--primary-blue);
+    color: white;
     margin-bottom: 0.5rem;
     word-break: break-all;
 }
@@ -199,6 +209,20 @@
         margin-bottom: 1rem;
         opacity: 0.5;
     }
+
+.progress-bar {
+    flex: 1;
+    height: 18px; /* Aumentado para facilitar visualização */
+    background: #e9ecef;
+    border-radius: 4px;
+    margin: 0 15px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
 
 /* Animações */
 @keyframes pulse {

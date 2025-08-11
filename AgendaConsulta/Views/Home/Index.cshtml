@@ -17,12 +17,6 @@
         --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     }
 
-    body {
-        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-        min-height: 100vh;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
     .container {
         max-width: 1400px;
     }
@@ -153,7 +147,8 @@
 
 <div class="container">
     <div class="page-title fade-in">
-        <h1>AGENDA DE COMPRAS PÚBLICAS</h1>
+        <h1>COMPRAS PÚBLICAS DE RONDÔNIA</h1>
+        @* <div style="font-size:1.5rem; font-weight:500; color:#e3f2fd; margin-top:0.5rem;">Compras Públicas de Rondônia</div> *@
     </div>
 
     <div class="search-section">
@@ -174,21 +169,21 @@
                 <div class="row">
                     <div class="search-group col-md-6">
                         <label class="form-label fw-bold">
-                            <i class="fas fa-calendar-check me-2"></i>Data Final
-                        </label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
-                            <input type="date" id="dataFinal" name="dataFinal" class="form-control">
-                        </div>
-                    </div>
-
-                    <div class="search-group col-md-6">
-                        <label class="form-label fw-bold">
                             <i class="fas fa-calendar-alt me-2"></i>Data Inicial
                         </label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             <input type="date" id="dataInicial" name="dataInicial" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="search-group col-md-6">
+                        <label class="form-label fw-bold">
+                            <i class="fas fa-calendar-check me-2"></i>Data Final
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                            <input type="date" id="dataFinal" name="dataFinal" class="form-control">
                         </div>
                     </div>
                 </div>
@@ -228,7 +223,7 @@
             <div class="filters-section fade-in">
                 <div class="filters-cabecalho" onclick="toggleFilters()">
                     <div class="filters-title">
-                        <span>Busque a Situação do seu processo</span>
+                        <span>Filtre pela situação do processo</span>
                     </div>
                     <i class="fas fa-chevron-down collapse-arrow" id="collapseArrow"></i>
                 </div>
@@ -252,7 +247,7 @@
                         <input type="checkbox" id="Exito" name="Exito">
                         <label for="Exito">
                             <i class="fas fa-check-circle"></i>
-                            <span>Concluídos</span>
+                            <span>Finalizado com sucesso</span>
                         </label>
                     </div>
 
@@ -260,7 +255,7 @@
                         <input type="checkbox" id="Deserto" name="Deserto">
                         <label for="Deserto">
                             <i class="fas fa-exclamation-triangle"></i>
-                            <span>Deserto</span>
+                            <span>Nenhuma proposta recebida</span>
                         </label>
                     </div>
 
@@ -268,7 +263,7 @@
                         <input type="checkbox" id="Revogado" name="Revogado">
                         <label for="Revogado">
                             <i class="fas fa-pause-circle"></i>
-                            <span>Revogado</span>
+                            <span>Cancelado oficialmente</span>
                         </label>
                     </div>
                     <div class="filter-checkbox">
@@ -455,7 +450,6 @@
                  }, 100);
              });
 
-
              // Função principal de busca
              function buscarProcessos() {
                  if (isLoading) return; // Evita múltiplas requisições simultâneas
@@ -477,37 +471,36 @@
                  };
 
                  // Requisição AJAX para buscar dados
-                 $.post('@Url.Action("BuscarProcessos", "Atividade")', filtro)
-                     .done(function (response) {
-                         atividades = response;
+                $.post('@Url.Action("BuscarProcessos", "Atividade")', filtro)
+                    .done(function (response) {
+                        atividades = response;
 
-                         // Requisição para carregar o partial com os novos dados
-                         $.post('@Url.Action("CarregarConteudoDinamico", "Atividade")', {
-                             atividadesJson: JSON.stringify(atividades)
-                         })
-                             .done(function (html) {
-                                 $('#conteudo-dinamico').html(html);
+                        $.post('@Url.Action("CarregarConteudoDinamico", "Atividade")', {
+                            atividadesJson: JSON.stringify(atividades)
+                        })
+                        .done(function (html) {
+                            $('#conteudo-dinamico').html(html);
 
-                                 // Reinitializa os gráficos após carregar novo conteúdo
-                                 setTimeout(function () {
-                                     if (typeof window.inicializarGraficos === 'function') {
-                                         window.inicializarGraficos(atividades);
-                                     }
-                                 }, 100);
-                             })
-                             .fail(function () {
-                                 alert('Erro ao carregar o conteúdo. Tente novamente.');
-                             })
-                             .always(function () {
-                                 isLoading = false;
-                                 toggleLoading(false);
-                             });
-                     })
-                     .fail(function () {
-                         alert('Erro na busca. Tente novamente.');
-                         isLoading = false;
-                         toggleLoading(false);
-                     });
+                            setTimeout(function () {
+                                if (typeof window.inicializarGraficos === 'function') {
+                                    window.inicializarGraficos(atividades);
+                                }
+                            }, 100);
+                        })
+                        .fail(function () {
+                            alert('Erro ao carregar o conteúdo. Tente novamente.');
+                        })
+                        .always(function () {
+                            isLoading = false;
+                            toggleLoading(false);
+                        });
+                    })
+                    .fail(function () {
+                        alert('Erro na busca. Tente novamente.');
+                        isLoading = false;
+                        toggleLoading(false);
+                    });
+
              }
 
              function atualizarGraficos(atividades) {
@@ -565,9 +558,13 @@
                      subtitle: {
                          text: 'Distribuição temporal dos processos iniciados',
                          style: {
-                             marginBottom: '20px',
-                             fontSize: '14px',
-                             color: '#7f8c8d'
+                             fontSize: '16px',
+                             color: '#34495e',
+                             fontWeight: '600',
+                             fontFamily: 'Segoe UI, Arial, sans-serif',
+                             textAlign: 'center',
+                             marginBottom: '18px',
+                             letterSpacing: '0.5px'
                          }
                      },
                      xAxis: {
@@ -595,26 +592,26 @@
                          tickColor: '#bdc3c7',
                          tickLength: 0
                      },
-                     yAxis: {
-                         title: {
-                             text: 'Quantidade de Processos',
-                             style: {
-                                 fontSize: '14px',
-                                 fontWeight: 'bold',
-                                 color: '#34495e'
-                             }
-                         },
-                         labels: {
-                             style: {
-                                 fontSize: '12px',
-                                 color: '#34495e'
-                             }
-                         },
-                         gridLineColor: '#ecf0f1',
-                         gridLineDashStyle: 'Dot',
-                         min: 0,
-                         allowDecimals: false
-                     },
+                       yAxis: {
+                            title: {
+                                text: 'Quantidade de Processos',
+                                style: {
+                                    fontSize: '16px',
+                                    color: '#34495e',
+                                    fontWeight: 'bold',
+                                    fontFamily: 'Segoe UI, Arial, sans-serif'
+                                }
+                            },
+                            labels: {
+                                style: {
+                                    fontSize: '15px',
+                                    color: '#34495e',
+                                    fontWeight: '600',
+                                    fontFamily: 'Segoe UI, Arial, sans-serif'
+                                }
+                            },
+                            min: 0
+                        },
                      tooltip: {
                          backgroundColor: 'rgba(50, 50, 50, 0.95)',
                          borderRadius: 10,
@@ -777,69 +774,83 @@
                      }
                  });
 
+                const coresSituacoes = {
+                    'Em andamento': '#3498db',
+                    'Finalizado com sucesso': '#27ae60',
+                    'Nenhuma proposta recebida': '#95a5a6',
+                    'Nenhuma proposta válida': '#e74c3c',
+                    'Cancelado oficialmente': '#8e44ad',
+                    'Temporariamente suspenso': '#f1c40f',
+                    'Etapa anterior reaberta': '#e67e22',
+                    'Parcialmente finalizado': '#f39c12',
+                    'Termo de Encerramento': '#16a085'
+                };
+
 
                  // Gráfico de Situação dos Processos
                  Highcharts.chart('situacaoChart', {
-                     chart: {
-                         type: 'bar',
-                         backgroundColor: 'transparent',
-                         borderRadius: 8,
-                         height: '400px'
-                     },
-                     title: {
-                         text: '📊 Situação dos Processos',
-                         style: {
-                             fontSize: '18px',
-                             fontWeight: 'bold',
-                             color: '#2c3e50'
-                         }
-                     },
-                     subtitle: {
-                         text: 'Distribuição por status atual',
-                         style: {
-                             fontSize: '14px',
-                             color: '#7f8c8d'
-                         }
-                     },
-                     xAxis: {
-                         categories: Object.keys(situacaoData),
-                         title: {
-                             text: null
-                         }
-                     },
-                     yAxis: {
-                         title: {
-                             text: 'Quantidade de Processos'
-                         },
-                         min: 0
-                     },
-                     tooltip: {
-                         formatter: function () {
-                             var total = Object.values(situacaoData).reduce((a, b) => a + b, 0);
-                             var percentage = total > 0 ? ((this.y / total) * 100).toFixed(1) : '0';
-                             return '<b>' + this.category + '</b><br/>' +
-                                 'Quantidade: <b>' + this.y + '</b><br/>' +
-                                 'Percentual: <b>' + percentage + '%</b>';
-                         }
-                     },
-                     plotOptions: {
-                         bar: {
-                             dataLabels: {
-                                 enabled: true,
-                                 formatter: function () {
-                                     var total = Object.values(situacaoData).reduce((a, b) => a + b, 0);
-                                     var percentage = total > 0 ? ((this.y / total) * 100).toFixed(1) : '0';
-                                     return this.y + ' (' + percentage + '%)';
-                                 }
-                             },
-                             colorByPoint: true
-                         }
-                     },
-                     series: [{
-                         name: 'Processos',
-                         data: Object.values(situacaoData),
-                         showInLegend: false
-                     }]
+                        chart: {
+                            type: 'bar',
+                            backgroundColor: 'transparent',
+                            borderRadius: 8,
+                            height: '400px'
+                        },
+                        title: {
+                            text: '📊 Situação dos Processos',
+                            style: {
+                                fontSize: '18px',
+                                fontWeight: 'bold',
+                                color: '#2c3e50'
+                            }
+                        },
+                        subtitle: {
+                            text: 'Distribuição por status atual',
+                            style: {
+                                fontSize: '16px',
+                                color: '#34495e',
+                                fontWeight: '600'
+                            }
+                        },
+                        xAxis: {
+                            categories: Object.keys(situacaoData),
+                            title: {
+                                text: null
+                            }
+                        },
+                        yAxis: {
+                            title: {
+                                text: 'Quantidade de Processos'
+                            },
+                            min: 0
+                        },
+                        tooltip: {
+                            formatter: function () {
+                                const total = Object.values(situacaoData).reduce((a, b) => a + b, 0);
+                                const percent = total > 0 ? ((this.y / total) * 100).toFixed(1) : '0';
+                                return `<b>${this.key}</b><br/>Quantidade: <b>${this.y}</b><br/>Percentual: <b>${percent}%</b>`;
+                            }
+                        },
+                        plotOptions: {
+                            bar: {
+                                dataLabels: {
+                                    enabled: true,
+                                    formatter: function () {
+                                        const total = Object.values(situacaoData).reduce((a, b) => a + b, 0);
+                                        const percent = total > 0 ? ((this.y / total) * 100).toFixed(1) : '0';
+                                        return `${this.y} (${percent}%)`;
+                                    }
+                                }
+                            }
+                        },
+                        series: [{
+                            name: 'Processos',
+                            data: Object.entries(situacaoData).map(([situacao, qtd]) => ({
+                                name: situacao,
+                                y: qtd,
+                                color: coresSituacoes[situacao] || '#bdc3c7'
+                            })),
+                            showInLegend: false
+                        }]
                  });
 
                 const hoje = new Date();
@@ -912,8 +923,12 @@
                         text: 'Processos em andamento com data de previsão ultrapassada!',
                         style: {
                             fontSize: '16px',
-                            color: '#7f8c8d',
-                            fontFamily: 'Segoe UI, Arial, sans-serif'
+                            color: '#34495e',
+                            fontWeight: '600',
+                            fontFamily: 'Segoe UI, Arial, sans-serif',
+                            textAlign: 'center',
+                            marginBottom: '18px',
+                            letterSpacing: '0.5px'
                         }
                     },
                     xAxis: {
@@ -1014,6 +1029,9 @@
                             fontWeight: '600',
                             fontFamily: 'Segoe UI, Arial, sans-serif'
                         }
+                    },
+                    legend: {
+                        enabled: false
                     },
                     series: [{
                         name: 'Processos',

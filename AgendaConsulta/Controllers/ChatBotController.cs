@@ -42,7 +42,7 @@ namespace AgendaConsulta.Controllers
                         <button onclick='sendBotMessage(""andamento de processo"")'>Andamento de Processo</button>
                         <button onclick='sendBotMessage(""outra"")'>Outra</button>
                     </div>";
-                
+
                 return messageHtml + buttonsHtml;
             }
 
@@ -64,7 +64,7 @@ namespace AgendaConsulta.Controllers
             {
                 return GetMenuInicial();
             }
-            if (message == "não" || message == "nao"|| message == "n")
+            if (message == "não" || message == "nao" || message == "n")
             {
                 return BotMessage("Tudo bem! Obrigado por conversar comigo. Estarei por aqui se precisar de mais alguma coisa.");
             }
@@ -125,7 +125,7 @@ namespace AgendaConsulta.Controllers
                         e foi concluído em <strong>{atividadeViewModel.UltimoEvento?.DataFinal:dd/MM/yyyy}</strong>.
                         </div>";
 
-                        
+
                         return BotMessage(andamentoHtml) + BotMessage("Deseja saber algo mais? Responda com <strong>sim</strong> para continuar.");
                     }
                     else // padrão ou intenção "detalhe"
@@ -157,24 +157,24 @@ namespace AgendaConsulta.Controllers
         private string BotMessage(string text)
         {
             return $@"
-        <div class='chat-message bot-message'>
-            <strong>
-                <img src='/images/Dog.png'
-                     style='width:30px; height:30px; padding-bottom:5px; border-radius:4px; object-fit:contain;' />
-            </strong>
-            <p>{text}</p>
-        </div>";
+            <div class='chat-message bot-message'>
+                <strong>
+                    <img src='/images/Dog.png'
+                            style='width:30px; height:30px; padding-bottom:5px; border-radius:4px; object-fit:contain;' />
+                </strong>
+                <p>{text}</p>
+            </div>";
         }
 
         private string GetMenuInicial()
         {
             var messageHtml = BotMessage("Olá! Eu sou o Supel Dog, assistente virtual da Superintendência de Compras e Licitações de Rondônia. Em que posso ajudar?");
             var buttonsHtml = @"
-        <div class='chat-options'>
-            <button onclick='sendBotMessage(""detalhe de processo"")'>Detalhe de Processo</button>
-            <button onclick='sendBotMessage(""andamento de processo"")'>Andamento de Processo</button>
-            <button onclick='sendBotMessage(""outra"")'>Outra</button>
-        </div>";
+            <div class='chat-options'>
+                <button onclick='sendBotMessage(""detalhe de processo"")'>Detalhe de Processo</button>
+                <button onclick='sendBotMessage(""andamento de processo"")'>Andamento de Processo</button>
+                <button onclick='sendBotMessage(""outra"")'>Outra</button>
+            </div>";
             return messageHtml + buttonsHtml;
         }
 
