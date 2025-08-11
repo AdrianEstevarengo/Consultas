@@ -1,14 +1,5 @@
-﻿using AgendaConsulta.Factories;
-using AgendaConsulta.Services;
-using Domain.DTOs;
-using Domain.Entities;
-using Domain.Enums;
 using Infra.Data.Context;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.SignalR;
-using Microsoft.EntityFrameworkCore;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace AgendaConsulta.Controllers
 {

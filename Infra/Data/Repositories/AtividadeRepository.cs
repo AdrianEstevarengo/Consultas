@@ -24,6 +24,9 @@ namespace Infra.Data.Repositories
         {
             IQueryable<Atividade> query = _aionContext
                 .Atividades.AsNoTracking()
+                .Include(a => a.UnidadeGestora)
+                .Include(a => a.Eventos)
+                .ThenInclude(e => e.TipoEvento)
                 .Where(a => a.EhPreCadastro);
 
             // Filtro por Unidade Gestora (UG)
