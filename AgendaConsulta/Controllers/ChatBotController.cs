@@ -35,13 +35,12 @@ namespace AgendaConsulta.Controllers
             return Content(response);
         }
 
-        [HttpGet]
         private async Task<Guid> CriarSessaoAtendimento(string ug, string motivo)
         {
             var sessaoChat = new SessaoChat
             {
                 Id = Guid.NewGuid(),
-                UsuarioId = User.Identity.Name, // ou CPF do usuário
+                UsuarioId = User.Identity.Name,
                 Status = StatusSessao.Fila,
                 DataCriacao = DateTime.Now,
                 MotivoSolicitacao = motivo
@@ -57,35 +56,29 @@ namespace AgendaConsulta.Controllers
                 Status = StatusFila.Aguardando
             };
 
-            // Salvar no banco
             await _AgendaRepository.SessoesChat.AddAsync(sessaoChat);
             await _AgendaRepository.FilaAtendimento.AddAsync(filaItem);
             await _AgendaRepository.SaveChangesAsync();
 
-            // Notificar atendentes via SignalR
+            // ✅ Notifica todos os atendentes que há novo cliente na fila
             await _hubContext.Clients.Group("Atendentes")
-                .SendAsync("NovasolicitacaoAtendimento", filaItem);
+                .SendAsync("NovaSolicitacaoAtendimento", filaItem);
 
+            // ✅ Adiciona o usuário no grupo da sessão
+            var connectionId = HttpContext.Connection.Id; 
+            await _hubContext.Groups.AddToGroupAsync(connectionId, $"Sessao_{sessaoChat.Id}");
 
-            // 1. Notificar pelo User ID (método original)
-            await _hubContext.Clients.User(filaItem.SessaoChat.UsuarioId)
-                .SendAsync("AtendimentoIniciado", filaItem);
-
-            // 2. Notificar pelo grupo do usuário
-            await _hubContext.Clients.Group($"User_{filaItem.SessaoChat.UsuarioId}")
-                .SendAsync("AtendimentoIniciado", filaItem);
-
-            // 3. Notificar pela sessão específica
-            await _hubContext.Clients.Group($"Sessao_{filaItem.SessaoChat.Id}")
-                .SendAsync("AtendimentoIniciado", filaItem);
-
-            // Adicionar o usuário ao grupo de atendentes
-            await _hubContext.Groups.AddToGroupAsync(User.Identity.Name, "Atendentes");
-
-
+            // ✅ Notifica o próprio usuário que entrou na fila
+            await _hubContext.Clients.Group($"Sessao_{sessaoChat.Id}")
+                .SendAsync("EntrouNaFila", new
+                {
+                    sessaoId = sessaoChat.Id,
+                    mensagem = "Você entrou na fila de atendimento."
+                });
 
             return sessaoChat.Id;
         }
+
 
         private async Task<string> GenerateResponse(string message, string ug)
         {

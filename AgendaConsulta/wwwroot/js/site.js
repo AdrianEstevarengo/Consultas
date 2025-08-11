@@ -8,14 +8,4 @@ $(document).ready(function () {
     $('.mascara-processo').inputmask({
         mask: "9999.999999/9999-99[[-C9]]"
     });
-
-    const connection = new signalR.HubConnectionBuilder()
-        .withUrl("/atendimentoHub")
-        .build();
-
-    connection.start().then(function () {
-        connection.invoke("JoinAtendentesGroup");
-    }).catch(function (err) {
-        console.error(err.toString());
-    });
 });

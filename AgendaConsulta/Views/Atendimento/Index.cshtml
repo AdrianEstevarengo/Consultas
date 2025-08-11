@@ -587,8 +587,7 @@
     <script>
          let conversations = {};
 
-          async function aceitarAtendimento(filaId) {
-              debugger
+          async function aceitarAtendimento(filaId) {    
              if (!filaId) return console.error('filaId não encontrado');
 
              try {
@@ -611,8 +610,7 @@
              }
          }
         // Função para selecionar conversa
-        async function selectConversation(filaId) {
-            debugger
+        async function selectConversation(filaId) {         
             const conversation = conversations[filaId];
             if (!conversation) return;
 
@@ -667,7 +665,7 @@
          }
 
          async function loadConversations() {
-             debugger
+           
              try {
                  const response = await fetch('/Atendimento/ObterFilaAtendimento');
                  if (!response.ok) throw new Error('Erro ao carregar conversas');

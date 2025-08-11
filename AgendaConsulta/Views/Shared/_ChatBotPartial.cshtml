@@ -18,9 +18,9 @@
         </div>
     </div>
 </div>
+<input type="hidden" id="sessaoId" value="" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
 <script src="~/js/chatbot.js"></script>
-
 <script>
 
     function sendBotMessage(message) {
@@ -65,6 +65,13 @@
         // Estado inicial
         chatContainer.style.display = 'none';
         chatToggle.style.display = 'block';
+    });
+
+    // Atualiza o campo sessaoId quando o usuário entra na fila
+    document.addEventListener('EntrouNaFila', function(e) {
+        if (e.detail && e.detail.sessaoId) {
+            document.getElementById('sessaoId').value = e.detail.sessaoId;
+        }
     });
 </script>
 

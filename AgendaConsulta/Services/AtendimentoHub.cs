@@ -1,88 +1,78 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
-using System.Security.Claims;
 
 namespace AgendaConsulta.Services
 {
     [Authorize]
     public class AtendimentoHub : Hub
     {
-        public async Task JoinAtendentesGroup()
+        /// <summary>
+        /// Adiciona atendente ao grupo global de atendentes
+        /// </summary>
+        public async Task EntrarGrupoAtendentes()
         {
+            var userId = Context.User.Identity?.Name;
             var perfil = Context.User.FindFirst("Perfil")?.Value;
-            var userId = Context.User.Identity.Name;
 
             if (perfil == "Atendente")
             {
                 await Groups.AddToGroupAsync(Context.ConnectionId, "Atendentes");
-                Console.WriteLine($"🎯 Atendente {userId} conectado ao grupo Atendentes");
-            }
-            else if (perfil == "Usuario")
-            {
-                // Adicionar usuário ao seu próprio grupo para receber notificações
-                await Groups.AddToGroupAsync(Context.ConnectionId, $"User_{userId}");
-                Console.WriteLine($"👤 Usuário {userId} conectado ao grupo User_{userId}");
+                Console.WriteLine($"🎯 Atendente {userId} conectado ao grupo 'Atendentes'");
             }
         }
 
-        public async Task JoinUserSession(string sessaoId)
+        /// <summary>
+        /// Entra no grupo de uma sessão específica
+        /// </summary>
+        public async Task EntrarSessao(string sessaoId)
         {
-            var userId = Context.User.Identity.Name;
             await Groups.AddToGroupAsync(Context.ConnectionId, $"Sessao_{sessaoId}");
-            Console.WriteLine($"📋 Usuário {userId} conectado à sessão: {sessaoId}");
+            Console.WriteLine($"📋 Conexão {Context.ConnectionId} entrou na sessão {sessaoId}");
         }
 
-        public async Task LeaveUserSession(string sessaoId)
+        /// <summary>
+        /// Sai do grupo de uma sessão específica
+        /// </summary>
+        public async Task SairSessao(string sessaoId)
         {
-            var userId = Context.User.Identity.Name;
             await Groups.RemoveFromGroupAsync(Context.ConnectionId, $"Sessao_{sessaoId}");
-            Console.WriteLine($"📋 Usuário {userId} saiu da sessão: {sessaoId}");
+            Console.WriteLine($"📋 Conexão {Context.ConnectionId} saiu da sessão {sessaoId}");
         }
 
-        // Método para testar conectividade
-        public async Task TestConnection()
+        /// <summary>
+        /// Teste de conectividade
+        /// </summary>
+        public async Task TestarConexao()
         {
-            var userId = Context.User.Identity.Name;
-            var perfil = Context.User.FindFirst("Perfil")?.Value;
-
             await Clients.Caller.SendAsync("TestResponse", new
             {
-                userId = userId,
-                perfil = perfil,
+                userId = Context.User.Identity?.Name,
+                perfil = Context.User.FindFirst("Perfil")?.Value,
                 connectionId = Context.ConnectionId,
                 timestamp = DateTime.Now,
-                message = "Teste de conexão bem-sucedido"
+                message = "Conexão SignalR OK"
             });
-
-            Console.WriteLine($"🧪 Teste de conexão solicitado por: {userId} ({perfil})");
         }
 
         public override async Task OnConnectedAsync()
         {
-            var userId = Context.User.Identity.Name;
+            var userId = Context.User.Identity?.Name;
             var perfil = Context.User.FindFirst("Perfil")?.Value;
-            var connectionId = Context.ConnectionId;
 
-            Console.WriteLine($"🔗 Usuário conectado: {userId}, Perfil: {perfil}, ConnectionId: {connectionId}");
+            Console.WriteLine($"🔗 Usuário conectado: {userId}, Perfil: {perfil}, ConnectionId: {Context.ConnectionId}");
 
-            // Automaticamente adicionar aos grupos baseado no perfil
+            // Adiciona ao grupo de atendentes automaticamente
             if (perfil == "Atendente")
             {
-                await Groups.AddToGroupAsync(connectionId, "Atendentes");
-                Console.WriteLine($"🎯 Atendente {userId} automaticamente adicionado ao grupo Atendentes");
-            }
-            else if (perfil == "Usuario")
-            {
-                await Groups.AddToGroupAsync(connectionId, $"User_{userId}");
-                Console.WriteLine($"👤 Usuário {userId} automaticamente adicionado ao grupo User_{userId}");
+                await Groups.AddToGroupAsync(Context.ConnectionId, "Atendentes");
+                Console.WriteLine($"🎯 Atendente {userId} adicionado automaticamente ao grupo 'Atendentes'");
             }
 
-            // Enviar confirmação de conexão
             await Clients.Caller.SendAsync("ConexaoEstabelecida", new
             {
-                userId = userId,
-                perfil = perfil,
-                connectionId = connectionId,
+                userId,
+                perfil,
+                connectionId = Context.ConnectionId,
                 timestamp = DateTime.Now,
                 message = "Conexão estabelecida com sucesso"
             });
@@ -90,12 +80,12 @@ namespace AgendaConsulta.Services
             await base.OnConnectedAsync();
         }
 
-        public override async Task OnDisconnectedAsync(Exception exception)
+        public override async Task OnDisconnectedAsync(Exception? exception)
         {
-            var userId = Context.User.Identity.Name;
+            var userId = Context.User.Identity?.Name;
             var perfil = Context.User.FindFirst("Perfil")?.Value;
 
-            Console.WriteLine($"❌ Usuário desconectado: {userId} ({perfil})");
+            Console.WriteLine($"❌ Desconectado: {userId} ({perfil}), ConnId: {Context.ConnectionId}");
 
             if (exception != null)
             {
