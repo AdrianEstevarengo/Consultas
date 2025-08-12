@@ -52,8 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     async function iniciarConexao() {
         try {
             await connection.start();
-            console.log("Conectado ao SignalR");
-            debugger
+            console.log("Conectado ao SignalR");      
             if (sessaoId) {
                 await connection.invoke("EntrarSessao", sessaoId);
             }

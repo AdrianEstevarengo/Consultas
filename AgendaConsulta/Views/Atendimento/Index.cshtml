@@ -483,7 +483,7 @@
     </div>
 </div>
 
-<div class="container-fluid" style="display: flex; height: calc(100vh - 150px);">
+<div class="container-fluid" style="display: flex;">
     <div class="conversations-sidebar">
         <div class="sidebar-header">
             <h2>Conversas em Fila</h2>
@@ -519,7 +519,10 @@
                         <span class="conversation-status status-@statusClass">@item.Status</span>
                         @if (item.Status == StatusFila.Aguardando)
                         {
-                            <button type="button" class="btn btn-sm btn-primary mt-2 btn-aceitar" data-fila-id="@item.Id">
+                            <button type="button"
+                                    class="btn btn-sm btn-primary mt-2 btn-aceitar"
+                                    data-fila-id="@item.Id"
+                                    onclick="event.stopPropagation(); aceitarAtendimento('@item.Id');">
                                 Aceitar
                             </button>
                         }
@@ -766,13 +769,7 @@
              console.error(message);
          }
 
-                 // Fallback jQuery para contornar onclick quebrado
-         $(document).on('click', '.btn-aceitar', function (event) {
-             event.preventDefault();
-             const filaId = $(this).data('fila-id');
-             console.log('Clique detectado via jQuery - Fila ID:', filaId);
-             aceitarAtendimento(filaId);
-         });
+  
 
     </script>
 }
