@@ -179,6 +179,7 @@ async function selectConversation(filaId) {
     updateChatHeader(conversation);
 
     // Carregar mensagens
+    await connection.invoke("EntrarSessao", conversation.sessaoChatId);
     await loadMessages(conversation.sessaoChatId);
 
     // Mostrar área do chat
@@ -228,20 +229,17 @@ function renderMessages(mensagens) {
 // Adicionar mensagem individual ao chat
 function addMessageToChat(mensagem) {
     const messagesContainer = document.getElementById('chatMessages');
+    const isAtendente = mensagem.remetente === 1 || mensagem.remetente === 'Atendente';
+    const msgClass = isAtendente ? 'sent' : 'received';
     const messageEl = document.createElement('div');
-    messageEl.className = `message ${mensagem.remetente.toLowerCase()}`;
-
-    const avatar = getAvatarText(mensagem.remetente);
+    messageEl.className = `chat-message ${msgClass}`;
     const time = formatTime(mensagem.dataEnvio);
-
     messageEl.innerHTML = `
-                 <div class="message-avatar">${avatar}</div>
-                 <div class="message-content">
-                     <div class="message-text">${escapeHtml(mensagem.conteudo)}</div>
-                     <div class="message-time">${time}</div>
-                 </div>
-             `;
-
+        <div class="message-content">
+            <div class="message-text">${escapeHtml(mensagem.conteudo)}</div>
+            <div class="message-time">${time}</div>
+        </div>
+    `;
     messagesContainer.appendChild(messageEl);
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
@@ -254,23 +252,11 @@ async function sendMessage() {
     if (!message || !currentSessionId) return;
 
     try {
-        const response = await fetch('/Atendimento/EnviarMensagem', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                sessaoId: currentSessionId,
-                conteudo: message
-            })
-        });
-
-        if (!response.ok) throw new Error('Erro ao enviar mensagem');
-
+        // Envia mensagem via SignalR Hub
+        await connection.invoke('EnviarMensagemParaSessao', currentSessionId, message, 1); // 1 = Atendente
         // Limpar input
         input.value = '';
         input.style.height = 'auto';
-
-        // A mensagem será adicionada via SignalR quando retornar do servidor
-
     } catch (error) {
         console.error('Erro ao enviar mensagem:', error);
         showError('Erro ao enviar mensagem. Tente novamente.');

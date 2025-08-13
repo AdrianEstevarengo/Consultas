@@ -87,22 +87,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         chatInput.value = '';
 
         if (atendimentoHumano && sessaoId) {
-            // Envia mensagem para o atendente via endpoint humano
-            fetch('/Atendimento/EnviarMensagem', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    sessaoId: sessaoId,
-                    conteudo: message,
-                    remetente: 0 // Usuario
-                })
-            })
-            .then(res => {
-                if (!res.ok) throw new Error('Erro ao enviar mensagem ao atendente');
-            })
-            .catch(err => {
-                exibirMensagem('Sistema', 'Erro ao enviar mensagem ao atendente.');
-            });
+            // Envia mensagem para o atendente via SignalR Hub
+            connection.invoke('EnviarMensagemParaSessao', sessaoId, message, 0) // 0 = Usuario
+                .catch(err => {
+                    exibirMensagem('Sistema', 'Erro ao enviar mensagem ao atendente.');
+                });
         } else {
             // Envia mensagem para o bot normalmente
             fetch('/ChatBot/GetResponse?message=' + encodeURIComponent(message) + (sessaoId ? ('&sessaoId=' + sessaoId) : ''))

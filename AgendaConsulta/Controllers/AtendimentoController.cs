@@ -104,40 +104,5 @@ namespace AgendaConsulta.Controllers
 
             return Json(mensagens);
         }
-
-        [HttpPost]
-        public async Task<IActionResult> EnviarMensagem([FromBody] EnviarMensagemRequest request)
-        {
-            var sessao = await _context.SessoesChat.FirstOrDefaultAsync(s => s.Id == request.SessaoId);
-
-            if (sessao == null) return NotFound();
-
-            var mensagem = new MensagemChat
-            {
-                Id = Guid.NewGuid(),
-                SessaoChatId = request.SessaoId,
-                Conteudo = request.Conteudo,
-                Remetente = request.Remetente,
-                DataEnvio = DateTime.Now
-            };
-
-            await _context.MenssagensChat.AddAsync(mensagem);
-            await _context.SaveChangesAsync();
-
-            var mensagemData = new
-            {
-                id = mensagem.Id,
-                conteudo = mensagem.Conteudo,
-                remetente = mensagem.Remetente,
-                dataEnvio = mensagem.DataEnvio,
-                sessaoChatId = mensagem.SessaoChatId
-            };
-
-            // ✅ Envia mensagem para todos do grupo da sessão
-            await _hubContext.Clients.Group($"Sessao_{sessao.Id}")
-                .SendAsync("MensagemRecebida", mensagemData);
-
-            return Ok();
-        }
     }
 }

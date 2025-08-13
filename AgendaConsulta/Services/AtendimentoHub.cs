@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
+using Domain.Enums;
 
 namespace AgendaConsulta.Services
 {
@@ -52,6 +53,44 @@ namespace AgendaConsulta.Services
                 timestamp = DateTime.Now,
                 message = "Conexão SignalR OK"
             });
+        }
+
+        /// <summary>
+        /// Envia mensagem para todos do grupo, exceto o remetente
+        /// </summary>
+        public async Task EnviarMensagemParaGrupoExcetoRemetente(string grupo, object mensagem)
+        {
+            await Clients.OthersInGroup(grupo).SendAsync("MensagemRecebida", mensagem);
+        }
+
+        /// <summary>
+        /// Recebe mensagem do cliente, salva no banco e envia para todos do grupo exceto o remetente
+        /// </summary>
+        public async Task EnviarMensagemParaSessao(Guid sessaoId, string conteudo, TipoRemetente remetente)
+        {
+            // Salvar mensagem no banco
+            var db = Context.GetHttpContext().RequestServices.GetService(typeof(Infra.Data.Context.AgendaDbContext)) as Infra.Data.Context.AgendaDbContext;
+            var mensagem = new Domain.Entities.MensagemChat
+            {
+                Id = Guid.NewGuid(),
+                SessaoChatId = sessaoId,
+                Conteudo = conteudo,
+                Remetente = remetente,
+                DataEnvio = DateTime.Now
+            };
+            await db.MenssagensChat.AddAsync(mensagem);
+            await db.SaveChangesAsync();
+
+            var mensagemData = new
+            {
+                id = mensagem.Id,
+                conteudo = mensagem.Conteudo,
+                remetente = mensagem.Remetente,
+                dataEnvio = mensagem.DataEnvio,
+                sessaoChatId = mensagem.SessaoChatId
+            };
+            // Envia para todos do grupo exceto o remetente
+            await Clients.OthersInGroup($"Sessao_{sessaoId}").SendAsync("MensagemRecebida", mensagemData);
         }
 
         public override async Task OnConnectedAsync()
