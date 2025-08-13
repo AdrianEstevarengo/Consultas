@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', async () => {
     // Obtenha o sessaoId dinamicamente do campo hidden
     let sessaoId = document.getElementById('sessaoId')?.value || null;
+    let atendimentoHumano = false;
 
     const chatMessages = document.getElementById('chat-messages');
     const sendButton = document.getElementById('send-button');
@@ -36,7 +37,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     connection.on("AtendimentoIniciado", (data) => {
         exibirMensagem("Sistema", data.mensagem);
-        // Aqui você pode ativar o chat humano na UI, ocultar o chatbot etc.
+        atendimentoHumano = true;
+        // Opcional: desabilitar bot UI, mostrar aviso, etc.
     });
 
     connection.on("MensagemRecebida", (mensagem) => {
@@ -84,28 +86,48 @@ document.addEventListener('DOMContentLoaded', async () => {
         exibirMensagem('Você', message);
         chatInput.value = '';
 
-        fetch('/ChatBot/GetResponse?message=' + encodeURIComponent(message))
-            .then(res => res.text())
-            .then(data => {
-                // Insere a resposta do bot
-                const botMsg = document.createElement('div');
-                botMsg.innerHTML = data;
-                chatMessages.appendChild(botMsg);
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-
-                // NOVO: Atualiza o sessaoId se existir no HTML retornado
-                const waitingDiv = botMsg.querySelector('.chat-waiting');
-                if (waitingDiv && waitingDiv.dataset.sessao) {
-                    document.getElementById('sessaoId').value = waitingDiv.dataset.sessao;
-                    sessaoId = waitingDiv.dataset.sessao;
-                    // Se já estiver conectado ao SignalR, entre no grupo da sessão
-                    if (connection && connection.state === 'Connected') {
-                        connection.invoke('EntrarSessao', sessaoId);
-                    }
-                }
+        if (atendimentoHumano && sessaoId) {
+            // Envia mensagem para o atendente via endpoint humano
+            fetch('/Atendimento/EnviarMensagem', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    sessaoId: sessaoId,
+                    conteudo: message,
+                    remetente: 0 // Usuario
+                })
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Erro ao enviar mensagem ao atendente');
             })
             .catch(err => {
-                exibirMensagem('Bot', 'Erro ao conectar com o servidor.');
+                exibirMensagem('Sistema', 'Erro ao enviar mensagem ao atendente.');
             });
+        } else {
+            // Envia mensagem para o bot normalmente
+            fetch('/ChatBot/GetResponse?message=' + encodeURIComponent(message) + (sessaoId ? ('&sessaoId=' + sessaoId) : ''))
+                .then(res => res.text())
+                .then(data => {
+                    // Insere a resposta do bot
+                    const botMsg = document.createElement('div');
+                    botMsg.innerHTML = data;
+                    chatMessages.appendChild(botMsg);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    // NOVO: Atualiza o sessaoId se existir no HTML retornado
+                    const waitingDiv = botMsg.querySelector('.chat-waiting');
+                    if (waitingDiv && waitingDiv.dataset.sessao) {
+                        document.getElementById('sessaoId').value = waitingDiv.dataset.sessao;
+                        sessaoId = waitingDiv.dataset.sessao;
+                        // Se já estiver conectado ao SignalR, entre no grupo da sessão
+                        if (connection && connection.state === 'Connected') {
+                            connection.invoke('EntrarSessao', sessaoId);
+                        }
+                    }
+                })
+                .catch(err => {
+                    exibirMensagem('Bot', 'Erro ao conectar com o servidor.');
+                });
+        }
     }
 });

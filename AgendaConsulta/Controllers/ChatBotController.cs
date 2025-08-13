@@ -6,6 +6,7 @@ using Infra.Data.Context;
 using Infra.Data.Repositories.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 using System.Text.RegularExpressions;
 
@@ -31,6 +32,17 @@ namespace AgendaConsulta.Controllers
         [HttpGet]
         public async Task<IActionResult> GetResponse(string message, string ug)
         {
+            // Verifica se o usuário está em atendimento humano
+            var sessaoIdStr = HttpContext.Request.Query["sessaoId"].FirstOrDefault();
+            Guid sessaoId;
+            if (!string.IsNullOrEmpty(sessaoIdStr) && Guid.TryParse(sessaoIdStr, out sessaoId))
+            {
+                var sessao = await _AgendaRepository.SessoesChat.FirstOrDefaultAsync(s => s.Id == sessaoId);
+                if (sessao != null && sessao.Status == StatusSessao.Atendimento)
+                {
+                    return Content("");
+                }
+            }
             var response = await GenerateResponse(message, ug);
             return Content(response);
         }

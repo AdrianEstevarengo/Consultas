@@ -45,7 +45,6 @@ namespace AgendaConsulta.Controllers
             return Json(dto);
         }
 
-
         [HttpPost]
         public async Task<IActionResult> AceitarAtendimento([FromForm] Guid filaId)
         {
@@ -88,33 +87,6 @@ namespace AgendaConsulta.Controllers
             return Ok(new { success = true, message = "Atendimento aceito com sucesso" });
         }
 
-
-        //[HttpPost]
-        //public async Task<IActionResult> AceitarAtendimento([FromForm] Guid filaId)
-        //{
-        //    var atendenteId = User.Identity.Name;
-
-        //    var filaItem = await _context.FilaAtendimento
-        //        .Include(f => f.SessaoChat)
-        //        .FirstOrDefaultAsync(f => f.Id == filaId);
-
-        //    if (filaItem == null) return NotFound();
-
-        //    // Atualizar status
-        //    filaItem.Status = StatusFila.EmAtendimento;
-        //    filaItem.SessaoChat.Status = StatusSessao.Atendimento;
-        //    filaItem.SessaoChat.AtendenteId = atendenteId;
-        //    filaItem.SessaoChat.DataInicioAtendimento = DateTime.Now;
-
-        //    await _context.SaveChangesAsync();
-
-        //    // Notificar o usuário
-        //    await _hubContext.Clients.User(filaItem.SessaoChat.UsuarioId)
-        //        .SendAsync("AtendimentoIniciado", atendenteId);
-
-        //    return Ok();
-        //}
-
         [HttpGet]
         public async Task<IActionResult> ObterMensagens(Guid sessaoId)
         {
@@ -136,8 +108,7 @@ namespace AgendaConsulta.Controllers
         [HttpPost]
         public async Task<IActionResult> EnviarMensagem([FromBody] EnviarMensagemRequest request)
         {
-            var sessao = await _context.SessoesChat
-                .FirstOrDefaultAsync(s => s.Id == request.SessaoId);
+            var sessao = await _context.SessoesChat.FirstOrDefaultAsync(s => s.Id == request.SessaoId);
 
             if (sessao == null) return NotFound();
 
