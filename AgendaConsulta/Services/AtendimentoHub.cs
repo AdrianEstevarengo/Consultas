@@ -64,7 +64,7 @@ namespace AgendaConsulta.Services
         }
 
         /// <summary>
-        /// Recebe mensagem do cliente, salva no banco e envia para todos do grupo exceto o remetente
+        /// Recebe mensagem do cliente, salva no banco e envia para todos do grupo (incluindo remetente)
         /// </summary>
         public async Task EnviarMensagemParaSessao(Guid sessaoId, string conteudo, TipoRemetente remetente)
         {
@@ -89,8 +89,8 @@ namespace AgendaConsulta.Services
                 dataEnvio = mensagem.DataEnvio,
                 sessaoChatId = mensagem.SessaoChatId
             };
-            // Envia para todos do grupo exceto o remetente
-            await Clients.OthersInGroup($"Sessao_{sessaoId}").SendAsync("MensagemRecebida", mensagemData);
+            // Envia para todos do grupo, incluindo o remetente
+            await Clients.Group($"Sessao_{sessaoId}").SendAsync("MensagemRecebida", mensagemData);
         }
 
         public override async Task OnConnectedAsync()

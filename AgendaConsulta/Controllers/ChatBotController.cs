@@ -91,7 +91,6 @@ namespace AgendaConsulta.Controllers
             return sessaoChat.Id;
         }
 
-
         private async Task<string> GenerateResponse(string message, string ug)
         {
             if (string.IsNullOrWhiteSpace(message))

@@ -42,7 +42,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     connection.on("MensagemRecebida", (mensagem) => {
-        const autor = mensagem.remetente === 0 ? "Atendente" : "Você";
+        // mensagem.remetente pode ser 0 (Usuario), 1 (Atendente), 2 (Bot)
+        let autor;
+        if (mensagem.remetente === 1 || mensagem.remetente === "Atendente") {
+            autor = "Atendente";
+        } else if (mensagem.remetente === 2 || mensagem.remetente === "Bot") {
+            autor = "Bot";
+        } else {
+            autor = "Você";
+        }
         exibirMensagem(autor, mensagem.conteudo);
     });
 
@@ -83,7 +91,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     function sendMessage() {
         const message = chatInput.value.trim();
         if (!message) return;
-        exibirMensagem('Você', message);
         chatInput.value = '';
 
         if (atendimentoHumano && sessaoId) {
